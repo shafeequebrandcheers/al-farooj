@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- Language + direction are set before first paint: ?lang= > saved choice > browser language -->
+  <script>(function(){var l=null;try{l=new URLSearchParams(location.search).get("lang")}catch(e){}if(l!=="ar"&&l!=="en"){try{l=localStorage.getItem("alfurooj-lang")}catch(e){}}if(l!=="ar"&&l!=="en"){l=/^ar/i.test(navigator.language||"")?"ar":"en"}document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.documentElement.classList.add("js")})();</script>
+  <title>Broast Al Furooj - Fresh, Golden &amp; Crispy Broast in Madinah</title>
+  <meta name="description" id="meta-description" content="">
+  <meta name="theme-color" content="#140B07">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" id="favicon" href="data:,">
+  <!-- SEO + link previews. Filled in from config.js when you run "node build.js". -->
+  <meta property="og:type" content="restaurant">
+  <meta property="og:site_name" content="">
+  <meta property="og:title" content="">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_SA">
+  <meta name="twitter:card" content="summary_large_image">
+  <!--BUILD:HEAD-->
+  <!-- Fonts: Fraunces (EN display), Manrope (EN body), Cairo (AR headings), Tajawal (AR body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Manrope:wght@400..800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/hero.webp" fetchpriority="high">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link" data-i18n="a11y.skip">Skip to content</a>
+
+  <!-- ================= HEADER (fixed, turns into a floating glass bar on scroll) ================= -->
+  <header class="site-header" id="site-header">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <!-- Offer bar (hidden unless configured) -->
+    <div class="announcement" id="announcement" hidden>
+      <div class="container announcement-inner">
+        <p id="announcement-text"></p>
+        <a class="announcement-link" id="announcement-link" hidden></a>
+        <button type="button" class="announcement-close" id="announcement-close" data-i18n-aria="a11y.dismissOffer" aria-label="Dismiss offer">&times;</button>
+      </div>
+    </div>
+
+    <div class="nav-shell">
+      <div class="container nav-container">
+        <a href="#home" class="logo" data-i18n-aria="a11y.home" aria-label="Home">
+          <span class="logo-mark" id="logo-mark" aria-hidden="true"></span>
+          <span class="logo-words">
+            <span class="logo-text" id="brand-name">Broast Al Furooj</span>
+            <span class="logo-sub" id="brand-name-alt"></span>
+          </span>
+        </a>
+
+        <nav class="nav-links" id="nav-links" data-i18n-aria="a11y.mainNav" aria-label="Main navigation">
+          <a href="#menu" data-nav="menu" data-i18n="nav.menu">Menu</a>
+          <a href="#signature" data-nav="signature" data-i18n="nav.signature">Signature</a>
+          <a href="#offers" data-nav="offers" data-i18n="nav.offers">Offers</a>
+          <a href="#about" data-nav="about" data-i18n="nav.about">About</a>
+          <a href="#gallery" data-nav="gallery" data-i18n="nav.gallery">Gallery</a>
+          <a href="#catering" data-nav="catering" data-i18n="nav.catering">Catering</a>
+          <a href="#locations" data-nav="locations" data-i18n="nav.locations">Locations</a>
+          <div class="nav-menu-extras">
+            <button type="button" class="lang-toggle lang-toggle-menu" data-lang-toggle data-i18n-aria="lang.switch" aria-label="Switch language">
+              <span lang="en">EN</span><span lang="ar">عربي</span>
+            </button>
+            <a href="#" class="btn btn-block" data-whatsapp target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-i18n="nav.order">Order on WhatsApp</span>
+            </a>
+          </div>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="lang-toggle" data-lang-toggle data-i18n-aria="lang.switch" aria-label="Switch language">
+            <span lang="en">EN</span><span lang="ar">عربي</span>
+          </button>
+          <a href="#" class="btn btn-sm nav-cta" data-whatsapp target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-i18n="nav.orderShort">Order</span>
+          </a>
+          <button type="button" class="mobile-toggle" id="mobile-toggle" data-i18n-aria="a11y.openMenu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+            <span class="mobile-toggle-bar" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero theme-dark" id="home">
+      <div class="hero-media" id="hero-media" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="eyebrow eyebrow-pill" id="hero-eyebrow"></span>
+          <h1 id="hero-title"></h1>
+          <p class="hero-text" id="hero-text"></p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-lg">
+              <span data-i18n="hero.ctaMenu">Explore Menu</span>
+              <svg class="icon flip-rtl" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+            <a href="#locations" class="btn btn-glass btn-lg">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span data-i18n="hero.ctaFind">Find Us</span>
+            </a>
+          </div>
+          <ul class="hero-highlights" id="hero-highlights"></ul>
+        </div>
+        <div class="hero-cards" id="hero-cards" aria-hidden="true"></div>
+      </div>
+      <a href="#features" class="scroll-cue" data-i18n-aria="hero.scroll" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- Decorative ticker -->
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee-track"></div></div>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="features theme-light" id="features" data-i18n-aria="features.label" aria-label="Why choose us">
+      <div class="container features-grid" id="features-grid"></div>
+    </section>
+
+    <!-- ================= SIGNATURE DISHES ================= -->
+    <section class="section theme-light" id="signature">
+      <div class="container">
+        <div class="section-header section-header-split reveal">
+          <div>
+            <span class="eyebrow" data-i18n="signature.eyebrow">Signature Dishes</span>
+            <h2 data-i18n="signature.title">Our crowd favourites</h2>
+          </div>
+          <p data-i18n="signature.text">The dishes our guests come back for again and again.</p>
+        </div>
+        <div class="signature-grid" id="signature-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= DIGITAL MENU ================= -->
+    <section class="section theme-dark section-blobs" id="menu">
+      <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="menu.eyebrow">Our Menu</span>
+          <h2 data-i18n="menu.title">Explore the menu</h2>
+          <p data-i18n="menu.text">Freshly prepared and served hot. Tap any item to order it on WhatsApp.</p>
+        </div>
+        <div class="menu-tabs-wrap">
+          <div class="menu-tabs" id="menu-tabs" role="tablist" data-i18n-aria="menu.categories" aria-label="Menu categories">
+            <span class="menu-tab-indicator" id="menu-tab-indicator" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="menu-panels" id="menu-panels"></div>
+        <p class="menu-note" id="menu-note"></p>
+      </div>
+    </section>
+
+    <!-- ================= HOW TO ORDER (Menu → Nearest branch → Call / Order) ================= -->
+    <section class="journey" id="how-to-order" data-i18n-aria="journey.label" aria-label="How to order">
+      <div class="container journey-inner reveal">
+        <div class="journey-head">
+          <span class="eyebrow" data-i18n="journey.eyebrow">Hungry already?</span>
+          <h2 data-i18n="journey.title">From craving to crunch in three steps</h2>
+        </div>
+        <ol class="journey-steps">
+          <li>
+            <a href="#menu" class="journey-step">
+              <span class="journey-num" aria-hidden="true">01</span>
+              <strong data-i18n="journey.s1t">Pick your meal</strong>
+              <span data-i18n="journey.s1d">Browse the menu and choose your favourites.</span>
+            </a>
+          </li>
+          <li>
+            <a href="#locations" class="journey-step">
+              <span class="journey-num" aria-hidden="true">02</span>
+              <strong data-i18n="journey.s2t">Find your branch</strong>
+              <span data-i18n="journey.s2d">See the nearest branch, opening hours and directions.</span>
+            </a>
+          </li>
+          <li>
+            <div class="journey-step journey-step-final">
+              <span class="journey-num" aria-hidden="true">03</span>
+              <strong data-i18n="journey.s3t">Call or order</strong>
+              <span data-i18n="journey.s3d">Order on WhatsApp or call us. We'll have it hot and crispy.</span>
+              <span class="journey-actions">
+                <a href="#" class="btn btn-sm btn-dark" id="journey-call"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><span data-i18n="journey.call">Call now</span></a>
+                <a href="#" class="btn btn-sm btn-whatsapp" data-whatsapp target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-i18n="float.order">Order</span></a>
+              </span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= OFFERS (glass on blurred food) ================= -->
+    <section class="section theme-dark section-photo" id="offers">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="offers.eyebrow">Offers &amp; Combos</span>
+          <h2 data-i18n="offers.title">Deals worth sharing</h2>
+        </div>
+        <div class="offers-grid" id="offers-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="stats theme-light" id="stats" data-i18n-aria="stats.label" aria-label="In numbers">
+      <div class="container stats-grid" id="stats-grid"></div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section theme-light section-alt" id="about">
+      <div class="container about-grid">
+        <div class="about-media reveal" id="about-media"></div>
+        <div class="about-content reveal">
+          <span class="eyebrow" id="about-subtitle"></span>
+          <h2 id="about-title"></h2>
+          <div id="about-text"></div>
+          <ul class="pillars" id="about-pillars"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="section theme-dark section-photo" id="testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="testimonials.eyebrow">Guest Reviews</span>
+          <h2 data-i18n="testimonials.title">What our guests say</h2>
+        </div>
+        <div class="slider" id="testimonial-slider">
+          <div class="slider-track" id="testimonial-track" tabindex="0" data-i18n-aria="testimonials.label" aria-label="Guest reviews"></div>
+          <div class="slider-controls">
+            <button type="button" class="slider-btn" id="slider-prev" data-i18n-aria="testimonials.prev" aria-label="Previous review">
+              <svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+            </button>
+            <div class="slider-dots" id="slider-dots"></div>
+            <button type="button" class="slider-btn" id="slider-next" data-i18n-aria="testimonials.next" aria-label="Next review">
+              <svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY ================= -->
+    <section class="section theme-light" id="gallery">
+      <div class="container">
+        <div class="section-header section-header-split reveal">
+          <div>
+            <span class="eyebrow" data-i18n="gallery.eyebrow">Gallery</span>
+            <h2 data-i18n="gallery.title">Fresh from our kitchen</h2>
+          </div>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= CATERING (hidden unless enabled) ================= -->
+    <section class="section theme-dark section-blobs" id="catering" hidden>
+      <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="container catering-grid">
+        <div class="catering-content reveal">
+          <span class="eyebrow" data-i18n="catering.eyebrow">Catering &amp; Events</span>
+          <h2 id="catering-title"></h2>
+          <p id="catering-text"></p>
+          <ul class="check-list" id="catering-points"></ul>
+          <button type="button" class="btn btn-lg" id="catering-cta" data-enquiry-type="catering"></button>
+        </div>
+        <div class="catering-media reveal" id="catering-media"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT / ENQUIRY ================= -->
+    <section class="section theme-light section-alt" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-intro reveal">
+          <span class="eyebrow" data-i18n="contact.eyebrow">Contact Us</span>
+          <h2 id="enquiry-title"></h2>
+          <p id="enquiry-intro"></p>
+          <ul class="contact-quick" id="contact-quick"></ul>
+        </div>
+
+        <form class="enquiry-form reveal" id="enquiry-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="enq-name"><span data-i18n="form.name">Your name</span> <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="enq-name" name="name" class="form-control" autocomplete="name" maxlength="80" required aria-describedby="enq-name-error" data-i18n-placeholder="form.namePlaceholder">
+              <p class="field-error" id="enq-name-error"></p>
+            </div>
+            <div class="form-group">
+              <label for="enq-phone"><span data-i18n="form.phone">Contact number</span> <span class="required" aria-hidden="true">*</span></label>
+              <input type="tel" id="enq-phone" name="phone" class="form-control ltr-input" dir="ltr" autocomplete="tel" inputmode="tel" maxlength="20" required aria-describedby="enq-phone-error" data-i18n-placeholder="form.phonePlaceholder">
+              <p class="field-error" id="enq-phone-error"></p>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="enq-type" data-i18n="form.type">Enquiry type</label>
+              <select id="enq-type" name="type" class="form-control"></select>
+            </div>
+            <div class="form-group" id="enq-branch-group">
+              <label for="enq-branch" data-i18n="form.branch">Branch</label>
+              <select id="enq-branch" name="branch" class="form-control"></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="enq-message"><span data-i18n="form.message">Message</span> <span class="required" aria-hidden="true">*</span></label>
+            <textarea id="enq-message" name="message" class="form-control" rows="4" maxlength="600" required aria-describedby="enq-message-error" data-i18n-placeholder="form.messagePlaceholder"></textarea>
+            <p class="field-error" id="enq-message-error"></p>
+          </div>
+          <p class="privacy-note" data-i18n="form.privacy">Submitting opens WhatsApp with your message ready to send. We only use your details to reply to you.</p>
+          <button type="submit" class="btn btn-lg btn-block" id="enq-submit">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-i18n="form.submit">Send via WhatsApp</span>
+          </button>
+          <p class="form-status" id="enq-status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= LOCATIONS ================= -->
+    <section class="section theme-dark section-blobs" id="locations">
+      <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="locations.eyebrow">Locations</span>
+          <h2 data-i18n="locations.title">Find your nearest branch</h2>
+          <p id="locations-subtitle"></p>
+          <button type="button" class="btn btn-glass btn-sm" id="locate-btn" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-locate"></use></svg><span data-i18n="locations.nearMe">Use my location</span>
+          </button>
+          <p class="locate-status" id="locate-status" role="status"></p>
+        </div>
+        <div class="locations-grid">
+          <div class="branch-list" id="branch-list"></div>
+          <div class="map-frame reveal" id="map-frame"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer theme-dark">
+    <div class="container footer-cta">
+      <p class="footer-cta-title" data-i18n="footer.ctaTitle">Craving something crispy?</p>
+      <div class="footer-cta-actions">
+        <a href="#menu" class="btn"><span data-i18n="hero.ctaMenu">Explore Menu</span><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="#locations" class="btn btn-glass"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span data-i18n="journey.cta2">Nearest branch</span></a>
+      </div>
+    </div>
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand">
+        <p class="footer-logo" id="footer-brand"></p>
+        <p id="footer-tagline"></p>
+        <ul class="social-links" id="footer-social"></ul>
+      </div>
+      <nav class="footer-col" data-i18n-aria="footer.nav" aria-label="Footer">
+        <h2 class="footer-heading" data-i18n="footer.explore">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="#menu" data-nav="menu" data-i18n="nav.menu">Menu</a></li>
+          <li><a href="#signature" data-nav="signature" data-i18n="footer.signature">Signature Dishes</a></li>
+          <li><a href="#offers" data-nav="offers" data-i18n="nav.offers">Offers</a></li>
+          <li><a href="#about" data-nav="about" data-i18n="footer.about">About Us</a></li>
+          <li><a href="#gallery" data-nav="gallery" data-i18n="nav.gallery">Gallery</a></li>
+          <li><a href="#catering" data-nav="catering" data-i18n="footer.catering">Catering &amp; Events</a></li>
+          <li><a href="#locations" data-nav="locations" data-i18n="nav.locations">Locations</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2 class="footer-heading" data-i18n="footer.contact">Contact</h2>
+        <ul class="footer-links" id="footer-contact"></ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading" data-i18n="footer.hours">Opening Hours</h2>
+        <ul class="footer-links" id="footer-hours"></ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p id="footer-copyright"></p>
+      <p class="footer-credit"><span data-i18n="footer.credit">Website by</span> <a href="https://brandcheers.com" target="_blank" rel="noopener">Brand Cheers</a></p>
+    </div>
+    <p class="footer-wordmark" id="footer-wordmark" aria-hidden="true"></p>
+  </footer>
+
+  <!-- ================= FLOATING ACTIONS ================= -->
+  <!-- Desktop: WhatsApp bubble. Mobile: bottom action bar (Menu / Branches / Call / Order). -->
+  <a class="whatsapp-float" id="whatsapp-float" data-whatsapp target="_blank" rel="noopener" data-i18n-aria="float.whatsapp" aria-label="Chat with us on WhatsApp" hidden>
+    <svg aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+  </a>
+  <nav class="mobile-bar" id="mobile-bar" data-i18n-aria="float.bar" aria-label="Quick actions">
+    <a href="#menu"><svg aria-hidden="true"><use href="#i-menu"></use></svg><span data-i18n="float.menu">Menu</span></a>
+    <a href="#locations"><svg aria-hidden="true"><use href="#i-pin"></use></svg><span data-i18n="float.branches">Branches</span></a>
+    <a href="#" id="mobile-call"><svg aria-hidden="true"><use href="#i-phone"></use></svg><span data-i18n="float.call">Call</span></a>
+    <a href="#" class="is-primary" data-whatsapp target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-i18n="float.order">Order</span></a>
+  </nav>
+  <button type="button" class="back-to-top" id="back-to-top" data-i18n-aria="float.top" aria-label="Back to top">
+    <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+  </button>
+
+  <!-- Gallery lightbox -->
+  <dialog class="lightbox" id="lightbox" data-i18n-aria="gallery.viewer" aria-label="Photo viewer">
+    <button type="button" class="lightbox-close" id="lightbox-close" data-i18n-aria="a11y.close" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" data-i18n-aria="gallery.prev" aria-label="Previous photo">
+      <svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+    </button>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" data-i18n-aria="gallery.next" aria-label="Next photo">
+      <svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+    </button>
+  </dialog>
+
+  <!-- Icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-whatsapp" viewBox="0 0 32 32"><path fill="currentColor" d="M16.04 3C8.86 3 3.02 8.83 3.02 16c0 2.3.6 4.55 1.75 6.53L3 29l6.64-1.74A13 13 0 0 0 16.04 29C23.2 29 29.05 23.17 29.05 16S23.2 3 16.04 3Zm0 23.8c-2 0-3.95-.54-5.65-1.55l-.4-.24-3.94 1.03 1.05-3.84-.26-.4a10.77 10.77 0 0 1-1.66-5.8c0-5.96 4.86-10.8 10.86-10.8 5.98 0 10.84 4.84 10.84 10.8 0 5.96-4.86 10.8-10.84 10.8Zm5.95-8.08c-.33-.16-1.93-.95-2.23-1.06-.3-.11-.52-.16-.73.16-.22.33-.84 1.06-1.03 1.27-.19.22-.38.24-.7.08-.33-.16-1.38-.5-2.62-1.6-.97-.86-1.62-1.92-1.81-2.25-.19-.32-.02-.5.14-.66.15-.15.33-.38.49-.57.16-.19.22-.32.33-.54.1-.22.05-.4-.03-.57-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.87.4-.3.33-1.14 1.11-1.14 2.7 0 1.6 1.17 3.14 1.33 3.36.16.22 2.3 3.5 5.57 4.9.78.34 1.39.54 1.86.69.78.25 1.5.21 2.06.13.63-.1 1.93-.79 2.2-1.55.27-.76.27-1.41.19-1.55-.08-.13-.3-.21-.62-.38Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-directions" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 2 10 10-10 10L2 12Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 14v-2a2 2 0 0 1 2-2h4m-2-2 2 2-2 2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h10"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="i18n/en.js"></script>
+  <script src="i18n/ar.js"></script>
+  <script src="js/schema.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/enquiry.js"></script>
+  <script src="js/extras.js"></script>
+</body>
+</html>

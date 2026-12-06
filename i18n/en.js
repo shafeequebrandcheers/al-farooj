@@ -1,0 +1,166 @@
+/* =========================================================
+   ENGLISH - interface strings
+   ---------------------------------------------------------
+   Keys are referenced from index.html (data-i18n="key") and
+   from the scripts via I18n.t("key"). {placeholders} are
+   filled in at runtime. Business content (menu, branches,
+   offers...) lives in config.js as { en: "...", ar: "..." }.
+   Every key here must also exist in i18n/ar.js.
+   ========================================================= */
+window.I18N = window.I18N || {};
+window.I18N.en = {
+  "a11y.skip": "Skip to content",
+  "a11y.dismissOffer": "Dismiss offer",
+  "a11y.home": "Home",
+  "a11y.mainNav": "Main navigation",
+  "a11y.openMenu": "Open menu",
+  "a11y.closeMenu": "Close menu",
+  "a11y.close": "Close",
+
+  "lang.switch": "التبديل إلى العربية (Switch to Arabic)",
+
+  "nav.menu": "Menu",
+  "nav.signature": "Signature",
+  "nav.offers": "Offers",
+  "nav.about": "About",
+  "nav.gallery": "Gallery",
+  "nav.catering": "Catering",
+  "nav.locations": "Locations",
+  "nav.order": "Order on WhatsApp",
+  "nav.orderShort": "Order",
+
+  "hero.ctaMenu": "Explore Menu",
+  "hero.ctaFind": "Find Us",
+  "hero.scroll": "Scroll down",
+
+  "marquee.1": "Golden",
+  "marquee.2": "Crispy",
+  "marquee.3": "Freshly broasted",
+  "marquee.4": "100% Halal",
+  "marquee.5": "House garlic sauce",
+  "marquee.6": "Made to order",
+
+  "journey.label": "How to order",
+  "journey.eyebrow": "Hungry already?",
+  "journey.title": "From craving to crunch in three steps",
+  "journey.s1t": "Pick your meal",
+  "journey.s1d": "Browse the menu and choose your favourites.",
+  "journey.s2t": "Find your branch",
+  "journey.s2d": "See the nearest branch, opening hours and directions.",
+  "journey.s3t": "Call or order",
+  "journey.s3d": "Order on WhatsApp or call us. We'll have it hot and crispy.",
+  "journey.call": "Call now",
+  "journey.cta2": "Nearest branch",
+
+  "features.label": "Why choose us",
+
+  "signature.eyebrow": "Signature Dishes",
+  "signature.title": "Our crowd favourites",
+  "signature.text": "The dishes our guests come back for again and again.",
+
+  "offers.eyebrow": "Offers & Combos",
+  "offers.title": "Deals worth sharing",
+  "offers.label": "Special offer",
+  "offers.order": "Order this offer",
+  "offers.save": "Save {n} SAR",
+
+  "menu.eyebrow": "Our Menu",
+  "menu.title": "Explore the menu",
+  "menu.text": "Freshly prepared and served hot. Tap any item to order it on WhatsApp.",
+  "menu.categories": "Menu categories",
+  "menu.order": "Order",
+  "menu.orderAria": "Order {item} on WhatsApp",
+  "tag.spicy": "Spicy",
+  "tag.new": "New",
+  "tag.popular": "Popular",
+
+  "stats.label": "In numbers",
+
+  "about.eyebrow": "Our story",
+
+  "gallery.eyebrow": "Gallery",
+  "gallery.title": "Fresh from our kitchen",
+  "gallery.viewer": "Photo viewer",
+  "gallery.view": "View photo: {caption}",
+  "gallery.prev": "Previous photo",
+  "gallery.next": "Next photo",
+
+  "testimonials.eyebrow": "Guest Reviews",
+  "testimonials.title": "What our guests say",
+  "testimonials.label": "Guest reviews",
+  "testimonials.prev": "Previous review",
+  "testimonials.next": "Next review",
+  "testimonials.goTo": "Go to review {n}",
+  "testimonials.rating": "{n} out of 5 stars",
+
+  "catering.eyebrow": "Catering & Events",
+
+  "contact.eyebrow": "Contact Us",
+  "contact.whatsapp": "WhatsApp",
+  "contact.chat": "Chat with us",
+  "contact.call": "Call us",
+  "contact.email": "Email",
+
+  "form.name": "Your name",
+  "form.namePlaceholder": "e.g. Ahmed",
+  "form.phone": "Contact number",
+  "form.phonePlaceholder": "05X XXX XXXX",
+  "form.type": "Enquiry type",
+  "form.branch": "Branch",
+  "form.branchAny": "Any / not sure",
+  "form.message": "Message",
+  "form.messagePlaceholder": "How can we help?",
+  "form.privacy": "Submitting opens WhatsApp with your message ready to send. We only use your details to reply to you.",
+  "form.submit": "Send via WhatsApp",
+  "form.errName": "Please enter your name.",
+  "form.errPhone": "Please enter a valid contact number.",
+  "form.errMessage": "Please enter a short message.",
+  "form.noNumber": "The enquiry form will be available once a WhatsApp number is set.",
+  "form.status": "WhatsApp is opening with your message. Please press Send in WhatsApp to deliver it.",
+  "form.msgIntro": "Hello {brand}, I have an enquiry from your website.",
+  "form.msgName": "Name",
+  "form.msgPhone": "Contact number",
+  "form.msgType": "Enquiry type",
+  "form.msgBranch": "Branch",
+
+  "locations.eyebrow": "Locations",
+  "locations.title": "Find your nearest branch",
+  "locations.subtitleOne": "Find us in {city}.",
+  "locations.subtitleMany": "{n} branches across {city}. Find the one nearest to you.",
+  "locations.openNow": "Open now",
+  "locations.closedNow": "Closed now",
+  "locations.call": "Call",
+  "locations.directions": "Get Directions",
+  "locations.whatsapp": "WhatsApp",
+  "locations.showOnMap": "Show on map",
+  "locations.mapTitle": "Map: {name}",
+  "locations.greeting": "Hello {brand} ({branch}), I have a question.",
+  "locations.nearMe": "Use my location",
+  "locations.nearest": "Nearest to you",
+  "locations.away": "{km} km away",
+  "locations.locating": "Finding your location…",
+  "locations.locError": "We couldn't get your location. Please choose a branch below.",
+  "locations.branch": "Branch {n}",
+
+  "footer.nav": "Footer",
+  "footer.explore": "Explore",
+  "footer.signature": "Signature Dishes",
+  "footer.about": "About Us",
+  "footer.catering": "Catering & Events",
+  "footer.contact": "Contact",
+  "footer.hours": "Opening Hours",
+  "footer.rights": "© {year} {brand}. All rights reserved.",
+  "footer.credit": "Website by",
+  "footer.allHours": "Hours for all branches",
+  "footer.ctaTitle": "Craving something crispy?",
+
+  "float.whatsapp": "Chat with us on WhatsApp",
+  "float.bar": "Quick actions",
+  "float.menu": "Menu",
+  "float.branches": "Branches",
+  "float.call": "Call",
+  "float.order": "Order",
+  "float.top": "Back to top",
+
+  "currency": "SAR"
+};
