@@ -1,9 +1,9 @@
 {
   "$schema": "../schemas/seo.schema.json",
   "siteUrl": "",
-  "allowIndexing": false,
+  "allowIndexing": true,
   "defaultLanguage": "en",
-  "hosting": "netlify",
+  "hosting": "github",
   "shareImage": "",
   "priceRange": "SAR 1 - 50",
   "cuisine": [ "Broasted Chicken", "Fried Chicken", "Fast Food", "Seafood" ],

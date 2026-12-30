@@ -15,7 +15,8 @@
       "ar": "بروست طازج، ذهبي ومقرمش في المدينة المنورة. تصفّح المنيو والعروض وبيانات الفرع، واطلب عبر واتساب."
     },
     "focusKeyword": "broast in Madinah",
-    "secondaryKeywords": [ "broasted chicken", "fried chicken Madinah" ]
+    "secondaryKeywords": [ "broasted chicken", "fried chicken Madinah" ],
+    "h1": { "en": "Hii sfq", "ar": "Poda" }
   },
   "hero": {
     "eyebrow": { "en": "Madinah's crispy favourite", "ar": "المقرمش المفضّل في المدينة" },
