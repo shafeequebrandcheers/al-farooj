@@ -1,4 +1,12 @@
 {
   "about": "Admin panel logins. Each GitHub token is encrypted with its user's password (AES-GCM, PBKDF2). Manage with: npm run admin:vault",
-  "users": []
+  "users": [
+    {
+      "id": "b1f6d8aa7b7f195920fe436060108ad046e0b8b7fc278213fcf75174480237a4",
+      "iterations": 600000,
+      "salt": "SvigknqgpaFUxfUiuVXw+Q==",
+      "iv": "/tTQ+3ebo93xKaPd",
+      "data": "WojAZEnpTnOrFA5gpNl2wAnskxZO+SXyjrM1rrhATLlUV9OKFnd5R25S2aciRocN5zHzVKLHno0ISZH3ISMdpjNUpQ3uAyO5CS95EBAX+BS9hwIy4ehPt8NL7iSktsCrdPEo1IQzV3+QbUVu8RM1Mh8B5zJkW1IkelaJnrmFQvIzIFj4oGQFtm4LZXOuNaJeE5Vf3yXd35Zc3dmPwZ4AXeQqkZH4InixaY4U/0MQWCwiZq62zSYGJW5NsC0pFeuxiz4p7Fg="
+    }
+  ]
 }
