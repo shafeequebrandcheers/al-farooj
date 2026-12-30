@@ -27,7 +27,8 @@
   listNode.addEventListener("click", event => {
     if (!event.target.closest("[data-show-map]")) return;
     showMap(event.target.closest(".branch-card"));
-    if (window.innerWidth < 900) $("map-frame").scrollIntoView({ behavior: smooth(), block: "center" });
+    const map = $("map-frame").getBoundingClientRect();
+    if (map.top < 60 || map.top > window.innerHeight * 0.6) $("map-frame").scrollIntoView({ behavior: smooth(), block: "center" });
   });
 
   // "Use my location" only makes sense with 2+ branches that have coordinates

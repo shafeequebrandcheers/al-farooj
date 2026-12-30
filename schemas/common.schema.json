@@ -213,11 +213,53 @@
             "menu",
             "branches",
             "faq",
-            "cta"
+            "cta",
+            "hero"
           ]
         }
       },
       "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "hero"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Large photo banner with a heading and an optional button",
+            "properties": {
+              "type": {},
+              "image": {
+                "$ref": "common.schema.json#/definitions/image"
+              },
+              "title": {
+                "$ref": "common.schema.json#/definitions/text"
+              },
+              "text": {
+                "$ref": "common.schema.json#/definitions/text"
+              },
+              "label": {
+                "$ref": "common.schema.json#/definitions/text"
+              },
+              "link": {
+                "allOf": [
+                  {
+                    "$ref": "common.schema.json#/definitions/text"
+                  }
+                ],
+                "description": "page:menu or https://... (needs a label)"
+              }
+            },
+            "required": [
+              "image",
+              "title"
+            ]
+          }
+        },
         {
           "if": {
             "properties": {
@@ -238,6 +280,14 @@
               },
               "text": {
                 "$ref": "common.schema.json#/definitions/text"
+              },
+              "align": {
+                "enum": [
+                  "start",
+                  "center",
+                  "end"
+                ],
+                "description": "Text alignment. start = left in English, right in Arabic."
               }
             },
             "required": [
@@ -264,7 +314,15 @@
                     "$ref": "common.schema.json#/definitions/text"
                   }
                 ],
-                "description": "Leave an empty line (\\n\\n) between paragraphs. **bold**, *italic*, [link](page:menu)"
+                "description": "Leave an empty line (\\n\\n) between paragraphs. **bold**, *italic*, __underline__, [link](page:menu)"
+              },
+              "align": {
+                "enum": [
+                  "start",
+                  "center",
+                  "end"
+                ],
+                "description": "Text alignment. start = left in English, right in Arabic."
               }
             },
             "required": [

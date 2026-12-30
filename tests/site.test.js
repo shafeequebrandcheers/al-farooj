@@ -121,3 +121,13 @@ test("the 404 page speaks both languages", () => {
   assert.equal(d.querySelectorAll("h1").length, 1);
   ["en", "ar"].forEach(l => assert.equal(d.querySelectorAll(`.not-found [lang=${l}] a`).length, 2, l));
 });
+
+test("every branch has its own page, pin and place on the home page", () => {
+  const { branches } = JSON.parse(fs.readFileSync(path.join(__dirname, "../content/branches.json"), "utf8"));
+  assert.equal(pages.get(`${BASE}en/`).document.querySelectorAll(".branch-card").length, branches.length);
+  branches.forEach(b => {
+    const d = pages.get(`${BASE}ar/branches/${b.slug}/`).document;
+    assert.equal(d.querySelectorAll(".branch-card").length, 1);
+    if (b.geo.lat) assert.ok(d.querySelector("#map-frame iframe").src.includes(`${b.geo.lat},`));
+  });
+});

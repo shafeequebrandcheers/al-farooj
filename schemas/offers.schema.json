@@ -87,6 +87,11 @@
           },
           "seo": {
             "$ref": "common.schema.json#/definitions/seo"
+          },
+          "landingPage": {
+            "type": "string",
+            "pattern": "^$|^page:\\S+$",
+            "description": "Optional page about this offer, for example page:broasted-chicken-madinah"
           }
         },
         "required": [

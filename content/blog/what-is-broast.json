@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schemas/article.schema.json",
+  "status": "placeholder",
+  "toConfirm": [ "First blog post: wording" ],
+  "review": [ "All Arabic text" ],
+  "slug": "what-is-broast",
+  "published": true,
+  "date": "2026-12-30",
+  "updated": "",
+  "author": "Broast Al Furooj",
+  "category": { "en": "Food guides", "ar": "مقالات الطعام" },
+  "tags": [ { "en": "Broast", "ar": "بروست" }, { "en": "Broasted chicken", "ar": "دجاج بروست" } ],
+  "label": { "en": "What is broast?", "ar": "ما هو البروست؟" },
+  "intro": {
+    "en": "How broasted chicken is cooked, how it differs from ordinary fried chicken, and which meal to choose.",
+    "ar": "كيف يُطهى دجاج البروست، وما الفرق بينه وبين الدجاج المقلي العادي، وأي وجبة تختار."
+  },
+  "image": "images/signature-1.webp",
+  "imageAlt": { "en": "Broasted chicken pieces with fries", "ar": "قطع بروست مع بطاطس" },
+  "seo": {
+    "title": { "en": "What Is Broast? A Simple Guide | Broast Al Furooj", "ar": "ما هو البروست؟ دليل بسيط | بروست الفروج" },
+    "description": {
+      "en": "What broast is, how pressure frying works, how it differs from ordinary fried chicken, and how to choose a meal.",
+      "ar": "تعرّف على البروست وطريقة القلي بالضغط، والفرق بينه وبين الدجاج المقلي العادي، وكيف تختار وجبتك."
+    },
+    "focusKeyword": "what is broast",
+    "secondaryKeywords": [ "broasted chicken", "pressure fried chicken" ]
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": {
+        "en": "Broast is chicken that is marinated, coated and then **fried under pressure**. The result is a crunchy golden crust with tender meat inside.",
+        "ar": "البروست دجاج يُتبَّل ويُغلَّف ثم **يُقلى تحت الضغط**. والنتيجة قشرة ذهبية مقرمشة ولحم طري من الداخل."
+      }
+    },
+    {
+      "type": "heading",
+      "text": { "en": "How it is cooked", "ar": "طريقة الطهي" }
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        { "en": "The chicken is marinated so the flavour reaches the meat.", "ar": "يُتبَّل الدجاج لتصل النكهة إلى اللحم." },
+        { "en": "Each piece is covered in a seasoned coating.", "ar": "تُغطّى كل قطعة بطبقة متبّلة." },
+        { "en": "It is fried in hot oil inside a closed pressure fryer.", "ar": "يُقلى في زيت ساخن داخل قلّاية ضغط مغلقة." }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": { "en": "Broast or fried chicken?", "ar": "بروست أم دجاج مقلي؟" }
+    },
+    {
+      "type": "text",
+      "text": {
+        "en": "Ordinary fried chicken is cooked in an open pan or fryer. With broast the lid is closed, so the pressure helps the chicken cook faster and keep its juices.",
+        "ar": "يُطهى الدجاج المقلي العادي في مقلاة أو قلّاية مفتوحة. أما البروست فيُطهى والغطاء مغلق، فيساعد الضغط على نضج الدجاج أسرع والاحتفاظ بعصارته."
+      }
+    },
+    {
+      "type": "heading",
+      "text": { "en": "Which meal should you choose?", "ar": "أي وجبة تختار؟" }
+    },
+    {
+      "type": "text",
+      "text": {
+        "en": "Start with 2 pieces for a light meal or 4 for a bigger appetite. The 8 piece box is made for sharing.",
+        "ar": "ابدأ بقطعتين لوجبة خفيفة، أو 4 قطع لشهية أكبر. أما بوكس 8 قطع فهو للمشاركة."
+      }
+    },
+    { "type": "menu", "items": [ "2-piece-broast", "4-piece-broast", "8-piece-family-broast" ] },
+    {
+      "type": "cta",
+      "label": { "en": "See the full menu", "ar": "شاهد المنيو الكامل" },
+      "link": "page:menu"
+    }
+  ]
+}

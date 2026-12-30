@@ -8,7 +8,7 @@ them when you hover, and underlines mistakes.
 | To change | File |
 |---|---|
 | Phone, WhatsApp, social links, offer bar, enquiry form | `site.json` |
-| Hero, signature dishes, numbers | `home.json` |
+| Hero, signature dishes, quality points | `home.json` |
 | Dishes, prices, categories | `menu.json` |
 | Offers | `offers.json` |
 | Address, opening hours, map | `branches.json` |
@@ -58,6 +58,10 @@ Use `"sizes": [{ "label": { "en": "Large", "ar": "كبير" }, "price": 9 }]` in
 **Add an offer.** Set `endDate` (`YYYY-MM-DD`) and it disappears by itself after that day. An offer with a future `startDate`
 appears with the first build on or after that day, so build and deploy again then.
 
+To link an offer to a landing page, add `"landingPage": "page:broasted-chicken-madinah"`.
+
+**Add a branch.** Copy one in `branches.json`, give it a new `slug` and put the coordinates in `mapLink`, `mapEmbed` and `geo`.
+
 **Opening hours.** `"days": "Sa-Th", "open": "11:00", "close": "02:00"`, in 24-hour time. The text for visitors, "Open now" and
 the data for Google are all made from this. Put holidays in `specialHours`.
 
@@ -69,9 +73,10 @@ automatic value: `title`, `description`, `h1`, `canonical`, `robots`, `sitemap`,
 `shareImage`, `schema`, `schemaTypes`, `customSchema`.
 
 **Blog post or landing page.** Copy `blog/example-post.json` or a file in `landing/`, change it and set `"published": true`.
-Blocks: `heading`, `text`, `list`, `image`, `columns`, `table`, `video`, `menu`, `branches`, `faq`, `cta`.
+Blocks: `hero` (large photo banner), `heading`, `text`, `list`, `image`, `columns`, `table`, `video`, `menu`, `branches`, `faq`, `cta`.
+`heading` and `text` can have `"align": "center"` or `"end"`. A post's `tags` are shown under it.
 
-**Links and formatting in text blocks and FAQ answers.** `**bold**`, `*italic*`, `[menu](page:menu)`,
+**Links and formatting in text blocks and FAQ answers.** `**bold**`, `*italic*`, `__underline__`, `[menu](page:menu)`,
 `[Zinger](page:menu/zinger-burger)`, `[site](https://example.com nofollow)`.
 
 **Photos.** Put the file in `images` and use its path. Describe it with `imageAlt`; empty text means decorative.

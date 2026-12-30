@@ -34,7 +34,7 @@ module.exports = function createRenderer(site) {
     const e = page.entry;
     const L = v => pick(v, lang);
     const cover = e.image ? `<figure>${ui.img(e.image, ui.alt(e, L(page.name)), { eager: true, sizes: "(min-width: 860px) 760px, 92vw" })}</figure>` : "";
-    const article = () => ui.article(ui.blocks(e.blocks, page.key), cover);
+    const article = () => ui.article(ui.blocks(e.blocks, page.key) + ui.tagList(e.tags), cover);
     const updated = () => pick(e.updated) && t("page.updated", { date: e.updated });
     const kinds = {
       item: () => ({ body: ui.detail(e, L(e.name), { back: linkTo("menu"), backLabel: t("page.back"), orderLabel: t("nav.order"), related: listOf(page.category.items).filter(i => i !== e && pick(i.slug) && isAvailable(i)).slice(0, 4) }) }),
@@ -137,7 +137,7 @@ module.exports = function createRenderer(site) {
       s.querySelector(".section-header").classList.add("is-compact");
       s.querySelector("h2").classList.add("sr-only-text");
     });
-    renderSections({ document, config, t, page, detailUrl, elements });
+    renderSections({ document, config, t, page, detailUrl, linkTo, elements });
 
     // ----- Footer links to pages that are not in the main navigation -----
     const footer = document.querySelector(".footer-links");

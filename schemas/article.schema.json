@@ -65,9 +65,9 @@
     "tags": {
       "type": "array",
       "items": {
-        "type": "string"
+        "$ref": "common.schema.json#/definitions/text"
       },
-      "description": "Planning notes, not published on the site"
+      "description": "Topics shown under a blog post"
     },
     "label": {
       "allOf": [

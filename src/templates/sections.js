@@ -7,7 +7,7 @@
 const { pick, whatsappLink, isAvailable } = require("../shared/helpers.js");
 
 /* page: { category } or { branch } limits the menu / branches section to that one entry */
-module.exports = function renderSections({ document, config, t, page, detailUrl, elements }) {
+module.exports = function renderSections({ document, config, t, page, detailUrl, linkTo, elements }) {
   const { L, el, svgIcon, safeUrl, placeholder, altOf, picture, formatPrice, sizeList, orderButton, dishCard } = elements;
   const contact = config.contact || {};
   const list = value => (Array.isArray(value) ? value.filter(item => item && typeof item === "object") : []);
@@ -133,7 +133,10 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
           L(offer.description) ? el("p", { text: L(offer.description) }) : null,
           price ? el("div", { className: "offer-price" }, price) : null,
           L(offer.note) ? el("p", { className: "offer-note", text: L(offer.note) }) : null,
-          orderButton(title, "btn", t("offers.order"), offer)
+          el("div", { className: "offer-actions" }, [
+            orderButton(title, "btn", t("offers.order"), offer),
+            offer.landingPage ? el("a", { className: "btn btn-outline", href: linkTo(offer.landingPage.slice(5)), text: t("offers.more") }) : null
+          ])
         ]),
         el("div", { className: "offer-media" }, [
           picture(offer.image, altOf(offer, title), { emojiFrom: "family feast", sizes: "(min-width: 1180px) 600px, 100vw" }),
@@ -322,19 +325,23 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
     // Footer opening hours (first branch)
     const hours = $("footer-hours");
     hours.replaceChildren(...list(branches[0].hours).map(h => el("li", { className: "hours-row" }, [el("span", { text: L(h.day) }), el("span", { text: L(h.time) })])));
-    if (branches.length > 1) hours.append(el("li", {}, el("a", { href: "#locations", text: `${t("footer.allHours")} ${isRtl() ? "←" : "→"}` })));
+    if (branches.length > 1) hours.append(el("li", {}, el("a", { href: "#locations", text: `${t("footer.allHours")}\u00a0${isRtl() ? "←" : "→"}` })));
     if (!$("branch-list")) return;
 
     const city = L(config.city);
     setText("locations-subtitle", branches.length > 1 ? t("locations.subtitleMany", { n: branches.length, city }) : t("locations.subtitleOne", { city }));
 
+    // With several branches the home page shows short cards; phone and hours are on the branch pages
+    const many = branches.length > 2;
+    const short = many && page.type === "home";
+    document.querySelector(".locations-grid").classList.toggle("is-many", many);
     const cards = branches.map((branch, index) => {
       const name = L(branch.name) || t("locations.branch", { n: index + 1 });
       const phone = pick(branch.phone) || pick(contact.phone);
       const meta = el("ul", { className: "branch-meta" });
-      if (L(branch.address)) meta.append(el("li", {}, [svgIcon("i-pin", ""), el("span", { text: L(branch.address) })]));
-      if (phone) meta.append(el("li", {}, [svgIcon("i-phone", ""), el("a", { href: telHref(phone), dir: "ltr", text: phone })]));
-      list(branch.hours).forEach(h => meta.append(el("li", {}, [svgIcon("i-clock", ""), el("span", { text: `${L(h.day)}: ${L(h.time)}` })])));
+      if (L(branch.address)) meta.append(el("li", {}, [svgIcon("i-pin", ""), el("span", {}, [L(branch.address), branches.length > 1 && safeUrl(branch.mapEmbed) ? el("button", { type: "button", className: "map-switch", "data-show-map": index, text: t("locations.showOnMap") }) : null])]));
+      if (phone && !short) meta.append(el("li", {}, [svgIcon("i-phone", ""), el("a", { href: telHref(phone), dir: "ltr", text: phone })]));
+      if (!short) list(branch.hours).forEach(h => meta.append(el("li", {}, [svgIcon("i-clock", ""), el("span", { text: `${L(h.day)}: ${L(h.time)}` })])));
 
       const wa = whatsappLink(pick(branch.whatsapp) || contact.whatsapp, t("locations.greeting", { brand: brand(), branch: name }));
       const actions = el("div", { className: "branch-actions" }, [
@@ -342,9 +349,6 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
         wa ? el("a", { className: "btn btn-sm", href: wa, target: "_blank", rel: "noopener" }, [svgIcon("i-whatsapp"), el("span", { text: t("locations.whatsapp") })]) : null,
         safeUrl(branch.mapLink) ? el("a", { className: "btn btn-sm btn-outline", "data-track": "directions_click", href: safeUrl(branch.mapLink), target: "_blank", rel: "noopener" }, [svgIcon("i-directions"), el("span", { text: t("locations.directions") })]) : null
       ]);
-      if (branches.length > 1 && safeUrl(branch.mapEmbed)) {
-        actions.append(el("button", { type: "button", className: "btn btn-sm btn-outline", "data-show-map": index, text: t("locations.showOnMap") }));
-      }
       return el("article", { className: "branch-card reveal", "data-index": index, "data-branch": pick(branch.name, "en"), "data-hours": JSON.stringify({ weekly: branch.schemaHours, special: branch.specialHours }), "data-map": safeUrl(branch.mapEmbed), "data-map-title": t("locations.mapTitle", { name }), "data-lat": pick(branch.geo && branch.geo.lat), "data-lng": pick(branch.geo && branch.geo.lng) }, [
         el("div", { className: "branch-head" }, [
           el("h3", {}, linked(page.branch === undefined ? detailUrl("branches", branch) : "", name))

@@ -13,5 +13,5 @@
 .offer-price .price small { font-size: 1rem; }
 .offer-price .price-old { font-size: 1rem; }
 .offer-note { font-size: var(--fs-sm); }
-.offer-body .btn { margin-block-start: auto; }
+.offer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: auto; }
 @media (min-width: 720px) { .offers-grid { grid-template-columns: 1fr 1fr; } }

@@ -63,7 +63,7 @@
   font-size: var(--fs-xs); font-weight: 700;
 }
 .dish-body { display: flex; flex-direction: column; flex: 1; padding: var(--space-5); }
-.dish-body h3 { font-size: var(--fs-lg); margin-block-end: var(--space-2); }
+.dish-body h2, .dish-body h3 { font-size: var(--fs-lg); margin-block-end: var(--space-2); }
 .dish-body p { color: var(--fg-muted); font-size: var(--fs-sm); flex: 1; }
 .dish-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-block-start: var(--space-4); border-block-start: 1px solid var(--line); }
 .dish-footer .price { font-size: var(--fs-xl); }

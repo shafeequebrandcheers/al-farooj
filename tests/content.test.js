@@ -65,3 +65,15 @@ test("offers end after their last day", () => {
 test("Arabic and Persian digits become 0-9", () => {
   assert.equal(require("../src/shared/helpers.js").latinDigits("+٩٦٦ ٥٠ ۱۲۳"), "+966 50 123");
 });
+
+test("page blocks: banner, underline, alignment and topics", () => {
+  const { document } = new (require("jsdom").JSDOM)("").window;
+  const config = assemble(load());
+  const t = key => key;
+  const elements = require("../src/templates/elements.js")({ document, config, lang: "en", root: "../", t, variants: {}, detailUrl: () => "" });
+  const ui = require("../src/templates/content.js")({ config, lang: "en", root: "../", t, elements, linkTo: key => `/${key}/`, itemById: () => null, fail: m => { throw new Error(m); } });
+  assert.match(ui.blocks([{ type: "text", text: "a __b__ c [x__y__z](page:menu)", align: "center" }]), /<p class="align-center">a <u>b<\/u> c <a href="\/menu\/">x__y__z<\/a><\/p>/);
+  assert.match(ui.blocks([{ type: "hero", image: "images/hero.webp", title: "T", text: "x", label: "Go", link: "page:menu" }]), /class="banner[^]*<h2>T<\/h2>[^]*href="\/menu\/"/);
+  assert.match(ui.tagList(["Broast"]), /<li>Broast<\/li>/);
+  assert.match(ui.detail({ price: 5, landingPage: "page:faq", description: "d" }, "Offer", { back: "/", backLabel: "b", orderLabel: "o" }), /href="\/faq\/">offers\.more/);
+});

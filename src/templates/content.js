@@ -22,7 +22,7 @@ module.exports = function createContent({ config, lang, root, t, elements, linkT
     return fail(`Link "${v}" is not valid: use page:menu, https://, mailto: or tel:`);
   }
 
-  // **bold**, *italic*, [text](page:menu), [text](https://... nofollow)
+  // **bold**, *italic*, __underline__, [text](page:menu), [text](https://... nofollow)
   function rich(value) {
     return esc(L(value))
       .replace(/\[([^\]]+)\]\(([^\s)]+)((?:\s+(?:nofollow|sponsored|ugc))*)\)/g, (_, label, target, rel) => {
@@ -31,9 +31,11 @@ module.exports = function createContent({ config, lang, root, t, elements, linkT
         return `<a href="${esc(url)}"${external ? ` target="_blank" rel="${`noopener ${rel.trim()}`.trim()}"` : ""}>${label}</a>`;
       })
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[\s(>])__([^_]+)__(?=$|[\s).,:;!?،؛؟<])/g, "$1<u>$2</u>")
       .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
   }
-  const paragraphs = value => L(value).split(/\n{2,}/).filter(Boolean).map(p => `<p>${rich(p)}</p>`).join("");
+  const alignClass = align => (align && align !== "start" ? ` class="align-${align}"` : "");
+  const paragraphs = (value, align) => L(value).split(/\n{2,}/).filter(Boolean).map(p => `<p${alignClass(align)}>${rich(p)}</p>`).join("");
 
   const grid = cards => `<div class="card-grid">${cards.join("\n")}</div>`;
 
@@ -56,8 +58,9 @@ module.exports = function createContent({ config, lang, root, t, elements, linkT
   }
 
   const renderers = {
-    heading: b => { const n = Math.min(6, Math.max(2, Number(b.level) || 2)); return `<h${n}>${esc(L(b.text))}</h${n}>`; },
-    text: b => paragraphs(b.text),
+    heading: b => { const n = Math.min(6, Math.max(2, Number(b.level) || 2)); return `<h${n}${alignClass(b.align)}>${esc(L(b.text))}</h${n}>`; },
+    text: b => paragraphs(b.text, b.align),
+    hero: b => `<div class="banner theme-dark">${img(b.image, "", { sizes: "(min-width: 1280px) 1200px, 92vw" })}<div class="banner-text"><h2>${esc(L(b.title))}</h2>${paragraphs(b.text)}${L(b.label) && L(b.link) ? renderers.cta(b) : ""}</div></div>`,
     list: b => { const tag = b.ordered ? "ol" : "ul"; return `<${tag}>${(b.items || []).map(i => `<li>${rich(i)}</li>`).join("")}</${tag}>`; },
     image: b => `<figure>${img(b.image, L(b.imageAlt), { sizes: "(min-width: 860px) 820px, 92vw" })}${L(b.caption) ? `<figcaption>${esc(L(b.caption))}</figcaption>` : ""}</figure>`,
     columns: b => `<div class="columns">${(b.columns || []).map(c => `<div>${paragraphs(c)}</div>`).join("")}</div>`,
@@ -89,7 +92,7 @@ module.exports = function createContent({ config, lang, root, t, elements, linkT
 ${pick(entry.price) ? html(formatPrice(entry.price)) : entry.sizes ? html(sizeList(entry)) : ""}${old ? `<span class="price-old">${old} ${esc(t("currency"))}</span>` : ""}
 ${L(entry.note) ? `<p class="offer-note">${esc(L(entry.note))}</p>` : ""}${facts ? `<dl class="detail-facts">${facts}</dl>` : ""}
 ${pick(entry.endDate) ? `<p class="offer-note" data-ends="${esc(pick(entry.endDate))}" data-ended-text="${esc(t("offers.ended"))}" hidden></p>` : ""}
-<p class="detail-actions">${html(button(name, "btn btn-lg", orderLabel, entry))}<a class="btn btn-lg btn-outline" href="${esc(back)}">${esc(backLabel)}</a></p></div></div>`)
+<p class="detail-actions">${html(button(name, "btn btn-lg", orderLabel, entry))}${entry.landingPage ? `<a class="btn btn-lg btn-outline" href="${esc(href(entry.landingPage))}">${esc(t("offers.more"))}</a>` : ""}<a class="btn btn-lg btn-outline" href="${esc(back)}">${esc(backLabel)}</a></p></div></div>`)
       + (related.length ? section(`<h2>${esc(t("page.related"))}</h2>${grid(related.map(i => itemCard(i)))}`, "section-alt") : "");
   }
 
@@ -103,7 +106,8 @@ ${pick(entry.endDate) ? `<p class="offer-note" data-ends="${esc(pick(entry.endDa
     return parts.length ? section(`<div class="prose">${parts.join("")}</div>`) : "";
   }
 
+  const tagList = tags => ((tags || []).length ? `<ul class="post-tags" aria-label="${esc(t("page.tags"))}">${tags.map(g => `<li>${esc(L(g))}</li>`).join("")}</ul>` : "");
   const article = (html, cover = "") => section(`<div class="prose">${cover}${html}</div>`);
 
-  return { esc, L, alt, img, itemCard, grid, section, article, pageHead, blocks, faqList, detail, branchExtras, branchList };
+  return { esc, L, alt, img, itemCard, grid, section, article, pageHead, blocks, faqList, detail, branchExtras, branchList, tagList };
 };

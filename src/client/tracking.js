@@ -115,7 +115,7 @@
     };
     text.textContent = t("consent.text");
     box.setAttribute("aria-label", t("consent.label"));
-    actions.append(button("consent.accept", "", "yes"), button("consent.decline", "btn-glass", "no"));
+    actions.append(button("consent.accept", "", "yes"), button("consent.decline", "btn-outline", "no"));
     box.append(text, actions);
     document.body.append(box);
   }
