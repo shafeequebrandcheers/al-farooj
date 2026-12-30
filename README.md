@@ -1,26 +1,21 @@
 # Broast Al Furooj – Restaurant Website
 
-Responsive, SEO-ready, single-page restaurant website for **Broast Al Furooj** (Madinah).
-Built by Brand Cheers in line with the *Website Development Proposal* (SAR 600, 10–15 working days) and the
-*Restaurant Website Design, Development & Delivery SOP*.
+Bilingual (English + Arabic) restaurant website for **Broast Al Furooj** (Madinah), built by Brand Cheers.
 
-Built with HTML5, CSS3 and vanilla JavaScript. It has no frameworks, no backend and no database (SOP 7.4).
-All content lives in **`config.js`**.
+HTML5, CSS3 and vanilla JavaScript, with no backend, database or admin panel. All content **and all SEO settings**
+live in **`config.js`**. `npm run build` turns them into real, crawlable pages under `/en/` and `/ar/`.
 
 ## Project structure
 
 ```
-index.html          Page skeleton (semantic sections, no business content)
-config.js           ALL content: brand, contact, menu, offers, branches, SEO, analytics
-css/variables.css   Design tokens: deep charcoal + warm golden / chilli palette, fonts
-css/base.css        Reset, typography, buttons, forms, reduced-motion
-css/style.css       Header, hero, menu, offers, gallery, catering, contact, locations, footer
-js/schema.js        Shared helpers: Restaurant structured data + WhatsApp links (browser + build)
-js/main.js          Renders every section, menu tabs, gallery lightbox, branches/map, navigation
-js/enquiry.js       Customer enquiry form → validated → pre-filled WhatsApp message
-js/extras.js        Offer bar, favicon, JSON-LD fallback, Google Analytics 4 + click events
-build.js            Packages dist/ with SEO tags, JSON-LD, sitemap.xml, robots.txt
-images/             Client photos (create this folder; paths like "images/hero.jpg")
+config.js           ALL content and SEO: pages, menu, offers, branches, FAQ, landing pages, blog, redirects, tracking
+index.html          Home page layout (also the template for every other page)
+css/                variables (design tokens), base, style (home sections), pages (inner pages)
+i18n/               Interface labels in English and Arabic
+js/                 main (renders sections), enquiry (form), extras (consent + tracking), i18n, schema (helpers)
+build.js            Builds dist/: pages, sitemap.xml, robots.txt, 404.html, redirects; checks for mistakes
+build/              content (page HTML), schema-graph (structured data), images (resized copies)
+images/             Photos
 ```
 
 ## Sections (proposal → website)
@@ -41,8 +36,13 @@ Empty sections hide themselves, along with their nav links.
 
 ## Run locally
 
-- Open `index.html` in a browser, **or**
-- run `npx serve .` and open the printed URL (use `npx serve -l 5500` and `http://<PC-IP>:5500` to test on a phone).
+```
+npm install        # once
+npm run build
+npm run preview    # open the printed address
+```
+
+Opening `index.html` directly shows a quick preview of the home page only. The other pages exist only after a build.
 
 ## Edit content
 
@@ -54,16 +54,35 @@ Edit **`config.js`** only:
 - **Images.** Each image field takes `"images/file.jpg"` or a full URL. An empty field shows a styled placeholder. Use compressed JPG/WebP: about 1600px wide for the hero, about 800px for dishes.
 - **Catering.** Set `enabled: true` only after the client confirms in writing (SOP 7.4 #9).
 
+## SEO: what to edit in `config.js`
+
+| To change | Edit |
+|---|---|
+| Title, description, H1, canonical, robots, social image, structured data | The `seo: { ... }` block of that page, dish, category, offer, branch or post. The full field list is in the comment above `pages` |
+| Give a dish, category, offer or branch its own page | Add a `slug` |
+| New landing page | Copy an entry in `landingPages` |
+| New blog post | Copy the example in `blog.posts` and set `published: true` |
+| FAQ, privacy policy | `pages.faq.items`, `pages.privacy.blocks` |
+| Image alt text | `imageAlt` next to the image |
+| Changed a slug | Add the old address to `seo.redirects` |
+| robots.txt | `seo.robotsTxt` |
+| Tracking IDs | `analytics` |
+
+Focus and secondary keywords and drafts are left out of the built site.
+The build stops on broken `page:` links, duplicate or invalid slugs, redirect loops and invalid custom JSON-LD,
+and warns about long or repeated titles.
+
 ## Build & deploy
 
 ```
-node build.js                                   # uses seo.siteUrl
+npm run build                                   # uses seo.siteUrl
 node build.js --base-url https://www.example.com
-node build.js --strict                          # fails while PLACEHOLDER content remains
+node build.js --strict                          # fails until the site is ready to launch
 ```
 
-`dist/` gets the title, meta description, Open Graph tags, canonical URL, Search Console verification tag,
-Restaurant JSON-LD (with the full menu), `sitemap.xml` and `robots.txt`. Upload `dist/` to the client's host over HTTPS.
+Upload the contents of `dist/`. Set `seo.hosting` to match the host: GitHub Pages cannot send real 301/302 redirects
+(it gets redirect pages instead); `netlify`, `cloudflare` and `apache` can.
+HTTPS and www / non-www are set at the host.
 
 ## Go-live checklist
 
@@ -79,7 +98,9 @@ Restaurant JSON-LD (with the full menu), `sitemap.xml` and `robots.txt`. Upload 
 - [ ] `node build.js --strict` passes
 
 **SEO-ready (SOP 7.5)**
-- [ ] `seo.siteUrl` set, so the canonical URL and sitemap are generated
+- [ ] `seo.siteUrl` set to the final https address
+- [ ] `seo.allowIndexing: true` (until then every page is `noindex`)
+- [ ] FAQ, privacy policy and landing page wording approved
 - [ ] `analytics.googleAnalyticsId` set (GA4)
 - [ ] `seo.googleSiteVerification` set, or the site verified via DNS; sitemap submitted in Search Console
 - [ ] Rich Results Test passes for the Restaurant structured data
@@ -96,9 +117,11 @@ Restaurant JSON-LD (with the full menu), `sitemap.xml` and `robots.txt`. Upload 
 ## Scope notes
 
 The enquiry form opens WhatsApp with a pre-filled message, and the visitor presses Send. Nothing is stored.
+SEO content is edited in `config.js`; there is no admin panel.
 Online ordering, payments, delivery tracking, logins and admin dashboards are **out of scope** (proposal p.13).
 This is an SEO-ready build, not an SEO campaign. Rankings are not guaranteed.
 
 ## Privacy
 
-Without analytics, the site sets no cookies and stores nothing. If GA4 is enabled, add a privacy notice.
+Tracking tools load only after the visitor accepts the cookie notice, which appears only when a tracking ID is set.
+Language and consent choices are kept in the visitor's browser.

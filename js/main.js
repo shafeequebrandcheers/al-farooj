@@ -14,6 +14,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   let firstRender = true;
+  // Set by build.js on the generated pages (undefined when index.html is opened directly)
+  const SITE = window.SITE || null;
+  const PRERENDER = !!window.PRERENDER; // true while build.js renders the page to HTML
+  const { siteHref, isAvailable } = window.SiteHelpers;
+  // Address of a menu item / offer / branch page, or "" when it has no page
+  const detailUrl = (section, entry) => (SITE && pick(entry.slug, SITE.lang) ? `${SITE.urls[section]}${encodeURI(pick(entry.slug, SITE.lang))}/` : "");
+  const linked = (url, text) => (url ? el("a", { href: url, text }) : text);
 
   // ---------- Helpers ----------
   const list = value => (Array.isArray(value) ? value.filter(item => item && typeof item === "object") : []);
@@ -28,13 +35,15 @@ document.addEventListener("DOMContentLoaded", () => {
   function safeUrl(value) {
     const url = pick(value);
     if (!url) return "";
-    return !/^[a-z][a-z0-9+.-]*:/i.test(url) || /^(https?:|mailto:|tel:)/i.test(url) ? url : "";
+    if (/^(https?:|mailto:|tel:)/i.test(url)) return url;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(url)) return "";
+    return SITE && !/^[#/]/.test(url) ? SITE.root + url : url;
   }
 
   function el(tag, props = {}, children = []) {
     const node = document.createElement(tag);
     Object.entries(props).forEach(([key, value]) => {
-      if (value === undefined || value === null || value === false || value === "") return;
+      if (value === undefined || value === null || value === false || (value === "" && key !== "alt")) return;
       if (key === "className") node.className = value;
       else if (key === "text") node.textContent = value;
       else if (key === "style") node.style.cssText = value;
@@ -81,11 +90,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   const placeholder = name => el("div", { className: "media-placeholder", "aria-hidden": "true", text: foodEmoji(name) });
 
+  // srcset from the resized copies made by build.js
+  function responsive(src, sizes) {
+    const info = SITE && (config.imageVariants || {})[pick(src)];
+    if (!info || !info.v.length) return {};
+    return { srcset: [...info.v.map(([w, f]) => `${SITE.root}${f} ${w}w`), `${SITE.root}${pick(src)} ${info.w}w`].join(", "), sizes: sizes || "100vw" };
+  }
+  const altOf = (entry, fallback) => (entry.imageAlt === undefined ? fallback : L(entry.imageAlt));
+
   // Image with a placeholder when empty or broken
   function picture(src, alt, opts = {}) {
     const url = safeUrl(src);
     if (!url) return placeholder(opts.emojiFrom || alt);
-    const img = el("img", { src: url, alt: alt || "", loading: opts.eager ? "eager" : "lazy", decoding: "async", width: opts.width, height: opts.height });
+    const img = el("img", { src: url, alt: alt || "", loading: opts.eager ? "eager" : "lazy", decoding: "async", width: opts.width, height: opts.height, ...responsive(src, opts.sizes) });
     img.addEventListener("error", () => img.replaceWith(placeholder(opts.emojiFrom || alt)), { once: true });
     return img;
   }
@@ -99,10 +116,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const brand = () => L(config.brandName) || "Restaurant";
   const orderLink = item => whatsappLink(contact.whatsapp, (L(config.whatsappOrderMessage) || "Hello, I would like to order: {item}").replace("{item}", item));
 
-  function orderButton(name, className = "btn btn-sm", label = t("menu.order")) {
-    const href = orderLink(name);
+  function orderButton(name, className = "btn btn-sm", label = t("menu.order"), entry = {}) {
+    const external = safeUrl(entry.orderLink); // approved delivery-app link, if any
+    const href = external || orderLink(name);
     if (!href) return null;
-    return el("a", { className, href, target: "_blank", rel: "noopener", "aria-label": t("menu.orderAria", { item: name }) }, [svgIcon("i-whatsapp"), el("span", { text: label })]);
+    return el("a", { className, href, target: "_blank", rel: "noopener", "data-track": "order_click", "data-item": name, "aria-label": external ? `${label}: ${name}` : t("menu.orderAria", { item: name }) }, [svgIcon(external ? "i-arrow" : "i-whatsapp"), el("span", { text: label })]);
   }
 
   // Staggered reveal: give each .reveal sibling a small delay
@@ -133,6 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     setText("footer-tagline", L(config.tagline));
     setText("footer-copyright", t("footer.rights", { year: new Date().getFullYear(), brand: name }));
+    if (SITE) return; // generated pages already have their own title and description
     document.title = L(config.tagline) ? `${name} - ${L(config.tagline)}` : name;
     const meta = $("meta-description");
     if (meta) meta.content = L(config.description);
@@ -150,6 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---------- Hero ----------
   function renderHero() {
+    if (!$("home")) return;
     const hero = config.hero || {};
     const eyebrow = $("hero-eyebrow");
     eyebrow.textContent = L(hero.eyebrow);
@@ -200,18 +220,19 @@ document.addEventListener("DOMContentLoaded", () => {
       const v = el("video", { src: video, poster: img, autoplay: true, muted: true, loop: true, playsinline: true });
       v.muted = true;
       v.addEventListener("loadeddata", done, { once: true });
-      media.append(v);
+      media.replaceChildren(v);
     } else if (img) {
-      const image = el("img", { src: img, alt: "", fetchpriority: "high", decoding: "async" });
+      const image = el("img", { src: img, alt: "", fetchpriority: "high", decoding: "async", ...responsive(hero.image, "100vw") });
       image.addEventListener("load", done, { once: true });
       image.addEventListener("error", () => { image.remove(); media.classList.add("is-placeholder"); }, { once: true });
-      media.append(image);
+      media.replaceChildren(image);
       if (image.complete && image.naturalWidth) done();
     } else media.classList.add("is-placeholder");
   }
 
   // ---------- Marquee ----------
   function renderMarquee() {
+    if (!$("marquee-track")) return;
     const items = [1, 2, 3, 4, 5, 6].map(n => t(`marquee.${n}`)).filter(s => !/^marquee\./.test(s));
     const group = () => el("div", { className: "marquee-group" }, [...items, ...items].map(s => el("span", { text: s })));
     $("marquee-track").replaceChildren(group(), group());
@@ -221,6 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderFeatures() {
     const items = list(config.features);
     if (!items.length) return hideSection("features");
+    if (!$("features-grid")) return;
     const nodes = items.map(f => el("div", { className: "feature reveal" }, [
       el("span", { className: "feature-icon", "aria-hidden": "true", text: L(f.icon) || "★" }),
       el("div", {}, [el("h3", { text: L(f.title) }), L(f.text) ? el("p", { text: L(f.text) }) : null])
@@ -233,17 +255,18 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderSignature() {
     const dishes = list(config.signatureDishes).filter(d => L(d.name));
     if (!dishes.length) return hideSection("signature");
+    if (!$("signature-grid")) return;
     const nodes = dishes.map(dish => {
       const name = L(dish.name);
       return el("article", { className: "dish-card reveal" }, [
         el("div", { className: "dish-media" }, [
-          picture(dish.image, name, { width: 800, height: 600, emojiFrom: dish.name }),
+          picture(dish.image, altOf(dish, name), { width: 800, height: 600, emojiFrom: dish.name, sizes: "(min-width: 1080px) 300px, (min-width: 720px) 44vw, 82vw" }),
           L(dish.badge) ? el("span", { className: "dish-badge", text: L(dish.badge) }) : null
         ]),
         el("div", { className: "dish-body" }, [
           el("h3", { text: name }),
           L(dish.description) ? el("p", { text: L(dish.description) }) : null,
-          el("div", { className: "dish-footer" }, [formatPrice(dish.price), orderButton(name)])
+          el("div", { className: "dish-footer" }, [formatPrice(dish.price), orderButton(name, undefined, undefined, dish)])
         ])
       ]);
     });
@@ -253,10 +276,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---------- Offers ----------
   function renderOffers() {
-    const offers = list(config.offers).filter(o => L(o.title));
+    const offers = list(config.offers).filter(o => L(o.title) && isAvailable(o, pick(config.timeZone)));
     if (!offers.length) return hideSection("offers");
+    if (!$("offers-grid")) return;
     const bg = safeUrl((config.backgrounds || {}).offers);
-    if (bg) $("offers").style.setProperty("--section-bg", `url("${new URL(bg, document.baseURI).href}")`);
+    if (bg && !PRERENDER) $("offers").style.setProperty("--section-bg", `url("${new URL(bg, document.baseURI).href}")`);
     const nodes = offers.map(offer => {
       const title = L(offer.title);
       const price = formatPrice(offer.price);
@@ -267,14 +291,14 @@ document.addEventListener("DOMContentLoaded", () => {
       return el("article", { className: "offer-card reveal" }, [
         el("div", { className: "offer-body" }, [
           el("span", { className: "offer-label", text: t("offers.label") }),
-          el("h3", { text: title }),
+          el("h3", {}, linked(detailUrl("offers", offer), title)),
           L(offer.description) ? el("p", { text: L(offer.description) }) : null,
           price ? el("div", { className: "offer-price" }, price) : null,
           L(offer.note) ? el("p", { className: "offer-note", text: L(offer.note) }) : null,
-          orderButton(title, "btn", t("offers.order"))
+          orderButton(title, "btn", t("offers.order"), offer)
         ]),
         el("div", { className: "offer-media" }, [
-          picture(offer.image, title, { emojiFrom: "family feast" }),
+          picture(offer.image, altOf(offer, title), { emojiFrom: "family feast", sizes: "(min-width: 1180px) 600px, 100vw" }),
           save > 0 ? el("span", { className: "offer-save", text: t("offers.save", { n: save }) }) : null
         ])
       ]);
@@ -286,8 +310,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---------- Digital menu ----------
   let menuIndex = 0;
   function renderMenu() {
-    const categories = list(config.menu).filter(c => L(c.category) && list(c.items).length);
-    if (!categories.length) return hideSection("menu");
+    const all = list(config.menu);
+    if (!all.some(c => L(c.category) && list(c.items).length)) return hideSection("menu");
+    if (!$("menu-tabs")) return;
+    // A category page shows only its own category
+    const categories = (SITE && SITE.category !== undefined ? [all[SITE.category]] : all)
+      .map(c => ({ ...c, items: list(c.items).filter(i => isAvailable(i)) })).filter(c => L(c.category) && c.items.length);
+    document.querySelector(".menu-tabs-wrap").hidden = categories.length < 2;
 
     const tabs = $("menu-tabs");
     const panels = $("menu-panels");
@@ -309,7 +338,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return node;
       }));
       const panel = el("div", { className: "menu-panel", id, role: "tabpanel", "aria-labelledby": `${id}-tab`, tabindex: "0" }, [
-        el("h3", { className: "menu-category-title", text: L(cat.category) }), grid
+        el("h3", { className: "menu-category-title" }, categories.length > 1 ? linked(detailUrl("menu", cat), L(cat.category)) : L(cat.category)), grid
       ]);
       panel.hidden = !selected;
       panels.append(panel);
@@ -328,12 +357,12 @@ document.addEventListener("DOMContentLoaded", () => {
       return el("span", { className: `tag tag-${key}`, text: key === "spicy" ? `🌶 ${text}` : text });
     });
     return el("article", { className: "menu-item spot" }, [
-      el("div", { className: "menu-item-media" }, picture(item.image, name, { width: 112, height: 112, emojiFrom: item.name })),
+      el("div", { className: "menu-item-media" }, picture(item.image, altOf(item, name), { width: 112, height: 112, emojiFrom: item.name, sizes: "112px" })),
       el("div", { className: "menu-item-body" }, [
-        el("div", { className: "menu-item-head" }, [el("h4", { text: name }), sizes.length ? null : formatPrice(item.price)]),
+        el("div", { className: "menu-item-head" }, [el("h4", {}, linked(detailUrl("menu", item), name)), sizes.length ? null : formatPrice(item.price)]),
         L(item.description) ? el("p", { text: L(item.description) }) : null,
         sizes.length ? el("div", { className: "menu-sizes" }, sizes.map(s => el("span", {}, [`${L(s.label)} `, el("b", { text: pick(s.price), dir: "ltr" }), ` ${t("currency")}`]))) : null,
-        el("div", { className: "menu-item-foot" }, [...tags, orderButton(name, "menu-order", t("menu.order"))])
+        el("div", { className: "menu-item-foot" }, [...tags, orderButton(name, "menu-order", t("menu.order"), item)])
       ])
     ]);
   }
@@ -402,6 +431,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return { value, suffix: pick(s.suffix), label: L(s.label) };
     }).filter(s => s.label && !isNaN(s.value) && s.value > 0);
     if (!stats.length) return hideSection("stats");
+    if (!$("stats-grid")) return;
     statTargets.length = 0;
     $("stats-grid").replaceChildren(...stats.map(s => {
       const final = s.value.toLocaleString("en-US");
@@ -437,12 +467,13 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderAbout() {
     const about = config.about || {};
     if (!L(about.title) && !strings(about.paragraphs).length) return hideSection("about");
+    if (!$("about-media")) return;
     setText("about-subtitle", L(about.subtitle) || t("about.eyebrow"));
     setText("about-title", L(about.title));
     $("about-text").replaceChildren(...strings(about.paragraphs).map(p => el("p", { text: p })));
     const media = $("about-media");
     media.classList.add("reveal-img");
-    media.replaceChildren(picture(about.image, `${brand()} - ${L(about.subtitle)}`, { emojiFrom: "broast", width: 900, height: 1100 }));
+    media.replaceChildren(picture(about.image, altOf(about, `${brand()} - ${L(about.subtitle)}`), { emojiFrom: "broast", width: 900, height: 1100, sizes: "(min-width: 900px) 520px, 100vw" }));
 
     // Rotating stamp (decorative): brand name set on a circle
     const ns = "http://www.w3.org/2000/svg";
@@ -473,14 +504,15 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderGallery() {
     const items = list(config.gallery).filter(g => pick(g.image) || L(g.caption));
     if (!items.length) return hideSection("gallery");
+    if (!$("gallery-grid")) return;
     galleryItems = [];
     const nodes = items.map(item => {
       const caption = L(item.caption);
       const src = safeUrl(item.image);
       if (!src) return el("div", { className: "gallery-item is-placeholder" }, [placeholder(caption), caption ? el("span", { className: "caption", text: caption }) : null]);
-      const index = galleryItems.push({ src, caption }) - 1;
+      const index = galleryItems.push({ src, caption, alt: altOf(item, caption) }) - 1;
       return el("button", { type: "button", className: "gallery-item reveal", "aria-label": caption ? t("gallery.view", { caption }) : t("gallery.viewer"), "data-index": index }, [
-        picture(src, ""),
+        picture(item.image, altOf(item, caption), { sizes: "(min-width: 720px) 50vw, 100vw" }),
         caption ? el("span", { className: "caption", text: caption, "aria-hidden": "true" }) : null
       ]);
     });
@@ -494,7 +526,7 @@ document.addEventListener("DOMContentLoaded", () => {
     lightboxIndex = (i + galleryItems.length) % galleryItems.length;
     const item = galleryItems[lightboxIndex];
     $("lightbox-img").src = item.src;
-    $("lightbox-img").alt = item.caption || t("gallery.viewer");
+    $("lightbox-img").alt = item.alt || item.caption || t("gallery.viewer");
     setText("lightbox-caption", item.caption);
   }
   function initLightbox() {
@@ -519,8 +551,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderTestimonials() {
     const reviews = list(config.testimonials).filter(r => L(r.text));
     if (!reviews.length) return hideSection("testimonials");
+    if (!$("testimonial-track")) return;
     const bg = safeUrl((config.backgrounds || {}).testimonials);
-    if (bg) $("testimonials").style.setProperty("--section-bg", `url("${new URL(bg, document.baseURI).href}")`);
+    if (bg && !PRERENDER) $("testimonials").style.setProperty("--section-bg", `url("${new URL(bg, document.baseURI).href}")`);
     const track = $("testimonial-track");
     track.replaceChildren(...reviews.map(r => {
       const rating = Math.max(0, Math.min(5, Math.round(Number(r.rating) || 5)));
@@ -595,6 +628,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderCatering() {
     const c = config.catering || {};
     if (!c.enabled) return hideSection("catering");
+    if (!$("catering")) return;
     $("catering").hidden = false;
     setText("catering-title", L(c.title) || t("catering.eyebrow"));
     // Avoid repeating the eyebrow when it matches the title
@@ -604,7 +638,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("catering-points").replaceChildren(...strings(c.points).map(p => el("li", { text: p })));
     const media = $("catering-media");
     media.classList.add("reveal-img");
-    media.replaceChildren(picture(c.image, L(c.title), { emojiFrom: "catering" }));
+    media.replaceChildren(picture(c.image, altOf(c, L(c.title)), { emojiFrom: "catering", sizes: "(min-width: 900px) 640px, 100vw" }));
     setText("catering-cta", L(c.ctaLabel) || t("catering.eyebrow"));
   }
 
@@ -612,7 +646,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderContact() {
     const quick = $("contact-quick");
     const footer = $("footer-contact");
-    quick.replaceChildren();
+    if (quick) quick.replaceChildren();
     footer.replaceChildren();
     const phone = pick(contact.phone);
     const wa = whatsappLink(contact.whatsapp, L(config.whatsappGreeting));
@@ -625,7 +659,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     rows.forEach(row => {
       const attrs = { href: row.href, target: row.external ? "_blank" : undefined, rel: row.external ? "noopener" : undefined };
-      quick.append(el("li", {}, el("a", attrs, [
+      if (quick) quick.append(el("li", {}, el("a", attrs, [
         el("span", { className: "ci" }, svgIcon(row.icon, "")),
         el("span", {}, [el("small", { text: row.label }), el("strong", { text: row.value, dir: row.ltr ? "ltr" : undefined })])
       ])));
@@ -647,7 +681,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let branchOrder = null;   // branch indexes sorted by distance once the visitor shares location
   let branchDistances = {};
   let activeBranch = -1;
-  const allBranches = () => list(config.branches).filter(b => L(b.name) || L(b.address));
+  // A branch page shows only its own branch
+  const allBranches = () => list(config.branches).filter((b, i) => (L(b.name) || L(b.address)) && (!SITE || SITE.branch === undefined || SITE.branch === i));
 
   function showMap(index) {
     const branches = allBranches();
@@ -667,6 +702,13 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderLocations() {
     const branches = allBranches();
     if (!branches.length) return hideSection("locations");
+
+    // Footer opening hours (first branch)
+    const hours = $("footer-hours");
+    hours.replaceChildren(...list(branches[0].hours).map(h => el("li", { className: "hours-row" }, [el("span", { text: L(h.day) }), el("span", { text: L(h.time) })])));
+    if (branches.length > 1) hours.append(el("li", {}, el("a", { href: siteHref("#locations"), text: `${t("footer.allHours")} ${isRtl() ? "←" : "→"}` })));
+    if (!$("branch-list")) return;
+
     const city = L(config.city);
     setText("locations-subtitle", branches.length > 1 ? t("locations.subtitleMany", { n: branches.length, city }) : t("locations.subtitleOne", { city }));
 
@@ -675,7 +717,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const branch = branches[index];
       const name = L(branch.name) || t("locations.branch", { n: index + 1 });
       const phone = pick(branch.phone) || pick(contact.phone);
-      const open = isOpenNow(branch.schemaHours, pick(config.timeZone));
+      const open = PRERENDER ? null : isOpenNow(branch.schemaHours, pick(config.timeZone), undefined, branch.specialHours);
       const meta = el("ul", { className: "branch-meta" });
       if (L(branch.address)) meta.append(el("li", {}, [svgIcon("i-pin", ""), el("span", { text: L(branch.address) })]));
       if (phone) meta.append(el("li", {}, [svgIcon("i-phone", ""), el("a", { href: telHref(phone), dir: "ltr", text: phone })]));
@@ -685,15 +727,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const actions = el("div", { className: "branch-actions" }, [
         phone ? el("a", { className: "btn btn-sm", href: telHref(phone) }, [svgIcon("i-phone"), el("span", { text: t("locations.call") })]) : null,
         wa ? el("a", { className: "btn btn-sm btn-whatsapp", href: wa, target: "_blank", rel: "noopener" }, [svgIcon("i-whatsapp"), el("span", { text: t("locations.whatsapp") })]) : null,
-        safeUrl(branch.mapLink) ? el("a", { className: "btn btn-sm btn-glass", href: safeUrl(branch.mapLink), target: "_blank", rel: "noopener" }, [svgIcon("i-directions"), el("span", { text: t("locations.directions") })]) : null
+        safeUrl(branch.mapLink) ? el("a", { className: "btn btn-sm btn-glass", "data-track": "directions_click", href: safeUrl(branch.mapLink), target: "_blank", rel: "noopener" }, [svgIcon("i-directions"), el("span", { text: t("locations.directions") })]) : null
       ]);
       if (branches.length > 1 && safeUrl(branch.mapEmbed)) {
         actions.append(el("button", { type: "button", className: "btn btn-sm btn-outline", "data-show-map": index, text: t("locations.showOnMap") }));
       }
       const dist = branchDistances[index];
-      return el("article", { className: "branch-card reveal", "data-index": index }, [
+      return el("article", { className: "branch-card reveal", "data-index": index, "data-branch": pick(branch.name, "en") }, [
         el("div", { className: "branch-head" }, [
-          el("h3", { text: name }),
+          el("h3", {}, linked(SITE && SITE.branch === undefined ? detailUrl("locations", branch) : "", name)),
           open === null ? null : el("span", { className: `open-badge ${open ? "is-open" : "is-closed"}`, text: t(open ? "locations.openNow" : "locations.closedNow") })
         ]),
         dist !== undefined ? el("span", { className: "branch-distance", text: `${pos === 0 ? `${t("locations.nearest")} · ` : ""}${t("locations.away", { km: dist.toFixed(1) })}` }) : null,
@@ -713,11 +755,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // "Use my location" only makes sense with 2+ branches that have coordinates
     const geoBranches = branches.filter(b => b.geo && pick(b.geo.lat) && pick(b.geo.lng));
     $("locate-btn").hidden = !(geoBranches.length > 1 && "geolocation" in navigator);
-
-    // Footer opening hours (first branch)
-    const hours = $("footer-hours");
-    hours.replaceChildren(...list(branches[0].hours).map(h => el("li", { className: "hours-row" }, [el("span", { text: L(h.day) }), el("span", { text: L(h.time) })])));
-    if (branches.length > 1) hours.append(el("li", {}, el("a", { href: "#locations", text: `${t("footer.allHours")} ${isRtl() ? "←" : "→"}` })));
   }
 
   function initLocations() {
@@ -884,11 +921,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   renderAll();
-  initMenuTabs();
-  initStats();
-  initLightbox();
-  initSlider();
-  initLocations();
+  if (PRERENDER) return; // build.js only needs the HTML
+  if ($("menu-tabs")) initMenuTabs();
+  if ($("stats-grid")) initStats();
+  if ($("gallery-grid")) initLightbox();
+  if ($("testimonial-track")) initSlider();
+  if ($("branch-list")) initLocations();
   initNavigation();
   initSpotlight();
   initReveal();

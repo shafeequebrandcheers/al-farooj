@@ -159,5 +159,28 @@ window.I18N.ar = {
   "float.order": "اطلب",
   "float.top": "العودة للأعلى",
 
+  "consent.label": "إشعار ملفات تعريف الارتباط",
+  "consent.text": "نستخدم ملفات تعريف الارتباط لقياس الزيارات وتحسين الموقع، ولا يبدأ التتبع إلا بموافقتك.",
+  "consent.accept": "موافق",
+  "consent.decline": "رفض",
+  "consent.settings": "إعدادات ملفات تعريف الارتباط",
+  "page.breadcrumb": "مسار التنقل",
+  "page.related": "المزيد من هذا القسم",
+  "page.back": "المنيو الكامل",
+  "page.allOffers": "جميع العروض",
+  "page.ingredients": "المكونات",
+  "page.allergens": "مسببات الحساسية",
+  "page.facilities": "المرافق",
+  "page.photos": "الصور",
+  "page.specialHours": "أوقات العمل في العطلات",
+  "page.closed": "مغلق",
+  "page.gbp": "عرض على Google",
+  "page.read": "اقرأ المزيد",
+  "page.updated": "آخر تحديث: {date}",
+  "page.by": "بقلم {author}",
+  "page.availableAt": "متوفر في",
+  "page.notFound": "الصفحة غير موجودة",
+  "page.notFoundText": "ربما تم نقل هذه الصفحة. جرّب المنيو أو عُد إلى الصفحة الرئيسية.",
+
   "currency": "ر.س"
 };

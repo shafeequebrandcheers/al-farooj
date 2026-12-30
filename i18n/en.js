@@ -162,5 +162,28 @@ window.I18N.en = {
   "float.order": "Order",
   "float.top": "Back to top",
 
+  "consent.label": "Cookie notice",
+  "consent.text": "We use cookies to measure visits and improve our website. Tracking starts only if you accept.",
+  "consent.accept": "Accept",
+  "consent.decline": "Decline",
+  "consent.settings": "Cookie settings",
+  "page.breadcrumb": "Breadcrumb",
+  "page.related": "More from this category",
+  "page.back": "Full menu",
+  "page.allOffers": "All offers",
+  "page.ingredients": "Ingredients",
+  "page.allergens": "Allergens",
+  "page.facilities": "Facilities",
+  "page.photos": "Photos",
+  "page.specialHours": "Holiday hours",
+  "page.closed": "Closed",
+  "page.gbp": "View on Google",
+  "page.read": "Read more",
+  "page.updated": "Last updated: {date}",
+  "page.by": "By {author}",
+  "page.availableAt": "Available at",
+  "page.notFound": "Page not found",
+  "page.notFoundText": "This page may have moved. Try the menu or go back to the home page.",
+
   "currency": "SAR"
 };

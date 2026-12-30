@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const href = whatsappLink(number, lines.join("\n"));
     const opened = window.open(href, "_blank", "noopener");
     if (!opened) window.location.href = href;
-    if (typeof window.trackLead === "function") window.trackLead(fields.type.value);
+    if (typeof window.trackLead === "function") window.trackLead(fields.type.value, branch && window.SiteHelpers.pick(branch.name, "en"));
 
     showStatus("form.status");
     form.reset();

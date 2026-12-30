@@ -81,7 +81,11 @@
   }
 
   document.addEventListener("click", event => {
-    if (event.target.closest("[data-lang-toggle]")) setLang(lang === "ar" ? "en" : "ar");
+    const toggle = event.target.closest("[data-lang-toggle]");
+    if (!toggle) return;
+    // Generated pages: the toggle is a normal link to the same page in the other language
+    if (window.SITE) { try { localStorage.setItem(STORAGE_KEY, toggle.hreflang); } catch (e) { /* ignore */ } return; }
+    setLang(lang === "ar" ? "en" : "ar");
   });
 
   window.I18n = {
