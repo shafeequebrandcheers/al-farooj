@@ -16,16 +16,8 @@
       "caption": { "en": "Burgers made to order", "ar": "برجر يُحضَّر عند الطلب" }
     },
     {
-      "image": "images/gallery-4.webp",
-      "caption": { "en": "Inside our restaurant", "ar": "داخل مطعمنا" }
-    },
-    {
       "image": "images/gallery-5.webp",
       "caption": { "en": "Chicken tortilla wrap", "ar": "تورتيلا دجاج" }
-    },
-    {
-      "image": "images/gallery-6.webp",
-      "caption": { "en": "Order counter", "ar": "كاونتر الطلبات" }
     }
   ]
 }

@@ -37,7 +37,6 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
     const other = pick(config.brandName, otherLang);
     setText("brand-name", name);
     setText("footer-brand", name);
-    setText("footer-wordmark", name);
     const alt = $("brand-name-alt");
     alt.textContent = other && other !== name ? other : "";
     alt.hidden = !alt.textContent;
@@ -64,7 +63,7 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
     $("whatsapp-float").hidden = !href || config.whatsappButton === false;
 
     const phone = pick(contact.phone) || pick((list(config.branches)[0] || {}).phone);
-    ["mobile-call", "journey-call"].forEach(id => { const a = $(id); if (!a) return; if (phone) a.href = telHref(phone); else a.hidden = true; });
+    if (phone) $("mobile-call").href = telHref(phone); else $("mobile-call").hidden = true;
   }
 
   // ---------- Hero ----------
@@ -75,40 +74,11 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
     eyebrow.textContent = L(hero.eyebrow);
     eyebrow.hidden = !L(hero.eyebrow);
 
-    // Headline split into words for the reveal; the last sentence gets the accent style
+    // The last sentence of the headline gets the accent colour, on its own line
     const headline = L(hero.headline) || L(config.tagline);
     const parts = headline.match(/^(.*[.!?؟])\s+([^.!?؟]+[.!?؟]?)$/);
-    const title = $("hero-title");
-    title.replaceChildren();
-    let i = 0;
-    const words = (str, cls) => {
-      const line = el("span", { className: `line ${cls || ""}`.trim() });
-      str.split(/\s+/).filter(Boolean).forEach((w, idx, arr) => {
-        line.append(el("span", { className: "word" }, el("span", { className: "word-inner", style: `--i:${i++}`, text: w })));
-        if (idx < arr.length - 1) line.append(" ");
-      });
-      return line;
-    };
-    if (parts) title.append(words(parts[1]), " ", words(parts[2], "accent"));
-    else title.append(words(headline));
-
+    $("hero-title").replaceChildren(...(parts ? [el("span", { className: "line", text: parts[1] }), " ", el("span", { className: "line accent", text: parts[2] })] : [headline]));
     setText("hero-text", L(hero.description) || L(config.description));
-
-    $("hero-highlights").replaceChildren(...strings(hero.highlights).map(item => el("li", {}, [svgIcon("i-check"), item])));
-
-    $("hero-cards").replaceChildren(...list(hero.cards).map(c => el("div", { className: "hero-card glass" }, [
-      el("span", { className: "hero-card-icon", text: L(c.icon) || "★" }),
-      el("div", {}, [el("strong", { text: L(c.title) }), L(c.text) ? el("span", { text: L(c.text) }) : null])
-    ])));
-
-
-    // Fade-in sequence after the headline
-    const delay = 0.35 + i * 0.08;
-    [[eyebrow, -delay + 0.15], [$("hero-text"), 0], [document.querySelector(".hero-actions"), 0.12], [$("hero-highlights"), 0.24], [$("hero-cards"), 0.36]].forEach(([node, extra]) => {
-      if (!node) return;
-      node.classList.add("hero-fade");
-      node.style.setProperty("--delay", `${(delay + extra).toFixed(2)}s`);
-    });
 
     // Photo (a video, if set, is started by the browser script)
     const media = $("hero-media");
@@ -117,21 +87,13 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
     if (safeUrl(hero.video)) media.dataset.video = safeUrl(hero.video);
   }
 
-  // ---------- Marquee ----------
-  function renderMarquee() {
-    if (!$("marquee-track")) return;
-    const items = [1, 2, 3, 4, 5, 6].map(n => t(`marquee.${n}`)).filter(s => !/^marquee\./.test(s));
-    const group = () => el("div", { className: "marquee-group" }, [...items, ...items].map(s => el("span", { text: s })));
-    $("marquee-track").replaceChildren(group(), group());
-  }
-
   // ---------- Features ----------
   function renderFeatures() {
     const items = list(config.features);
     if (!items.length) return hideSection("features");
     if (!$("features-grid")) return;
     const nodes = items.map(f => el("div", { className: "feature reveal" }, [
-      el("span", { className: "feature-icon", "aria-hidden": "true", text: L(f.icon) || "★" }),
+      f.icon ? svgIcon(`i-${f.icon}`, "feature-icon") : null,
       el("div", {}, [el("h3", { text: L(f.title) }), L(f.text) ? el("p", { text: L(f.text) }) : null])
     ]));
     stagger(nodes);
@@ -157,8 +119,6 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
     const offers = list(config.offers).filter(o => L(o.title) && isAvailable(o, pick(config.timeZone)));
     if (!offers.length) return hideSection("offers");
     if (!$("offers-grid")) return;
-    const bg = safeUrl((config.backgrounds || {}).offers);
-    if (bg) $("offers").dataset.bg = bg;
     const nodes = offers.map(offer => {
       const title = L(offer.title);
       const price = formatPrice(offer.price);
@@ -230,9 +190,9 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
       const key = tag.toLowerCase();
       const label = t(`tag.${key}`);
       const text = label.startsWith("tag.") ? tag : label;
-      return el("span", { className: `tag tag-${key}`, text: key === "spicy" ? `🌶 ${text}` : text });
+      return el("span", { className: `tag tag-${key}`, text });
     });
-    return el("article", { className: "menu-item spot" }, [
+    return el("article", { className: "menu-item" }, [
       el("div", { className: "menu-item-media" }, picture(item.image, altOf(item, name), { emojiFrom: item.name, sizes: "112px" })),
       el("div", { className: "menu-item-body" }, [
         el("div", { className: "menu-item-head" }, [el("h4", {}, linked(detailUrl("menu", item), name)), sizes.length ? null : formatPrice(item.price)]),
@@ -242,25 +202,6 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
         el("div", { className: "menu-item-foot" }, [...tags, orderButton(name, "menu-order", t("menu.order"), item)])
       ])
     ]);
-  }
-
-  // ---------- Stats ----------
-  function renderStats() {
-    const stats = list(config.stats).map(s => {
-      const value = s.value === "branches" ? list(config.branches).length : Number(pick(s.value));
-      return { value, suffix: pick(s.suffix), label: L(s.label) };
-    }).filter(s => s.label && !isNaN(s.value) && s.value > 0);
-    if (!stats.length) return hideSection("stats");
-    if (!$("stats-grid")) return;
-    $("stats-grid").replaceChildren(...stats.map(s => {
-      const final = s.value.toLocaleString("en-US");
-      const num = el("span", { className: "stat-num", "data-value": s.value, text: final });
-      return el("div", { className: "stat" }, [
-        el("span", { className: "stat-value", "aria-hidden": "true" }, [num, s.suffix]),
-        el("span", { className: "sr-only-text", text: `${final}${s.suffix}` }),
-        el("span", { className: "stat-label", text: s.label })
-      ]);
-    }));
   }
 
   // ---------- About ----------
@@ -274,23 +215,6 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
     const media = $("about-media");
     media.classList.add("reveal-img");
     media.replaceChildren(picture(about.image, altOf(about, `${brand()} - ${L(about.subtitle)}`), { emojiFrom: "broast", sizes: "(min-width: 900px) 520px, 100vw" }));
-
-    // Rotating stamp (decorative): brand name set on a circle
-    const ns = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox", "0 0 100 100");
-    const defs = document.createElementNS(ns, "defs");
-    const path = document.createElementNS(ns, "path");
-    path.setAttribute("id", "stamp-circle");
-    path.setAttribute("d", "M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0");
-    defs.append(path);
-    const textNode = document.createElementNS(ns, "text");
-    const tp = document.createElementNS(ns, "textPath");
-    tp.setAttribute("href", "#stamp-circle");
-    tp.textContent = `${pick(config.brandName, "en")} • ${pick(config.city, "en") || "Fresh"} • `.toUpperCase();
-    textNode.append(tp);
-    svg.append(defs, textNode);
-    media.append(el("span", { className: "about-stamp", "aria-hidden": "true" }, [svg, el("span", { text: "🍗" })]));
 
     $("about-pillars").replaceChildren(...list(about.pillars).map((p, i) => el("li", {}, [
       el("span", { className: "pillar-num", "aria-hidden": "true", text: String(i + 1).padStart(2, "0") }),
@@ -322,8 +246,6 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
     const reviews = list(config.testimonials).filter(r => L(r.text));
     if (!reviews.length) return hideSection("testimonials");
     if (!$("testimonial-track")) return;
-    const bg = safeUrl((config.backgrounds || {}).testimonials);
-    if (bg) $("testimonials").dataset.bg = bg;
     const track = $("testimonial-track");
     track.replaceChildren(...reviews.map(r => {
       const rating = Math.max(0, Math.min(5, Math.round(Number(r.rating) || 5)));
@@ -416,9 +338,9 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
 
       const wa = whatsappLink(pick(branch.whatsapp) || contact.whatsapp, t("locations.greeting", { brand: brand(), branch: name }));
       const actions = el("div", { className: "branch-actions" }, [
-        phone ? el("a", { className: "btn btn-sm", href: telHref(phone) }, [svgIcon("i-phone"), el("span", { text: t("locations.call") })]) : null,
-        wa ? el("a", { className: "btn btn-sm btn-whatsapp", href: wa, target: "_blank", rel: "noopener" }, [svgIcon("i-whatsapp"), el("span", { text: t("locations.whatsapp") })]) : null,
-        safeUrl(branch.mapLink) ? el("a", { className: "btn btn-sm btn-glass", "data-track": "directions_click", href: safeUrl(branch.mapLink), target: "_blank", rel: "noopener" }, [svgIcon("i-directions"), el("span", { text: t("locations.directions") })]) : null
+        phone ? el("a", { className: "btn btn-sm btn-outline", href: telHref(phone) }, [svgIcon("i-phone"), el("span", { text: t("locations.call") })]) : null,
+        wa ? el("a", { className: "btn btn-sm", href: wa, target: "_blank", rel: "noopener" }, [svgIcon("i-whatsapp"), el("span", { text: t("locations.whatsapp") })]) : null,
+        safeUrl(branch.mapLink) ? el("a", { className: "btn btn-sm btn-outline", "data-track": "directions_click", href: safeUrl(branch.mapLink), target: "_blank", rel: "noopener" }, [svgIcon("i-directions"), el("span", { text: t("locations.directions") })]) : null
       ]);
       if (branches.length > 1 && safeUrl(branch.mapEmbed)) {
         actions.append(el("button", { type: "button", className: "btn btn-sm btn-outline", "data-show-map": index, text: t("locations.showOnMap") }));
@@ -447,13 +369,13 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
     const a = config.announcement || {};
     if (!L(a.text)) return;
     setText("announcement-text", L(a.text));
-    if (L(a.linkLabel) && a.link) {
+    if (a.link) {
       const link = $("announcement-link");
       link.setAttribute("href", a.link);
-      link.textContent = `${L(a.linkLabel)} ${isRtl() ? "←" : "→"}`;
-      link.hidden = false;
+      if (L(a.linkLabel)) setText("announcement-more", `${L(a.linkLabel)} ${isRtl() ? "←" : "→"}`);
       if (/^https?:/.test(a.link)) { link.target = "_blank"; link.rel = "noopener"; }
     }
+    document.documentElement.classList.add("has-offer-bar");
     $("announcement").hidden = false;
   }
 
@@ -463,6 +385,8 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
     const option = (value, text) => { const o = el("option", { text }); o.setAttribute("value", value); return o; };
     const types = list((config.enquiry || {}).types).filter(type => type.id !== "catering" || (config.catering || {}).enabled);
     $("enq-type").replaceChildren(...types.map(type => option(type.id, L(type))));
+    // The catering page starts with the catering choice
+    if (page.type === "catering") { const o = $("enq-type").querySelector('[value="catering"]'); if (o) o.setAttribute("selected", ""); }
     const branches = list(config.branches);
     $("enq-branch-group").hidden = branches.length < 2;
     $("enq-branch").replaceChildren(option("", t("form.branchAny")), ...branches.map((b, i) => option(i, L(b.name))));
@@ -472,12 +396,10 @@ module.exports = function renderSections({ document, config, t, page, detailUrl,
   renderAnnouncement();
   renderWhatsApp();
   renderHero();
-  renderMarquee();
   renderFeatures();
   renderSignature();
   renderOffers();
   renderMenu();
-  renderStats();
   renderAbout();
   renderGallery();
   renderTestimonials();

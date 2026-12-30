@@ -4,10 +4,9 @@
   "toConfirm": [
     "Hero wording",
     "Signature dishes: names, photos and that each one matches the linked menu item",
-    "Numbers in \"stats\"",
     "Halal and supplier claims"
   ],
-  "review": [ "hero.eyebrow", "stats: \"سنوات من النكهة\"", "seo and page texts" ],
+  "review": [ "hero.eyebrow", "seo and page texts" ],
   "label": { "en": "Home", "ar": "الرئيسية" },
   "seo": {
     "title": { "en": "Broast Al Furooj | Crispy Broasted Chicken in Madinah", "ar": "بروست الفروج | بروست مقرمش في المدينة المنورة" },
@@ -26,28 +25,11 @@
       "ar": "دجاج طري متبّل بعناية ومقلي بالضغط عند الطلب — مقرمش من الخارج وطري من الداخل، يُقدَّم ساخنًا مع صوص الثوم الخاص بنا."
     },
     "image": "images/hero.webp",
-    "video": "",
-    "highlights": [
-      { "en": "Fresh daily", "ar": "طازج يوميًا" },
-      { "en": "100% Halal", "ar": "حلال 100٪" },
-      { "en": "Hot & made to order", "ar": "ساخن ويُحضَّر عند الطلب" }
-    ],
-    "cards": [
-      {
-        "icon": "🔥",
-        "title": { "en": "Hot & Fresh", "ar": "ساخن وطازج" },
-        "text": { "en": "Fried to order in minutes", "ar": "يُقلى عند طلبك خلال دقائق" }
-      },
-      {
-        "icon": "🧄",
-        "title": { "en": "House Garlic Sauce", "ar": "صوص الثوم الخاص" },
-        "text": { "en": "With every broast meal", "ar": "مع كل وجبة بروست" }
-      }
-    ]
+    "video": ""
   },
   "features": [
     {
-      "icon": "🐔",
+      "icon": "chicken",
       "title": { "en": "Fresh Chicken", "ar": "دجاج طازج" },
       "text": {
         "en": "Prepared fresh every day, never sitting under a lamp.",
@@ -55,17 +37,17 @@
       }
     },
     {
-      "icon": "✅",
+      "icon": "halal",
       "title": { "en": "100% Halal", "ar": "حلال 100٪" },
       "text": { "en": "Halal chicken from trusted local suppliers.", "ar": "دجاج حلال من موردين محليين موثوقين." }
     },
     {
-      "icon": "⏱️",
+      "icon": "clock",
       "title": { "en": "Made to Order", "ar": "يُحضَّر عند طلبك" },
       "text": { "en": "Fried when you order, so it reaches you hot and crispy.", "ar": "نقليه لحظة طلبك ليصلك ساخنًا ومقرمشًا." }
     },
     {
-      "icon": "🧄",
+      "icon": "sauce",
       "title": { "en": "House Garlic Sauce", "ar": "صوص الثوم الخاص" },
       "text": { "en": "Our creamy garlic sauce comes with every broast meal.", "ar": "صوص الثوم الكريمي يرافق كل وجبة بروست." }
     }
@@ -109,28 +91,6 @@
       },
       "image": "images/signature-4.webp",
       "badge": { "en": "New", "ar": "جديد" }
-    }
-  ],
-  "backgrounds": { "offers": "images/hero.webp", "testimonials": "images/gallery-2.webp" },
-  "stats": [
-    {
-      "value": "branches",
-      "label": { "en": "Branches", "ar": "فروع" }
-    },
-    {
-      "value": 50000,
-      "suffix": "+",
-      "label": { "en": "Happy customers", "ar": "عميل سعيد" }
-    },
-    {
-      "value": 10,
-      "suffix": "+",
-      "label": { "en": "Years of flavour", "ar": "سنوات من النكهة" }
-    },
-    {
-      "value": 100,
-      "suffix": "%",
-      "label": { "en": "Halal chicken", "ar": "دجاج حلال" }
     }
   ]
 }

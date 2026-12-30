@@ -40,15 +40,20 @@ module.exports = function createRenderer(site) {
       item: () => ({ body: ui.detail(e, L(e.name), { back: linkTo("menu"), backLabel: t("page.back"), orderLabel: t("nav.order"), related: listOf(page.category.items).filter(i => i !== e && pick(i.slug) && isAvailable(i)).slice(0, 4) }) }),
       offer: () => ({ body: ui.detail(e, L(e.title), { back: linkTo("offers"), backLabel: t("page.allOffers"), orderLabel: t("offers.order") }) }),
       branch: () => ({ intro: L(e.address), body: ui.branchExtras(e) }),
-      faq: () => ({ body: ui.section(ui.faqList(listOf(e.items))) }),
+      faq: () => ({ body: ui.section(ui.faqList(listOf(e.items), "h2")) }),
       blog: () => ({ body: ui.section(ui.grid(posts.filter(p => (p.languages || LANGS).includes(lang)).map(p => ui.itemCard(p, { name: L(p.label), url: linkTo(`blog/${pick(p.slug)}`), text: L(p.intro), badge: L(p.category), heading: "h2", foot: false })))) }),
       post: () => ({ byline: [L(e.category), e.date, L(e.author) && t("page.by", { author: L(e.author) }), updated()].filter(Boolean).join(" · "), body: article() }),
       landing: () => ({ body: article() }),
       privacy: () => ({ byline: updated(), body: article() }),
-      404: () => ({ intro: t("page.notFoundText"), body: ui.section(`<p class="detail-actions"><a class="btn btn-lg" href="${link(home)}">${ui.esc(L(home.name))}</a>${byKey.has("menu") ? `<a class="btn btn-lg btn-glass" href="${linkTo("menu")}">${ui.esc(t("nav.menu"))}</a>` : ""}<a class="btn btn-lg btn-glass" href="${link(home, "ar")}" lang="ar" dir="rtl">الصفحة غير موجودة - الرئيسية</a></p>`) })
+      // Shown for any unknown address, so both languages get the same space
+      404: () => ({ head: `<section class="page-head theme-dark"><div class="container not-found">${LANGS.map(l => {
+        const text = translate(l);
+        const target = byKey.get("menu");
+        return `<div lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}"><${l === lang ? "h1" : "h2"}>${ui.esc(text("page.notFound"))}</${l === lang ? "h1" : "h2"}><p class="page-intro">${ui.esc(text("page.notFoundText"))}</p><p class="detail-actions"><a class="btn btn-lg" href="${link(home, l)}">${ui.esc(pick(home.name, l))}</a>${target ? `<a class="btn btn-lg btn-outline" href="${link(target, l)}">${ui.esc(text("nav.menu"))}</a>` : ""}</p></div>`;
+      }).join("")}</div></section>` })
     };
-    const { intro = L(e.intro), byline = "", body = "" } = kinds[page.type] ? kinds[page.type]() : {};
-    return { head: ui.pageHead(h1, intro, crumbs, byline), body };
+    const { head, intro = L(e.intro), byline = "", body = "" } = kinds[page.type] ? kinds[page.type]() : {};
+    return { head: head || ui.pageHead(h1, intro, crumbs, byline), body };
   }
 
   function headTags({ page, lang, m, root, esc, crumbs, isError }) {
@@ -75,7 +80,7 @@ module.exports = function createRenderer(site) {
       tag("name", "twitter:description", m.shareDescription || m.description),
       tag("name", "twitter:image", m.shareImage),
       tag("name", "google-site-verification", pick(seo.googleSiteVerification)),
-      `<link rel="icon" href="${config.logo ? esc(isHttp(config.logo) ? config.logo : root + config.logo) : `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🍗</text></svg>')}`}">`,
+      `<link rel="icon" href="${config.logo ? esc(isHttp(config.logo) ? config.logo : root + config.logo) : `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#F5B23B"/><text x="50" y="66" font-family="Georgia,serif" font-weight="700" font-style="italic" font-size="46" text-anchor="middle" fill="#140B07">BF</text></svg>')}`}">`,
       heroInfo ? `<link rel="preload" as="image" href="${root}${hero}" imagesrcset="${esc([...heroInfo.v.map(([w, f]) => `${root}${f} ${w}w`), `${root}${hero} ${heroInfo.w}w`].join(", "))}" imagesizes="100vw" fetchpriority="high">` : "",
       nodes.length ? `<script type="application/ld+json">${jsonForHtml({ "@context": "https://schema.org", "@graph": nodes })}</script>` : ""
     ].filter(Boolean).join("\n  ");
@@ -113,10 +118,11 @@ module.exports = function createRenderer(site) {
 
     // ----- Main content -----
     const crumbs = [];
-    if (page.sections) { // null = home page, which keeps every section
-      const main = document.getElementById("main");
-      main.replaceChildren(...page.sections.map(id => document.getElementById(id)));
-      if (!page.sections.includes("gallery")) document.getElementById("lightbox").remove();
+    const main = document.getElementById("main");
+    main.replaceChildren(...page.sections.map(id => document.getElementById(id)));
+    if (!page.sections.includes("gallery")) document.getElementById("lightbox").remove();
+    if (page.type !== "home") {
+      document.documentElement.classList.add("inner-page");
       if (!isError) {
         for (let p = page; p; p = p.parent) crumbs.unshift({ name: L(p.name), href: link(p), url: urlOf(p, lang) });
         crumbs.unshift({ name: L(home.name), href: link(home), url: urlOf(home, lang) });
@@ -125,6 +131,12 @@ module.exports = function createRenderer(site) {
       main.insertAdjacentHTML("afterbegin", inner.head);
       main.insertAdjacentHTML("beforeend", inner.body);
     }
+    // These pages already have a title, so the section title is kept for screen readers only
+    if (["menu", "category", "offers", "branches", "branch"].includes(page.type)) document.querySelectorAll("#menu, #offers, #locations").forEach(s => {
+      s.querySelectorAll(".section-header > .eyebrow, .section-header > p:not([role])").forEach(n => n.remove());
+      s.querySelector(".section-header").classList.add("is-compact");
+      s.querySelector("h2").classList.add("sr-only-text");
+    });
     renderSections({ document, config, t, page, detailUrl, elements });
 
     // ----- Footer links to pages that are not in the main navigation -----
@@ -134,7 +146,7 @@ module.exports = function createRenderer(site) {
     footer.insertAdjacentHTML("beforeend", `<li><button type="button" class="link-button" id="cookie-settings" hidden>${ui.esc(t("consent.settings"))}</button></li>`);
 
     // ----- "#section" links: navigation goes to the real pages, others stay when the section is here -----
-    const urls = { home: link(home), signature: `${link(home)}#signature`, gallery: `${link(home)}#gallery`, features: `${link(home)}#features` };
+    const urls = { home: link(home), signature: `${link(home)}#signature`, gallery: `${linkTo("about")}#gallery`, features: `${link(home)}#features` };
     [["menu"], ["offers"], ["about"], ["catering"], ["contact"], ["branches", "locations"]].forEach(([key, hash = key]) => { if (byKey.has(key)) urls[hash] = linkTo(key); });
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       const hash = a.getAttribute("href").slice(1);
@@ -142,6 +154,9 @@ module.exports = function createRenderer(site) {
       const nav = a.hasAttribute("data-nav") && !["signature", "gallery"].includes(hash);
       if (nav || !document.getElementById(hash)) a.setAttribute("href", urls[hash]);
     });
+
+    const cateringLink = document.getElementById("catering-cta");
+    if (cateringLink && !document.getElementById("contact") && byKey.has("catering")) cateringLink.setAttribute("href", `${linkTo("catering")}#contact`);
 
     // ----- Language switch: the same page in the other language -----
     const other = lang === "ar" ? "en" : "ar";

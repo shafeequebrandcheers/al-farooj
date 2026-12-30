@@ -23,8 +23,8 @@
   ],
   "announcement": {
     "text": {
-      "en": "🔥 Family Feast: 8 pieces + fries + drinks — ask about today's offer",
-      "ar": "🔥 وليمة العائلة: 8 قطع + بطاطس + مشروبات — اسأل عن عرض اليوم"
+      "en": "Family Feast: 8 pieces + fries + drinks",
+      "ar": "وليمة العائلة: 8 قطع + بطاطس + مشروبات"
     },
     "linkLabel": { "en": "See offers", "ar": "شاهد العروض" },
     "link": "#offers"

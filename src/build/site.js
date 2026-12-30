@@ -18,8 +18,8 @@ const isHttp = v => /^https?:\/\//i.test(v || "");
 const read = file => fs.readFileSync(path.join(ROOT, file), "utf8");
 
 // Joined in this order; later styles win over earlier ones
-const STYLES = ["tokens", "base", "header", "hero", "sections", "menu", "journey", "offers", "stats", "about", "reviews", "gallery", "catering", "contact", "branches", "footer", "floating", "lightbox", "motion", "adjustments", "pages"].map(f => `src/styles/${f}.css`);
-const SCRIPTS = ["src/shared/helpers.js", ...["page", "menu-tabs", "stats", "gallery", "reviews", "branches", "offers", "enquiry", "tracking"].map(f => `src/client/${f}.js`)];
+const STYLES = ["tokens", "base", "header", "hero", "sections", "menu", "offers", "about", "reviews", "gallery", "catering", "contact", "branches", "footer", "floating", "lightbox", "motion", "adjustments", "pages"].map(f => `src/styles/${f}.css`);
+const SCRIPTS = ["src/shared/helpers.js", ...["page", "menu-tabs", "gallery", "reviews", "branches", "offers", "enquiry", "tracking"].map(f => `src/client/${f}.js`)];
 
 // Every "page:..." link in published content must lead to a real page
 function checkLinks(files, byKey) {

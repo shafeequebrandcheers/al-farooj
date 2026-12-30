@@ -35,9 +35,9 @@ module.exports = function createRoutes(config, siteUrl) {
   posts.forEach(p => { if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date || "")) fail(`Blog post "${pick(p.slug)}" needs date: "YYYY-MM-DD"`); });
 
   const standard = (key, sections) => addPage({ key, type: key, entry: pagesConfig[key] || fail(`content/pages/${key}.json is missing`), name: pagesConfig[key].label, sections });
-  const home = standard("home", null); // null = every section of index.html
+  const home = standard("home", ["home", "signature", "menu", "offers", "about", "features", "testimonials", "catering", "locations"]);
   if (menu.length) {
-    const menuPage = standard("menu", ["menu", "how-to-order"]);
+    const menuPage = standard("menu", ["menu"]);
     menu.forEach((cat, index) => {
       if (pick(cat.slug)) addPage({ key: `menu/${pick(cat.slug)}`, type: "category", entry: cat, name: cat.name, parent: menuPage, sections: ["menu"], category: index });
       listOf(cat.items).filter(i => pick(i.slug) && isAvailable(i)).forEach(item =>
@@ -45,10 +45,10 @@ module.exports = function createRoutes(config, siteUrl) {
     });
   }
   if (offers.length) {
-    const offersPage = standard("offers", ["offers", "how-to-order"]);
+    const offersPage = standard("offers", ["offers"]);
     offers.filter(o => pick(o.slug)).forEach(o => addPage({ key: `offers/${pick(o.slug)}`, type: "offer", entry: o, name: o.title, parent: offersPage, sections: [] }));
   }
-  standard("about", ["about", "features", "stats", "gallery"]);
+  standard("about", ["about", "features", "gallery"]);
   if ((config.catering || {}).enabled) standard("catering", ["catering", "contact"]);
   if (branches.length) {
     const branchesPage = standard("branches", ["locations"]);

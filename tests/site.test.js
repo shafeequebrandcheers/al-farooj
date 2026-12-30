@@ -106,3 +106,18 @@ test("tracking markers are in place", () => {
   ["order_click", "directions_click"].forEach(name => assert.ok(d.querySelector(`[data-track="${name}"]`), name));
   assert.ok(d.querySelector("[data-branch] a[href^='tel:']"));
 });
+
+test("home stays short, and the gallery and form live on their own pages", () => {
+  const ids = rel => [...pages.get(BASE + rel).document.querySelectorAll("main > section[id]")].map(s => s.id);
+  assert.deepEqual(ids("en/"), ["home", "signature", "menu", "offers", "about", "features", "testimonials", "catering", "locations"]);
+  assert.ok(ids("en/about/").includes("gallery"));
+  assert.ok(ids("en/catering/").includes("contact"));
+  assert.equal(pages.get(`${BASE}ar/`).document.getElementById("catering-cta").getAttribute("href"), "../ar/catering/#contact");
+  assert.equal(pages.get(`${BASE}en/catering/`).document.querySelector("#enq-type option[selected]").value, "catering");
+});
+
+test("the 404 page speaks both languages", () => {
+  const d = new JSDOM(read("404.html")).window.document;
+  assert.equal(d.querySelectorAll("h1").length, 1);
+  ["en", "ar"].forEach(l => assert.equal(d.querySelectorAll(`.not-found [lang=${l}] a`).length, 2, l));
+});

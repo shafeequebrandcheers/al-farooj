@@ -45,7 +45,7 @@ module.exports = function createContent({ config, lang, root, t, elements, linkT
     }));
   }
 
-  const faqList = items => `<div class="faq-list">${items.map(f => `<details class="faq-item"><summary><h3>${esc(L(f.q))}</h3></summary><div>${paragraphs(f.a)}</div></details>`).join("\n")}</div>`;
+  const faqList = (items, heading = "h3") => `<div class="faq-list">${items.map(f => `<details class="faq-item"><summary><${heading}>${esc(L(f.q))}</${heading}></summary><div>${paragraphs(f.a)}</div></details>`).join("\n")}</div>`;
 
   function video(b) {
     const url = pick(b.url);
@@ -74,7 +74,7 @@ module.exports = function createContent({ config, lang, root, t, elements, linkT
 
   function pageHead(h1, intro, crumbs, meta = "") {
     const trail = crumbs.length ? `<nav class="breadcrumbs" aria-label="${esc(t("page.breadcrumb"))}"><ol>${crumbs.map((c, i) => `<li>${i < crumbs.length - 1 ? `<a href="${esc(c.href)}">${esc(c.name)}</a>` : `<span aria-current="page">${esc(c.name)}</span>`}</li>`).join("")}</ol></nav>` : "";
-    return `<section class="page-head theme-dark section-blobs"><div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div><div class="container">${trail}<h1>${esc(h1)}</h1>${intro ? `<p class="page-intro">${esc(intro)}</p>` : ""}${meta ? `<p class="page-meta">${esc(meta)}</p>` : ""}</div></section>`;
+    return `<section class="page-head theme-dark"><div class="container">${trail}<h1>${esc(h1)}</h1>${intro ? `<p class="page-intro">${esc(intro)}</p>` : ""}${meta ? `<p class="page-meta">${esc(meta)}</p>` : ""}</div></section>`;
   }
 
   // Dish or offer page
@@ -89,7 +89,7 @@ module.exports = function createContent({ config, lang, root, t, elements, linkT
 ${pick(entry.price) ? html(formatPrice(entry.price)) : entry.sizes ? html(sizeList(entry)) : ""}${old ? `<span class="price-old">${old} ${esc(t("currency"))}</span>` : ""}
 ${L(entry.note) ? `<p class="offer-note">${esc(L(entry.note))}</p>` : ""}${facts ? `<dl class="detail-facts">${facts}</dl>` : ""}
 ${pick(entry.endDate) ? `<p class="offer-note" data-ends="${esc(pick(entry.endDate))}" data-ended-text="${esc(t("offers.ended"))}" hidden></p>` : ""}
-<p class="detail-actions">${html(button(name, "btn btn-lg", orderLabel, entry))}<a class="btn btn-lg btn-glass" href="${esc(back)}">${esc(backLabel)}</a></p></div></div>`)
+<p class="detail-actions">${html(button(name, "btn btn-lg", orderLabel, entry))}<a class="btn btn-lg btn-outline" href="${esc(back)}">${esc(backLabel)}</a></p></div></div>`)
       + (related.length ? section(`<h2>${esc(t("page.related"))}</h2>${grid(related.map(i => itemCard(i)))}`, "section-alt") : "");
   }
 

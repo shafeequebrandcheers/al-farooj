@@ -61,3 +61,7 @@ test("offers end after their last day", () => {
   assert.equal(isAvailable({ endDate: "2999-01-01" }), true);
   assert.equal(isAvailable({ available: false }), false);
 });
+
+test("Arabic and Persian digits become 0-9", () => {
+  assert.equal(require("../src/shared/helpers.js").latinDigits("+٩٦٦ ٥٠ ۱۲۳"), "+966 50 123");
+});

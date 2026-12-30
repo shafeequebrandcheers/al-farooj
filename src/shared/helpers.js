@@ -84,7 +84,10 @@
       || on(-1, (day + 6) % 7).some(r => r.close <= r.open && minutes < r.close);
   }
 
-  const api = { pick, whatsappLink, itemPrice, localDate, isAvailable, parseHours, isOpenNow };
+  // Arabic and Persian digits -> 0-9
+  const latinDigits = value => String(value).replace(/[٠-٩۰-۹]/g, d => d.charCodeAt(0) & 15);
+
+  const api = { latinDigits, pick, whatsappLink, itemPrice, localDate, isAvailable, parseHours, isOpenNow };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SiteHelpers = api;
 })(typeof window !== "undefined" ? window : globalThis);

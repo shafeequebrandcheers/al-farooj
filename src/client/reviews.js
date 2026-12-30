@@ -1,4 +1,4 @@
-/* REVIEWS - slider with buttons, dots and gentle autoplay */
+/* REVIEWS - slider with buttons and dots */
 (() => {
   "use strict";
   const { $, reduceMotion, smooth, isRtl, t } = window.Page;
@@ -23,11 +23,15 @@
     const r = target.getBoundingClientRect();
     track.scrollBy({ left: isRtl() ? r.right - tr.right : r.left - tr.left, behavior: smooth() });
   }
+  // On wide screens several reviews are visible, so the last ones share a position and need no dot
   function updateDots() {
     const track = $("testimonial-track");
-    const atEnd = Math.abs(track.scrollLeft) + track.clientWidth >= track.scrollWidth - 4;
-    const i = atEnd && track.scrollWidth > track.clientWidth ? slides().length - 1 : currentSlide();
-    $("slider-dots").querySelectorAll(".slider-dot").forEach((d, n) => d.setAttribute("aria-current", n === i ? "true" : "false"));
+    const width = slides()[0].getBoundingClientRect().width;
+    const visible = Math.max(1, Math.round(track.clientWidth / width));
+    const last = Math.max(0, slides().length - visible);
+    const i = atEnd() ? last : Math.min(currentSlide(), last);
+    $("slider-dots").querySelectorAll(".slider-dot").forEach((d, n) => { d.hidden = n > last; d.setAttribute("aria-current", String(n === i)); });
+    slider.querySelector(".slider-controls").hidden = last === 0;
   }
 
   const track = $("testimonial-track");
@@ -42,18 +46,6 @@
     if (event.key === "ArrowRight") { event.preventDefault(); goToSlide(currentSlide() + (isRtl() ? -1 : 1)); }
     if (event.key === "ArrowLeft") { event.preventDefault(); goToSlide(currentSlide() + (isRtl() ? 1 : -1)); }
   });
-  // Gentle autoplay: only while visible, never while hovered/focused, off for reduced motion
-  if (reduceMotion.matches) return;
-  let paused = false, visible = false;
-  slider.addEventListener("pointerenter", () => { paused = true; });
-  slider.addEventListener("pointerleave", () => { paused = false; });
-  slider.addEventListener("focusin", () => { paused = true; });
-  slider.addEventListener("focusout", () => { paused = false; });
-  slider.addEventListener("touchstart", () => { paused = true; }, { passive: true });
-  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.5 }).observe(slider);
-  setInterval(() => {
-    if (paused || !visible || document.hidden) return;
-    if (atEnd()) goToSlide(0); else goToSlide(currentSlide() + 1);
-  }, 6000);
+  window.addEventListener("resize", updateDots, { passive: true });
   updateDots();
 })();

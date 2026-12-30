@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const { $, smooth, t } = window.Page;
-  const { whatsappLink } = window.SiteHelpers;
+  const { whatsappLink, latinDigits } = window.SiteHelpers;
   const form = $("enquiry-form");
   if (!form) return;
   const { brand, whatsapp, branches } = window.SITE.enquiry;
@@ -16,7 +16,7 @@
   };
   function validate(key) {
     const input = fields[key];
-    const errorKey = rules[key](input.value.trim());
+    const errorKey = rules[key](latinDigits(input.value.trim()));
     input.setAttribute("aria-invalid", errorKey ? "true" : "false");
     $(`${input.id}-error`).textContent = errorKey ? t(errorKey) : "";
     return !errorKey;
@@ -30,6 +30,7 @@
   document.addEventListener("click", event => {
     const trigger = event.target.closest("[data-enquiry-type]");
     if (!trigger) return;
+    event.preventDefault();
     if ([...fields.type.options].some(o => o.value === trigger.dataset.enquiryType)) fields.type.value = trigger.dataset.enquiryType;
     $("contact").scrollIntoView({ behavior: smooth() });
     setTimeout(() => fields.name.focus({ preventScroll: true }), 600);
@@ -46,7 +47,7 @@
       t("form.msgIntro", { brand }),
       "",
       `${t("form.msgName")}: ${fields.name.value.trim()}`,
-      `${t("form.msgPhone")}: ${fields.phone.value.trim()}`,
+      `${t("form.msgPhone")}: ${latinDigits(fields.phone.value.trim())}`,
       `${t("form.msgType")}: ${fields.type.selectedOptions[0].text}`,
       branch ? `${t("form.msgBranch")}: ${branch.name}` : null,
       "",

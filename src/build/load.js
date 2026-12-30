@@ -55,7 +55,7 @@ const inFolder = (files, folder) => Object.keys(files).filter(f => f.startsWith(
 function assemble(files) {
   const file = name => meta(files[name]);
   const { enquiry, whatsappButton, whatsappGreeting, whatsappOrderMessage, ...site } = file("site.json");
-  const { hero, features, signature, backgrounds, stats, ...home } = file("home.json");
+  const { hero, features, signature, ...home } = file("home.json");
   const { note, categories } = file("menu.json");
   const items = new Map(categories.flatMap(c => c.items).map(i => [i.id, i]));
   const { content: about, ...aboutPage } = file("pages/about.json");
@@ -63,9 +63,8 @@ function assemble(files) {
   return {
     ...site, hero, features,
     signatureDishes: signature.map(({ item, ...own }) => ({ ...items.get(item), ...own, slug: undefined, id: undefined })),
-    backgrounds,
     offers: file("offers.json").offers,
-    menu: categories, menuNote: note, stats, about,
+    menu: categories, menuNote: note, about,
     gallery: file("gallery.json").photos,
     testimonials: file("reviews.json").reviews,
     catering,
