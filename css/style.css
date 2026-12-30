@@ -902,3 +902,8 @@ main, .site-footer { overflow-x: clip; }
   .nav-links > a { padding-inline: 10px; }
   .nav-links > a::after { inset-inline: 10px; }
 }
+/* Mobile: the WhatsApp bubble floats just above the bottom action bar */
+.whatsapp-float { display: grid; }
+@media (max-width: 899.98px) {
+  .whatsapp-float { inline-size: 54px; block-size: 54px; inset-inline-end: 16px; inset-block-end: calc(88px + env(safe-area-inset-bottom)); }
+}
