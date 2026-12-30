@@ -1,12 +1,16 @@
-# Checks, builds and deploys the site to Netlify.
+# Checks, builds and deploys the site.
+# Host: GitHub Pages. To use Netlify instead, set the repository variable DEPLOY_TARGET to
+# "netlify" (Settings -> Secrets and variables -> Actions -> Variables) and do the setup below.
+#
+# With Netlify:
 #   drafts branch -> free preview  (https://drafts--<site>.netlify.app, never indexed)
 #   main branch   -> production    (skipped when nothing changed: each one uses Netlify credits)
 #   every night   -> rebuilds main so offers / posts with dates appear and expire
 # Every push is first checked against admin/access.json: an SEO analyst's change to
 # admin-only files is put back and nothing is deployed.
-# Setup (once): docs/ADMIN.md. Secrets NETLIFY_AUTH_TOKEN, NETLIFY_SITE_ID.
+# Netlify setup (once): docs/ADMIN.md. Secrets NETLIFY_AUTH_TOKEN, NETLIFY_SITE_ID.
 # Variables SITE_URL (live address) and PREVIEW_URL (drafts address).
-name: Deploy to Netlify
+name: Build and deploy
 
 on:
   push:
@@ -108,17 +112,21 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           PREVIEW_URL: ${{ vars.PREVIEW_URL }}
+          TARGET: ${{ vars.DEPLOY_TARGET || 'github' }}
         run: |
-          if [ "${{ github.ref_name }}" = "main" ]; then
+          if [ "$TARGET" != "netlify" ] && [ "${{ github.ref_name }}" = "main" ]; then
+            node build.js --hosting github --base-url "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
+          elif [ "${{ github.ref_name }}" = "main" ]; then
             node build.js ${SITE_URL:+--base-url "$SITE_URL"}
           else
             node build.js --preview ${PREVIEW_URL:+--base-url "$PREVIEW_URL"}
           fi
           node scripts/build-id.js dist
 
-      # Production deploys cost credits: skip when the live site already has this exact build
+      # Netlify production deploys cost credits: skip when the live site already has this exact build
       - name: Compare with the live site
         id: compare
+        if: vars.DEPLOY_TARGET == 'netlify'
         env:
           SITE_URL: ${{ vars.SITE_URL }}
         run: |
@@ -134,10 +142,45 @@ jobs:
           retention-days: 1
           include-hidden-files: true
 
+  github-pages:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: always() && needs.build.result == 'success' && github.ref_name == 'main' && vars.DEPLOY_TARGET != 'netlify'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      # While Settings -> Pages -> Source is "Deploy from a branch", GitHub also publishes the raw
+      # project files on every push. Let that finish first, so the built site is always the last one.
+      - name: Wait for GitHub's own Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 40); do
+            BUSY=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&per_page=50" --jq '[.workflow_runs[] | select(.name == "pages build and deployment" and .status != "completed")] | length')
+            if [ "$BUSY" = "0" ]; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::GitHub's own Pages build did not finish. Re-run this job."; exit 1
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
   production:
     name: Deploy production
     needs: build
-    if: github.ref_name == 'main' && needs.build.outputs.changed == 'true'
+    if: always() && needs.build.result == 'success' && github.ref_name == 'main' && vars.DEPLOY_TARGET == 'netlify' && needs.build.outputs.changed == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -157,7 +200,7 @@ jobs:
   preview:
     name: Deploy preview
     needs: build
-    if: github.ref_name == 'drafts'
+    if: always() && needs.build.result == 'success' && github.ref_name == 'drafts' && vars.DEPLOY_TARGET == 'netlify'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

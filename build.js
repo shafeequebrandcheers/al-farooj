@@ -7,6 +7,7 @@
      npm run launch-check   fail while anything is unconfirmed
    Options: --base-url https://www.example.com   --out folder
             --preview (staging copy: never indexed by Google)
+            --hosting github (use this host instead of the one in seo.json)
    ========================================================= */
 const path = require("path");
 const { prepare, buildSite, ROOT } = require("./src/build/site.js");
@@ -17,7 +18,7 @@ const has = name => argv.includes(`--${name}`);
 const value = name => (has(name) ? argv[argv.indexOf(`--${name}`) + 1] || "" : "");
 
 (async () => {
-  const options = { baseUrl: value("base-url"), content: value("content") ? path.resolve(value("content")) : undefined };
+  const options = { baseUrl: value("base-url"), content: value("content") ? path.resolve(value("content")) : undefined, hosting: value("hosting") };
   if (has("check")) {
     prepare(options);
     console.log("✓ All content files are valid");

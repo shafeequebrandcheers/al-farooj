@@ -27,6 +27,13 @@ test.before(async () => {
     }
   })(out);
 });
+test("the host can be chosen when building", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "al-furooj-host-"));
+  await buildSite({ out: dir, baseUrl: BASE, hosting: "github" });
+  assert.ok(!fs.existsSync(path.join(dir, "_redirects")) && !fs.existsSync(path.join(dir, "_headers")));
+  await assert.rejects(buildSite({ out: dir, hosting: "nope" }), /Unknown hosting|problem/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
 test.after(() => fs.rmSync(out, { recursive: true, force: true }));
 
 const eachPage = check => { const bad = []; pages.forEach(p => { const m = check(p); if (m && m.length) bad.push(`${p.rel}: ${[].concat(m).slice(0, 3).join("; ")}`); }); assert.deepEqual(bad, []); };

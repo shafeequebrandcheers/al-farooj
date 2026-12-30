@@ -23,8 +23,8 @@ writes real, crawlable pages under `/en/` and `/ar/`.
 
 Edit JSON (or use the admin panel) → `npm run validate` → `npm run preview` → commit → push.
 
-- Push to `drafts`: GitHub Actions builds a Netlify preview that is not indexed.
-- Push to `main`: GitHub Actions runs the tests and deploys to Netlify. If a test fails, nothing is deployed.
+- Push to `drafts`: GitHub Actions builds a preview that is not indexed (published only with Netlify).
+- Push to `main`: GitHub Actions runs the tests and deploys the site. If a test fails, nothing is deployed.
 
 See [.github/workflows/deploy.yml](.github/workflows/deploy.yml) and [docs/ADMIN.md](docs/ADMIN.md) for the secrets it needs.
 
@@ -53,7 +53,11 @@ Rules that keep it simple:
 
 ## Hosting
 
-The site is hosted on Netlify (`hosting: "netlify"`): the build writes `_redirects` and `_headers`. To move host, set
+**Now: GitHub Pages.** The workflow publishes there by default (`--hosting github`).
+**Later: Netlify.** Add the secrets from [docs/ADMIN.md](docs/ADMIN.md), then set the repository variable `DEPLOY_TARGET`
+to `netlify`.
+
+With `hosting: "netlify"` the build writes `_redirects` and `_headers`. To move host, set
 `hosting` in `content/seo.json` to match. GitHub Pages cannot send real 301/302 redirects and gets redirect
 pages instead; `netlify`, `cloudflare` and `apache` (cPanel) can. For other hosts, upload the contents of `dist/`.
 HTTPS and www / non-www are set at the host.

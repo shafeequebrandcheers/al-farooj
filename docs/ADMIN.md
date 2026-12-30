@@ -1,5 +1,8 @@
 # Admin panel – setup and use
 
+> The site is on **GitHub Pages** for now: Publish updates the live site, but there is no drafts preview. This guide
+> describes the Netlify setup. It starts working once the repository variable `DEPLOY_TARGET` is set to `netlify`.
+
 The admin panel is at **`/admin/`** on the live site. It edits the same `content/*.json` files as VS Code, but through
 forms. There is no server and no database. The panel saves straight to GitHub, and GitHub Actions builds the site and
 uploads it to Netlify.
@@ -34,13 +37,14 @@ In the repository: **Settings → Secrets and variables → Actions**.
 |---|---|---|
 | Secret | `NETLIFY_AUTH_TOKEN` | The Netlify token |
 | Secret | `NETLIFY_SITE_ID` | The Netlify project ID |
+| Variable | `DEPLOY_TARGET` | `netlify` (without it the site goes to GitHub Pages) |
 | Variable | `SITE_URL` | Live address, e.g. `https://www.example.com` |
 | Variable | `PREVIEW_URL` | Drafts address, e.g. `https://drafts--your-project.netlify.app` |
 
 Also set `siteUrl` in `content/seo.json`, and `siteUrl` / `previewUrl` in `admin/settings.json` (these show as links on
 the dashboard).
 
-GitHub Pages is no longer used. You can switch it off under **Settings → Pages** and make the repository private.
+Once Netlify works, GitHub Pages is no longer needed. You can switch it off under **Settings → Pages** and make the repository private.
 
 ### 3. A GitHub token for each person
 

@@ -23,11 +23,13 @@ const STYLES = ["tokens", "base", "header", "hero", "sections", "menu", "offers"
 const SCRIPTS = ["src/shared/helpers.js", ...["page", "menu-tabs", "gallery", "reviews", "branches", "offers", "enquiry", "tracking"].map(f => `src/client/${f}.js`)];
 
 // Reads and checks everything without writing a file
-function prepare({ content = path.join(ROOT, "content"), baseUrl = "" } = {}) {
+function prepare({ content = path.join(ROOT, "content"), baseUrl = "", hosting = "" } = {}) {
   const files = readFiles(content);
   const problems = validate(files, ROOT);
   if (problems.length) throw new ContentError(problems);
   const config = assemble(files);
+  if (hosting && !["github", "netlify", "cloudflare", "apache"].includes(hosting)) throw new ContentError([`Unknown hosting "${hosting}"`]);
+  if (hosting) config.seo = { ...config.seo, hosting };
   const siteUrl = (baseUrl || pick(config.seo.siteUrl)).replace(/\/+$/, "");
   if (siteUrl && !isHttp(siteUrl)) throw new ContentError([`The site address must start with https:// (found "${siteUrl}")`]);
   const routes = createRoutes(config, siteUrl);
