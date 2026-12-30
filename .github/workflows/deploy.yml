@@ -23,6 +23,10 @@ concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
+defaults:
+  run:
+    shell: bash # adds pipefail: a failing command before | tail still fails the step
+
 jobs:
   access:
     name: Check who changed what
@@ -146,7 +150,9 @@ jobs:
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
           # Passed as a variable, never pasted into the script (commit messages are user text)
           MESSAGE: ${{ github.event.head_commit.message || 'Daily rebuild' }}
-        run: npx --yes netlify-cli@27.33.0 deploy --dir dist --prod --no-build --message "$(printf '%s' "$MESSAGE" | head -n1 | cut -c1-100)" | tail -n 5
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then echo "::error::Set the NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID secrets (docs/ADMIN.md)"; exit 1; fi
+          npx --yes netlify-cli@27.33.0 deploy --dir dist --prod --no-build --message "$(printf '%s' "$MESSAGE" | head -n1 | cut -c1-100)" | tail -n 5
 
   preview:
     name: Deploy preview
@@ -162,4 +168,6 @@ jobs:
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-        run: npx --yes netlify-cli@27.33.0 deploy --dir dist --alias drafts --no-build --message "Drafts preview" | tail -n 5
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then echo "::error::Set the NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID secrets (docs/ADMIN.md)"; exit 1; fi
+          npx --yes netlify-cli@27.33.0 deploy --dir dist --alias drafts --no-build --message "Drafts preview" | tail -n 5
