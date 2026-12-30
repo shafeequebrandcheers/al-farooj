@@ -6,7 +6,10 @@
   "intro": { "en": "Address, opening hours, phone and directions.", "ar": "العنوان وأوقات العمل والهاتف والاتجاهات." },
   "seo": {
     "h1": { "en": "Broast Al Furooj branches", "ar": "فروع بروست الفروج" },
-    "title": { "en": "Branches & Opening Hours | Broast Al Furooj Madinah", "ar": "الفروع وأوقات العمل | بروست الفروج المدينة المنورة" },
+    "title": {
+      "en": "Branches & Opening Hours | Broast Al Furooj Madinah",
+      "ar": "الفروع وأوقات العمل | بروست الفروج المدينة المنورة"
+    },
     "description": {
       "en": "Find Broast Al Furooj in Madinah: address, opening hours, phone, WhatsApp and directions.",
       "ar": "مواقع بروست الفروج في المدينة المنورة: العنوان وأوقات العمل والهاتف وواتساب والاتجاهات."

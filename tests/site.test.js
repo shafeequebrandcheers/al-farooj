@@ -17,7 +17,8 @@ test.before(async () => {
   (function walk(dir) {
     for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, f.name);
-      if (f.isDirectory()) walk(full);
+      // The admin panel is not a page of the site
+      if (f.isDirectory()) { if (!(dir === out && f.name === "admin")) walk(full); }
       else if (f.name === "index.html" && dir !== out) {
         const rel = path.relative(out, full).split(path.sep).join("/");
         const url = BASE + rel.replace(/index\.html$/, "");

@@ -44,7 +44,10 @@
           "id": "4-piece-spicy-broast",
           "slug": "4-piece-spicy-broast",
           "name": { "en": "4 Piece Spicy Broast", "ar": "بروست حار 4 قطع" },
-          "description": { "en": "Our spicy blend, served with fries, bun and garlic sauce.", "ar": "بخلطتنا الحارة، مع بطاطس وخبز وصوص ثوم." },
+          "description": {
+            "en": "Our spicy blend, served with fries, bun and garlic sauce.",
+            "ar": "بخلطتنا الحارة، مع بطاطس وخبز وصوص ثوم."
+          },
           "price": 20,
           "image": "images/menu/spicy.webp",
           "tags": [ "spicy" ]
@@ -59,7 +62,10 @@
           "id": "crispy-strips",
           "slug": "crispy-strips",
           "name": { "en": "5 Piece Crispy Strips", "ar": "ستربس مقرمش 5 قطع" },
-          "description": { "en": "Boneless chicken strips with fries and dipping sauce.", "ar": "قطع دجاج بدون عظم مع بطاطس وصوص للتغميس." },
+          "description": {
+            "en": "Boneless chicken strips with fries and dipping sauce.",
+            "ar": "قطع دجاج بدون عظم مع بطاطس وصوص للتغميس."
+          },
           "price": 18,
           "image": "images/menu/nuggets.webp"
         },
@@ -75,7 +81,10 @@
           "id": "chicken-nuggets",
           "slug": "chicken-nuggets",
           "name": { "en": "8 Piece Nuggets", "ar": "ناجتس 8 قطع" },
-          "description": { "en": "Golden bite-sized nuggets with your choice of sauce.", "ar": "قطع ناجتس ذهبية مع الصوص اللي تختاره." },
+          "description": {
+            "en": "Golden bite-sized nuggets with your choice of sauce.",
+            "ar": "قطع ناجتس ذهبية مع الصوص اللي تختاره."
+          },
           "price": 15,
           "image": "images/menu/nuggets.webp"
         },

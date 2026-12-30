@@ -71,4 +71,16 @@ module.exports = function createRoutes(config, siteUrl) {
 
   return { pages, byKey, allPaths, home, menu, offers, branches, posts, landings, listOf, urlOf, itemById };
 };
+// Every "page:..." link in published content must lead to a real page
+function checkLinks(files, byKey) {
+  const problems = [];
+  Object.entries(files).forEach(([file, data]) => {
+    if (/^(blog|landing)\//.test(file) && data.published !== true) return;
+    (JSON.stringify(data).match(/(?<=\(|")page:[^\s)"]+/g) || []).forEach(link => { if (!byKey.has(link.slice(5))) problems.push(`${file}: the link "${link}" does not lead to a page.`); });
+  });
+  if (problems.length) throw new ContentError([...new Set(problems)]);
+}
+
 module.exports.LANGS = LANGS;
+module.exports.checkLinks = checkLinks;
+

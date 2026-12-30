@@ -6,6 +6,7 @@
      npm run preview        build and open a local copy
      npm run launch-check   fail while anything is unconfirmed
    Options: --base-url https://www.example.com   --out folder
+            --preview (staging copy: never indexed by Google)
    ========================================================= */
 const path = require("path");
 const { prepare, buildSite, ROOT } = require("./src/build/site.js");
@@ -22,7 +23,7 @@ const value = name => (has(name) ? argv[argv.indexOf(`--${name}`) + 1] || "" : "
     console.log("✓ All content files are valid");
     return;
   }
-  const result = await buildSite({ ...options, out: path.resolve(ROOT, value("out") || "dist") });
+  const result = await buildSite({ ...options, preview: has("preview"), out: path.resolve(ROOT, value("out") || "dist") });
   console.log(`✓ Built ${result.files} pages (${result.pages} pages, English + Arabic)`);
   result.warnings.forEach(w => console.log(`  ! ${w}`));
   if (result.blockers.length) console.log(`\nBefore launch:\n${result.blockers.map(b => `  - ${b}`).join("\n")}`);

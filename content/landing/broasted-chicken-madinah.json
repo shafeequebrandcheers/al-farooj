@@ -33,10 +33,7 @@
         "ar": "اختر وجبة لشخص واحد أو بوكس للعائلة. وتجد باقي الأصناف في [المنيو الكامل](page:menu) وأحدث الكومبو في [العروض](page:offers)."
       }
     },
-    {
-      "type": "menu",
-      "items": [ "2-piece-broast", "4-piece-broast", "8-piece-family-broast", "4-piece-spicy-broast" ]
-    },
+    { "type": "menu", "items": [ "2-piece-broast", "4-piece-broast", "8-piece-family-broast", "4-piece-spicy-broast" ] },
     {
       "type": "heading",
       "text": { "en": "Visit us", "ar": "زورونا" }

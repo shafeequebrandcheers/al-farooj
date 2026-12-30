@@ -62,7 +62,7 @@ module.exports = function createContent({ config, lang, root, t, elements, linkT
     text: b => paragraphs(b.text, b.align),
     hero: b => `<div class="banner theme-dark">${img(b.image, "", { sizes: "(min-width: 1280px) 1200px, 92vw" })}<div class="banner-text"><h2>${esc(L(b.title))}</h2>${paragraphs(b.text)}${L(b.label) && L(b.link) ? renderers.cta(b) : ""}</div></div>`,
     list: b => { const tag = b.ordered ? "ol" : "ul"; return `<${tag}>${(b.items || []).map(i => `<li>${rich(i)}</li>`).join("")}</${tag}>`; },
-    image: b => `<figure>${img(b.image, L(b.imageAlt), { sizes: "(min-width: 860px) 820px, 92vw" })}${L(b.caption) ? `<figcaption>${esc(L(b.caption))}</figcaption>` : ""}</figure>`,
+    image: b => `<figure>${img(b.image, alt(b, ""), { sizes: "(min-width: 860px) 820px, 92vw" })}${L(b.caption) ? `<figcaption>${esc(L(b.caption))}</figcaption>` : ""}</figure>`,
     columns: b => `<div class="columns">${(b.columns || []).map(c => `<div>${paragraphs(c)}</div>`).join("")}</div>`,
     table: b => `<div class="table-wrap"><table>${b.head ? `<thead><tr>${b.head.map(c => `<th scope="col">${esc(L(c))}</th>`).join("")}</tr></thead>` : ""}<tbody>${(b.rows || []).map(r => `<tr>${r.map(c => `<td>${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`,
     video,

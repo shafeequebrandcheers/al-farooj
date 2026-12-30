@@ -59,7 +59,12 @@ module.exports = function createElements({ document, config, lang, root, t, vari
     return "🍗";
   }
   const placeholder = name => el("div", { className: "media-placeholder", "aria-hidden": "true", text: foodEmoji(name) });
-  const altOf = (entry, fallback) => (entry.imageAlt === undefined ? fallback : L(entry.imageAlt));
+  // Alt text: the placement's own imageAlt, else the media library's, else the fallback ("" = decorative)
+  const altOf = (entry, fallback) => {
+    if (entry.imageAlt !== undefined) return L(entry.imageAlt);
+    const library = (config.media || {})[pick(entry.image)];
+    return library && library.alt !== undefined ? L(library.alt) : fallback;
+  };
 
   // Image with resized copies (srcset), or a placeholder when no photo is set
   function picture(src, alt, { sizes = "100vw", eager = false, emojiFrom } = {}) {
@@ -67,7 +72,11 @@ module.exports = function createElements({ document, config, lang, root, t, vari
     if (!url) return placeholder(emojiFrom || alt);
     const info = variants[pick(src)];
     const srcset = info && info.v.length ? [...info.v.map(([w, f]) => `${root}${f} ${w}w`), `${url} ${info.w}w`].join(", ") : "";
-    return el("img", { src: url, srcset, sizes: srcset && sizes, alt: alt || "", width: info && info.w, height: info && info.h, loading: eager ? null : "lazy", fetchpriority: eager && "high", decoding: "async" });
+    const image = el("img", { src: url, srcset, sizes: srcset && sizes, alt: alt || "", width: info && info.w, height: info && info.h, loading: eager ? null : "lazy", fetchpriority: eager && "high", decoding: "async" });
+    if (!info || !(info.a || []).length) return image;
+    // AVIF first for browsers that support it; the <img> (WebP) is the fallback
+    const avif = info.a.map(([w, f]) => `${root}${f} ${w}w`).join(", ");
+    return el("picture", {}, [el("source", { type: "image/avif", srcset: avif, sizes }), image]);
   }
 
   function formatPrice(value) {

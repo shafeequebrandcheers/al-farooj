@@ -1,0 +1,4 @@
+{
+  "about": "Admin panel logins. Each GitHub token is encrypted with its user's password (AES-GCM, PBKDF2). Manage with: npm run admin:vault",
+  "users": []
+}

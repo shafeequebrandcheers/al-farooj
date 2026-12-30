@@ -187,7 +187,8 @@
               "$ref": "common.schema.json#/definitions/text"
             }
           ],
-          "description": "Answer. Links: [text](page:menu)"
+          "description": "Answer. Links: [text](page:menu)",
+          "x-rich": true
         }
       },
       "required": [
@@ -240,7 +241,8 @@
                 "$ref": "common.schema.json#/definitions/text"
               },
               "text": {
-                "$ref": "common.schema.json#/definitions/text"
+                "$ref": "common.schema.json#/definitions/text",
+                "x-rich": true
               },
               "label": {
                 "$ref": "common.schema.json#/definitions/text"
@@ -314,7 +316,8 @@
                     "$ref": "common.schema.json#/definitions/text"
                   }
                 ],
-                "description": "Leave an empty line (\\n\\n) between paragraphs. **bold**, *italic*, __underline__, [link](page:menu)"
+                "description": "Leave an empty line (\\n\\n) between paragraphs. **bold**, *italic*, __underline__, [link](page:menu)",
+                "x-rich": true
               },
               "align": {
                 "enum": [
@@ -350,7 +353,8 @@
               "items": {
                 "type": "array",
                 "items": {
-                  "$ref": "common.schema.json#/definitions/text"
+                  "$ref": "common.schema.json#/definitions/text",
+                  "x-rich": true
                 },
                 "minItems": 1
               }
@@ -410,7 +414,8 @@
               "columns": {
                 "type": "array",
                 "items": {
-                  "$ref": "common.schema.json#/definitions/text"
+                  "$ref": "common.schema.json#/definitions/text",
+                  "x-rich": true
                 },
                 "minItems": 2
               }
@@ -444,7 +449,8 @@
                 "items": {
                   "type": "array",
                   "items": {
-                    "$ref": "common.schema.json#/definitions/text"
+                    "$ref": "common.schema.json#/definitions/text",
+                    "x-rich": true
                   }
                 }
               }

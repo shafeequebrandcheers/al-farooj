@@ -2,7 +2,8 @@
 
 Bilingual (English + Arabic) restaurant website for **Broast Al Furooj** (Madinah), built by Brand Cheers.
 
-A static site with no database, backend or admin panel. **All content is in `content/*.json`.** The build checks it and
+A static site with no database or backend. An admin panel at `/admin/` edits the content through GitHub
+([docs/ADMIN.md](docs/ADMIN.md)). **All content is in `content/*.json`.** The build checks it and
 writes real, crawlable pages under `/en/` and `/ar/`.
 
 **To change text, prices, offers, branches or SEO, read [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md).**
@@ -20,16 +21,19 @@ writes real, crawlable pages under `/en/` and `/ar/`.
 
 ## Workflow
 
-Edit JSON → `npm run validate` → `npm run preview` → commit → push to `main`.
-GitHub Actions then runs the tests and deploys. If a test fails, nothing is deployed.
+Edit JSON (or use the admin panel) → `npm run validate` → `npm run preview` → commit → push.
 
-GitHub **Settings → Pages → Source** must be **GitHub Actions**. "Deploy from a branch" replaces the site with the raw
-project files.
+- Push to `drafts`: GitHub Actions builds a Netlify preview that is not indexed.
+- Push to `main`: GitHub Actions runs the tests and deploys to Netlify. If a test fails, nothing is deployed.
+
+See [.github/workflows/deploy.yml](.github/workflows/deploy.yml) and [docs/ADMIN.md](docs/ADMIN.md) for the secrets it needs.
 
 ## Structure
 
 ```
 content/            Everything you edit (JSON)
+admin/              Admin panel (static; saves to GitHub). Setup: docs/ADMIN.md
+scripts/            CI access check, build id, admin login vault
 schemas/            Rules and editor hints for each JSON file
 images/             Photos
 src/build/          load → validate → routes → page-seo → render → site (writes dist/)
@@ -49,7 +53,8 @@ Rules that keep it simple:
 
 ## Hosting
 
-Set `hosting` in `content/seo.json` to match the host. GitHub Pages cannot send real 301/302 redirects and gets redirect
+The site is hosted on Netlify (`hosting: "netlify"`): the build writes `_redirects` and `_headers`. To move host, set
+`hosting` in `content/seo.json` to match. GitHub Pages cannot send real 301/302 redirects and gets redirect
 pages instead; `netlify`, `cloudflare` and `apache` (cPanel) can. For other hosts, upload the contents of `dist/`.
 HTTPS and www / non-www are set at the host.
 
@@ -66,4 +71,4 @@ HTTPS and www / non-www are set at the host.
 ## Scope
 
 The enquiry form opens WhatsApp with a ready message; the site stores nothing. Tracking starts only after the visitor
-accepts. Online ordering, payments, logins and admin dashboards are out of scope.
+accepts. Online ordering and payments are out of scope.

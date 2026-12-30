@@ -5,7 +5,6 @@
    ========================================================= */
 const fs = require("fs");
 const path = require("path");
-const Ajv = require("ajv");
 
 const REQUIRED = ["site", "seo", "tracking", "redirects", "home", "menu", "offers", "branches", "gallery", "reviews",
   ...["menu", "offers", "about", "catering", "branches", "blog", "contact", "faq", "privacy"].map(p => `pages/${p}`), "i18n/en", "i18n/ar"].map(f => `${f}.json`);
@@ -53,24 +52,30 @@ function explain(e) {
   }
 }
 
+// Readable messages from validator errors (the admin panel uses this too)
+function formatErrors(file, data, errors) {
+  const anyOfPaths = errors.filter(e => e.keyword === "anyOf").map(e => e.schemaPath);
+  return errors.filter(e => e.keyword !== "if" && !anyOfPaths.some(p => e.schemaPath.startsWith(`${p}/`)))
+    .map(e => { const where = readablePath(data, e.instancePath); return `${file}: ${where ? `${where}: ` : ""}${explain(e)}`; });
+}
+
 function schemaProblems(files, schemaDir) {
+  const Ajv = require("ajv");
   const ajv = new Ajv({ allErrors: true, verbose: true, strict: false });
   fs.readdirSync(schemaDir).filter(f => f.endsWith(".schema.json")).forEach(f => ajv.addSchema(JSON.parse(fs.readFileSync(path.join(schemaDir, f), "utf8")), f));
   const problems = REQUIRED.filter(f => !files[f]).map(f => `${f}: the file is missing.`);
   Object.entries(files).forEach(([file, data]) => {
     const check = ajv.getSchema(`${schemaFor(file)}.schema.json`);
     if (!check) { problems.push(`${file}: unknown file. Check its name and folder.`); return; }
-    if (check(data)) return;
-    const anyOfPaths = check.errors.filter(e => e.keyword === "anyOf").map(e => e.schemaPath);
-    check.errors.filter(e => e.keyword !== "if" && !anyOfPaths.some(p => e.schemaPath.startsWith(`${p}/`)))
-      .forEach(e => { const where = readablePath(data, e.instancePath); problems.push(`${file}: ${where ? `${where}: ` : ""}${explain(e)}`); });
+    if (!check(data)) problems.push(...formatErrors(file, data, check.errors));
   });
   return [...new Set(problems)];
 }
 
 const realDate = d => { const x = new Date(`${d}T00:00:00Z`); return !Number.isNaN(x.getTime()) && x.toISOString().slice(0, 10) === d; };
 
-function contentProblems(files, root) {
+// exists("images/x.webp") tells whether a file is in the project
+function contentProblems(files, exists) {
   const problems = [];
   const walk = (node, visit, at = "") => {
     if (node && typeof node === "object") Object.entries(node).forEach(([k, v]) => { visit(k, v, `${at}/${k.replace(/~/g, "~0").replace(/\//g, "~1")}`); walk(v, visit, `${at}/${k.replace(/~/g, "~0").replace(/\//g, "~1")}`); });
@@ -87,7 +92,7 @@ function contentProblems(files, root) {
   Object.entries(files).forEach(([file, data]) => {
     if (file === "seo.json" || !file.startsWith("i18n/")) walk(data, (key, value, at) => {
       const where = () => `${file}: ${readablePath(data, at)}`;
-      if (typeof value === "string" && /^(images|videos)\//.test(value) && !fs.existsSync(path.join(root, value))) problems.push(`${where()}: the file "${value}" does not exist.`);
+      if (typeof value === "string" && /^(images|videos)\//.test(value) && !exists(value)) problems.push(`${where()}: the file "${value}" does not exist.`);
       if (["date", "updated", "startDate", "endDate"].includes(key) && typeof value === "string" && value && !realDate(value)) problems.push(`${where()}: "${value}" is not a real date.`);
       if (key === "blocks" && Array.isArray(value)) value.filter(b => b.type === "menu").forEach(b => (b.items || []).forEach(id => checkItem(file, id)));
     });
@@ -101,5 +106,6 @@ function contentProblems(files, root) {
 
 module.exports = function validate(files, root) {
   const problems = schemaProblems(files, path.join(root, "schemas"));
-  return problems.length ? problems : contentProblems(files, root);
+  return problems.length ? problems : contentProblems(files, file => fs.existsSync(path.join(root, file)));
 };
+Object.assign(module.exports, { REQUIRED, schemaFor, formatErrors, readablePath, explain, contentProblems });

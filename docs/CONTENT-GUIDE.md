@@ -1,5 +1,8 @@
 # Content guide
 
+**Most changes can be made in the admin panel at `/admin/`, without touching JSON.** See [ADMIN.md](ADMIN.md). This
+guide is for editing the files directly.
+
 Everything on the website is in the `content` folder. Open the project in VS Code: it suggests field names, explains
 them when you hover, and underlines mistakes.
 
@@ -17,6 +20,7 @@ them when you hover, and underlines mistakes.
 | Landing pages / blog posts | `landing/…` / `blog/…` (one file each) |
 | Site address, Google visibility, hosting, robots.txt | `seo.json` |
 | Old addresses | `redirects.json` |
+| Photo titles, alt text, captions, tags | `media.json` |
 | GA4, Tag Manager, ad pixels | `tracking.json` |
 | Buttons and small labels | `i18n/en.json`, `i18n/ar.json` |
 
@@ -25,7 +29,7 @@ them when you hover, and underlines mistakes.
 1. Edit the JSON file and save.
 2. Run `npm run validate`. Fix anything it lists.
 3. Run `npm run preview` and look at the page in both languages.
-4. Commit and push to `main`.
+4. Commit and push to `main`. (Or push to `drafts` for a free preview first; see [ADMIN.md](ADMIN.md).)
 
 ## JSON in one minute
 
@@ -80,6 +84,7 @@ Blocks: `hero` (large photo banner), `heading`, `text`, `list`, `image`, `column
 `[Zinger](page:menu/zinger-burger)`, `[site](https://example.com nofollow)`.
 
 **Photos.** Put the file in `images` and use its path. Describe it with `imageAlt`; empty text means decorative.
+If `imageAlt` is left out, the alt text from `media.json` is used.
 
 ## Confirmed or not
 
@@ -90,4 +95,5 @@ Blocks: `hero` (large photo banner), `heading`, `text`, `list`, `image`, `column
 
 ## Never put in these files
 
-Passwords, secret keys or private notes. The GitHub repository is public, so anyone can read these files, including drafts.
+Passwords, secret keys or private notes. Anyone with access to the repository, or to the drafts preview, can read these files. Tokens and keys go only in
+GitHub secrets; admin logins go only through `npm run admin:vault`.

@@ -22,10 +22,7 @@
     { "platform": "Facebook", "url": "" }
   ],
   "announcement": {
-    "text": {
-      "en": "Family Feast: 8 pieces + fries + drinks",
-      "ar": "وليمة العائلة: 8 قطع + بطاطس + مشروبات"
-    },
+    "text": { "en": "Family Feast: 8 pieces + fries + drinks", "ar": "وليمة العائلة: 8 قطع + بطاطس + مشروبات" },
     "linkLabel": { "en": "See offers", "ar": "شاهد العروض" },
     "link": "#offers"
   },
@@ -45,5 +42,8 @@
   },
   "whatsappButton": true,
   "whatsappGreeting": { "en": "Hello Broast Al Furooj, I have a question.", "ar": "مرحبًا بروست الفروج، لدي استفسار." },
-  "whatsappOrderMessage": { "en": "Hello Broast Al Furooj, I would like to order: {item}", "ar": "مرحبًا بروست الفروج، أرغب في طلب: {item}" }
+  "whatsappOrderMessage": {
+    "en": "Hello Broast Al Furooj, I would like to order: {item}",
+    "ar": "مرحبًا بروست الفروج، أرغب في طلب: {item}"
+  }
 }

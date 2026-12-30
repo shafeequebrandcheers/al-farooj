@@ -67,7 +67,7 @@ a.lang-toggle { text-decoration: none; }
 .align-end { text-align: end; }
 .banner { position: relative; isolation: isolate; display: grid; align-items: end; min-block-size: clamp(320px, 38vw, 460px); overflow: hidden; border-radius: var(--radius-xl); background: var(--color-ink); margin-block: var(--space-6); }
 .prose > .banner { max-inline-size: none; }
-.banner > img { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.banner > img, .banner > picture > img { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(20, 11, 7, .92) 0%, rgba(20, 11, 7, .72) 55%, rgba(20, 11, 7, .15) 100%); }
 .banner-text { padding: clamp(1.25rem, 1rem + 2vw, 2.5rem); max-inline-size: 680px; }
 .prose .banner h2 { margin: 0 0 var(--space-3); font-size: var(--fs-2xl); }

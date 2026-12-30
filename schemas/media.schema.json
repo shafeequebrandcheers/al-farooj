@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Media library",
+  "description": "Details of the photos in the images folder. The admin panel fills this in.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "media": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^images/[^\\s]+\\.(webp|jpg|jpeg|png|svg|avif)$",
+            "description": "Path of the photo, for example \"images/menu/broast.webp\"."
+          },
+          "title": {
+            "$ref": "common.schema.json#/definitions/text"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Words to find the photo in the library."
+          },
+          "alt": {
+            "allOf": [
+              {
+                "$ref": "common.schema.json#/definitions/text"
+              }
+            ],
+            "description": "Describes the photo for Google and screen readers. Used wherever the photo has no alt text of its own. Empty = decorative."
+          },
+          "caption": {
+            "$ref": "common.schema.json#/definitions/text"
+          },
+          "description": {
+            "type": "string",
+            "description": "Internal note, not published."
+          }
+        },
+        "required": [
+          "file"
+        ]
+      }
+    }
+  },
+  "required": [
+    "media"
+  ]
+}

@@ -77,6 +77,7 @@ function assemble(files) {
       branches: file("pages/branches.json"), blog: file("pages/blog.json"), contact: file("pages/contact.json"),
       faq: file("pages/faq.json"), privacy: file("pages/privacy.json")
     },
+    media: Object.fromEntries(((files["media.json"] || {}).media || []).map(m => [m.file, m])),
     landingPages: inFolder(files, "landing"),
     blog: { posts: inFolder(files, "blog") }
   };

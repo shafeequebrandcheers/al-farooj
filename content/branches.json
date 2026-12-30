@@ -10,7 +10,10 @@
     {
       "slug": "main-branch",
       "name": { "en": "Main Branch", "ar": "الفرع الرئيسي" },
-      "address": { "en": "King Abdullah Road, Madinah, Saudi Arabia", "ar": "طريق الملك عبدالله، المدينة المنورة، المملكة العربية السعودية" },
+      "address": {
+        "en": "King Abdullah Road, Madinah, Saudi Arabia",
+        "ar": "طريق الملك عبدالله، المدينة المنورة، المملكة العربية السعودية"
+      },
       "postalCode": "",
       "phone": "+91 94467 78229",
       "whatsapp": "",
@@ -21,10 +24,7 @@
       "images": [],
       "facilities": [],
       "specialHours": [],
-      "hours": [
-        { "days": "Sa-Th", "open": "11:00", "close": "02:00" },
-        { "days": "Fr", "open": "13:30", "close": "02:00" }
-      ]
+      "hours": [ { "days": "Sa-Th", "open": "11:00", "close": "02:00" }, { "days": "Fr", "open": "13:30", "close": "02:00" } ]
     },
     {
       "slug": "south-madinah",
@@ -35,15 +35,12 @@
       "whatsapp": "",
       "mapLink": "https://maps.google.com/?q=24.254154,39.559410",
       "mapEmbed": "https://www.google.com/maps?q=24.254154,39.559410&output=embed",
-      "geo": { "lat": 24.254154, "lng": 39.559410 },
+      "geo": { "lat": 24.254154, "lng": 39.55941 },
       "googleBusinessProfile": "",
       "images": [],
       "facilities": [],
       "specialHours": [],
-      "hours": [
-        { "days": "Sa-Th", "open": "11:00", "close": "02:00" },
-        { "days": "Fr", "open": "13:30", "close": "02:00" }
-      ]
+      "hours": [ { "days": "Sa-Th", "open": "11:00", "close": "02:00" }, { "days": "Fr", "open": "13:30", "close": "02:00" } ]
     },
     {
       "slug": "central-madinah",
@@ -54,15 +51,12 @@
       "whatsapp": "",
       "mapLink": "https://maps.google.com/?q=24.485796,39.607540",
       "mapEmbed": "https://www.google.com/maps?q=24.485796,39.607540&output=embed",
-      "geo": { "lat": 24.485796, "lng": 39.607540 },
+      "geo": { "lat": 24.485796, "lng": 39.60754 },
       "googleBusinessProfile": "",
       "images": [],
       "facilities": [],
       "specialHours": [],
-      "hours": [
-        { "days": "Sa-Th", "open": "11:00", "close": "02:00" },
-        { "days": "Fr", "open": "13:30", "close": "02:00" }
-      ]
+      "hours": [ { "days": "Sa-Th", "open": "11:00", "close": "02:00" }, { "days": "Fr", "open": "13:30", "close": "02:00" } ]
     },
     {
       "slug": "north-madinah",
@@ -78,10 +72,7 @@
       "images": [],
       "facilities": [],
       "specialHours": [],
-      "hours": [
-        { "days": "Sa-Th", "open": "11:00", "close": "02:00" },
-        { "days": "Fr", "open": "13:30", "close": "02:00" }
-      ]
+      "hours": [ { "days": "Sa-Th", "open": "11:00", "close": "02:00" }, { "days": "Fr", "open": "13:30", "close": "02:00" } ]
     }
   ]
 }

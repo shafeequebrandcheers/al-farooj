@@ -1,0 +1,12 @@
+{
+  "about": "Who may change what. Checked by GitHub Actions on every save (scripts/check-access.mjs) and used by the admin panel. Only admins may change this file.",
+  "admins": [ "shafeequebrandcheers" ],
+  "seo": [],
+  "bots": [ "github-actions[bot]" ],
+  "editable": [ "content/**", "images/**", "videos/**" ],
+  "adminOnlyFiles": [ "content/tracking.json" ],
+  "adminOnlyFields": {
+    "content/seo.json": [ "siteUrl", "allowIndexing", "defaultLanguage", "hosting", "googleSiteVerification" ],
+    "content/site.json": [ "brandName", "logo", "country", "currency", "timeZone", "contact", "social", "enquiry", "whatsappButton", "whatsappGreeting", "whatsappOrderMessage" ]
+  }
+}

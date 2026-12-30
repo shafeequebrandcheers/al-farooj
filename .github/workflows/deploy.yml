@@ -1,0 +1,165 @@
+# Checks, builds and deploys the site to Netlify.
+#   drafts branch -> free preview  (https://drafts--<site>.netlify.app, never indexed)
+#   main branch   -> production    (skipped when nothing changed: each one uses Netlify credits)
+#   every night   -> rebuilds main so offers / posts with dates appear and expire
+# Every push is first checked against admin/access.json: an SEO analyst's change to
+# admin-only files is put back and nothing is deployed.
+# Setup (once): docs/ADMIN.md. Secrets NETLIFY_AUTH_TOKEN, NETLIFY_SITE_ID.
+# Variables SITE_URL (live address) and PREVIEW_URL (drafts address).
+name: Deploy to Netlify
+
+on:
+  push:
+    branches: [main, drafts]
+  schedule:
+    - cron: "15 21 * * *" # 00:15 in Madinah
+  workflow_dispatch:
+
+permissions:
+  contents: write # only used to put back changes a role may not make
+  actions: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  access:
+    name: Check who changed what
+    if: github.event_name == 'push' && !startsWith(github.event.after, '0000000')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # The check runs as it is on main before this push, so a push cannot switch it off
+      - name: Check changes against admin/access.json
+        id: check
+        env:
+          ACTOR: ${{ github.actor }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          TRUSTED="origin/main"
+          if [ "$BRANCH" = "main" ] && ! echo "$BEFORE" | grep -qE '^0+$'; then TRUSTED="$BEFORE"; fi
+          T="$RUNNER_TEMP/trusted"
+          for f in scripts/check-access.mjs admin/js/access.js admin/js/package.json admin/access.json; do
+            mkdir -p "$T/$(dirname "$f")"
+            git show "$TRUSTED:$f" > "$T/$f" 2>/dev/null || cp "$f" "$T/$f"
+          done
+          node "$T/scripts/check-access.mjs" --actor "$ACTOR" --before "$BEFORE" --after "$AFTER" \
+            --branch "$BRANCH" --rules "$T/admin/access.json" --out "$RUNNER_TEMP/not-allowed.txt"
+
+      - name: Put back changes this role may not make
+        if: failure() && steps.check.outcome == 'failure'
+        env:
+          BRANCH: ${{ github.ref_name }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout "$BRANCH"
+          BASE=$(head -n1 "$RUNNER_TEMP/not-allowed.txt")
+          tail -n +2 "$RUNNER_TEMP/not-allowed.txt" | while read -r f; do
+            [ -z "$f" ] && continue
+            if git cat-file -e "$BASE:$f" 2>/dev/null; then git checkout "$BASE" -- "$f"; else git rm -q --ignore-unmatch -- "$f"; fi
+          done
+          git commit -m "Put back changes only an admin may make (pushed by $ACTOR)" || exit 0
+          git push origin "HEAD:$BRANCH" || (git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH")
+
+  build:
+    name: Test and build
+    needs: access
+    if: always() && (needs.access.result == 'success' || needs.access.result == 'skipped')
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # Resized photos (WebP / AVIF) are kept between runs
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.cache/site-images
+          key: site-images-${{ hashFiles('images/**') }}
+          restore-keys: site-images-
+
+      # A failed check stops the deployment
+      - run: npm test
+
+      - name: Build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          PREVIEW_URL: ${{ vars.PREVIEW_URL }}
+        run: |
+          if [ "${{ github.ref_name }}" = "main" ]; then
+            node build.js ${SITE_URL:+--base-url "$SITE_URL"}
+          else
+            node build.js --preview ${PREVIEW_URL:+--base-url "$PREVIEW_URL"}
+          fi
+          node scripts/build-id.js dist
+
+      # Production deploys cost credits: skip when the live site already has this exact build
+      - name: Compare with the live site
+        id: compare
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          NEW=$(cat dist/build-id.txt)
+          LIVE=""
+          if [ "${{ github.ref_name }}" = "main" ] && [ -n "$SITE_URL" ]; then LIVE=$(curl -fsS "${SITE_URL%/}/build-id.txt" 2>/dev/null || true); fi
+          if [ "$NEW" = "$LIVE" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; echo "No changes: production deploy skipped."; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          retention-days: 1
+          include-hidden-files: true
+
+  production:
+    name: Deploy production
+    needs: build
+    if: github.ref_name == 'main' && needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - name: Deploy to Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          # Passed as a variable, never pasted into the script (commit messages are user text)
+          MESSAGE: ${{ github.event.head_commit.message || 'Daily rebuild' }}
+        run: npx --yes netlify-cli@27.33.0 deploy --dir dist --prod --no-build --message "$(printf '%s' "$MESSAGE" | head -n1 | cut -c1-100)" | tail -n 5
+
+  preview:
+    name: Deploy preview
+    needs: build
+    if: github.ref_name == 'drafts'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - name: Deploy to Netlify (drafts preview)
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: npx --yes netlify-cli@27.33.0 deploy --dir dist --alias drafts --no-build --message "Drafts preview" | tail -n 5

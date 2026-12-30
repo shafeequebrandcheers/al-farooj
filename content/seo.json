@@ -3,7 +3,7 @@
   "siteUrl": "",
   "allowIndexing": false,
   "defaultLanguage": "en",
-  "hosting": "github",
+  "hosting": "netlify",
   "shareImage": "",
   "priceRange": "SAR 1 - 50",
   "cuisine": [ "Broasted Chicken", "Fried Chicken", "Fast Food", "Seafood" ],

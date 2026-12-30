@@ -1,0 +1,11 @@
+{
+  "about": "Where the admin panel saves. Change owner / repo if the repository moves.",
+  "owner": "shafeequebrandcheers",
+  "repo": "al-farooj",
+  "mainBranch": "main",
+  "draftsBranch": "drafts",
+  "workflow": "deploy.yml",
+  "siteUrl": "",
+  "previewUrl": "",
+  "freeDeploysPerMonth": 20
+}

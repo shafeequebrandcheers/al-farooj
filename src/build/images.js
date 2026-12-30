@@ -1,5 +1,6 @@
 /* =========================================================
-   IMAGES - resized WebP copies for responsive srcset
+   IMAGES - resized WebP and AVIF copies for responsive srcset
+   AVIF is offered first (smaller); browsers without it use WebP.
    Results are cached in node_modules/.cache so only new or
    changed photos are processed again.
    ========================================================= */
@@ -22,17 +23,27 @@ module.exports = async function buildVariants(root, dist, files) {
     const { width, height } = await sharp(data).metadata();
     const hash = crypto.createHash("sha1").update(data).digest("hex").slice(0, 10);
     const base = file.replace(/^images\//, "").replace(/\.\w+$/, "").replace(/\//g, "-");
-    const v = [];
-    for (const w of WIDTHS.filter(w => w < width * 0.9)) {
-      const cached = path.join(cache, `${hash}-${w}.webp`);
-      if (!fs.existsSync(cached)) await sharp(data).resize({ width: w }).webp({ quality: 76 }).toFile(cached);
+    const v = [], a = [];
+    const copy = async (w, format, list) => {
+      const cached = path.join(cache, `${hash}-${w}.${format}`);
+      if (!fs.existsSync(cached)) {
+        const resized = sharp(data).resize({ width: w });
+        await (format === "avif" ? resized.avif({ quality: 52, effort: 2 }) : resized.webp({ quality: 76 })).toFile(cached);
+      }
       // Skip copies that are not actually smaller than the original
-      if (fs.statSync(cached).size >= data.length) continue;
-      const out = `images/r/${base}-${w}-${hash.slice(0, 6)}.webp`;
+      if (fs.statSync(cached).size >= data.length) return;
+      const out = `images/r/${base}-${w}-${hash.slice(0, 6)}.${format}`;
       fs.copyFileSync(cached, path.join(dist, out));
-      v.push([w, out]);
+      list.push([w, out]);
+    };
+    const raster = !/\.svg$/i.test(file);
+    for (const w of WIDTHS.filter(w => w < width * 0.9)) {
+      await copy(w, "webp", v);
+      if (raster) await copy(w, "avif", a);
     }
-    variants[file] = { w: width, h: height, v };
+    // Full-size AVIF too, so large screens also get the smaller format
+    if (raster && a.length) await copy(width, "avif", a);
+    variants[file] = { w: width, h: height, v, a };
   }
   return { variants };
 };
