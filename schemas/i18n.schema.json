@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Interface texts",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Texts that need a native speaker's check, with the reason. Remove a line once checked."
+    },
+    "texts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "texts"
+  ]
+}

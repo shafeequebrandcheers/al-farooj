@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/page.schema.json",
+  "review": [ "Arabic page texts and SEO" ],
+  "slug": "blog",
+  "label": { "en": "Blog", "ar": "المدونة" },
+  "intro": { "en": "Food guides and news from our kitchen.", "ar": "مقالات عن الطعام وأخبار من مطبخنا." },
+  "seo": {
+    "description": {
+      "en": "Food guides, tips and news from Broast Al Furooj in Madinah.",
+      "ar": "مقالات ونصائح وأخبار من بروست الفروج في المدينة المنورة."
+    }
+  }
+}

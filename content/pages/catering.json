@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schemas/page.schema.json",
+  "status": "placeholder",
+  "toConfirm": [ "Whether catering is offered" ],
+  "review": [ "Arabic page texts and SEO" ],
+  "slug": "catering",
+  "label": { "en": "Catering", "ar": "المناسبات" },
+  "intro": { "en": "Broast platters and party trays for groups.", "ar": "صواني بروست وتشكيلات للمجموعات." },
+  "seo": {
+    "h1": { "en": "Broast catering in Madinah", "ar": "بروست للمناسبات في المدينة المنورة" },
+    "description": {
+      "en": "Broast platters and party trays for family gatherings, offices and events in Madinah. Send your enquiry on WhatsApp.",
+      "ar": "صواني بروست وتشكيلات للتجمعات العائلية والمكاتب والمناسبات في المدينة المنورة. أرسل استفسارك عبر واتساب."
+    }
+  },
+  "content": {
+    "enabled": true,
+    "title": { "en": "Catering & Events", "ar": "المناسبات والولائم" },
+    "text": {
+      "en": "Feeding a family gathering, office lunch or special occasion? We prepare large broast platters and party trays for groups of every size.",
+      "ar": "عندك تجمع عائلي أو غداء للمكتب أو مناسبة خاصة؟ نجهّز صواني بروست كبيرة وتشكيلات للحفلات تناسب كل الأعداد."
+    },
+    "points": [
+      { "en": "Family gatherings & celebrations", "ar": "التجمعات العائلية والاحتفالات" },
+      { "en": "Office & corporate lunches", "ar": "غداء المكاتب والشركات" },
+      { "en": "Large platters & party trays", "ar": "صوانٍ كبيرة وتشكيلات للحفلات" }
+    ],
+    "image": "images/catering.webp",
+    "ctaLabel": { "en": "Ask about catering", "ar": "اسأل عن طلبات المناسبات" }
+  }
+}

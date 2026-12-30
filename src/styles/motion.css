@@ -1,0 +1,9 @@
+/* =================== REDUCED MOTION =================== */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal, .js .reveal-img img { opacity: 1 !important; transform: none !important; }
+  .js .hero .word-inner, .js .hero-fade { transform: none !important; opacity: 1 !important; animation: none !important; }
+  .marquee-track { animation: none !important; flex-wrap: wrap; inline-size: auto; justify-content: center; }
+  .marquee-group + .marquee-group { display: none; }
+  .hero-media img { transform: none !important; animation: none !important; }
+  .signature-grid .dish-card:nth-child(even) { translate: none; }
+}

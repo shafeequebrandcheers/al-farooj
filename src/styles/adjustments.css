@@ -1,0 +1,46 @@
+/* =================== POLISH =================== */
+/* Rows with borders/backgrounds align to the content edge, not the container gutter */
+.features-grid, .stats-grid, .footer-cta, .footer-bottom {
+  inline-size: calc(100% - 2 * var(--gutter));
+  max-inline-size: calc(var(--container) - 2 * var(--gutter));
+  padding-inline: 0;
+}
+/* Blobs fade out at section edges so they never cut off hard */
+.blobs { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 78%, transparent 100%); }
+.stat-value { font-size: clamp(2.4rem, 1.4rem + 3.2vw, 4.25rem); }
+@media (min-width: 1180px) { .offer-media { min-block-size: 0; } }
+.footer-wordmark { font-size: clamp(3.4rem, 11vw, 12.5rem); }
+/* Clip horizontal overflow on content wrappers (clip, unlike hidden, keeps position: sticky working
+   and does not propagate to the viewport, so RTL pages can never scroll sideways) */
+main, .site-footer { overflow-x: clip; }
+.about-stamp { inset-inline-end: 12px; }
+@media (min-width: 1180px) { .about-stamp { inset-inline-end: -24px; } }
+/* Arabic: number then currency in reading order ("20 ر.س") */
+:root[lang="ar"] .price { direction: rtl; }
+:root[lang="ar"] .price-old { direction: rtl; unicode-bidi: isolate; }
+/* Selected menu tab: CSS-only highlight */
+.menu-tab { isolation: isolate; }
+.menu-tab::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--grad-gold); box-shadow: 0 6px 18px -4px rgba(245, 178, 59, 0.55);
+  opacity: 0; transform: scale(.82); transition: opacity .35s var(--ease-out), transform .5s var(--ease-spring);
+}
+.menu-tab[aria-selected="true"]::before { opacity: 1; transform: none; }
+/* Scrolled header: richer glass so it reads well over light sections too */
+.site-header.is-scrolled .nav-container { background: rgba(20, 11, 7, 0.84); }
+/* Offer bar collapses once the visitor scrolls; sticky tabs follow the header */
+.site-header.is-scrolled .announcement { display: none; }
+.menu-tabs-wrap { transition: inset-block-start .5s var(--ease-out); }
+.header-hidden .menu-tabs-wrap { inset-block-start: 10px; }
+/* Header: show the Order button next to the hamburger on tablets; links never wrap */
+@media (min-width: 720px) and (max-width: 1199.98px) { .nav-cta { display: inline-flex; } }
+.nav-links > a { white-space: nowrap; }
+@media (min-width: 1200px) and (max-width: 1365.98px) {
+  .nav-links > a { padding-inline: 10px; }
+  .nav-links > a::after { inset-inline: 10px; }
+}
+/* Mobile: the WhatsApp bubble floats just above the bottom action bar */
+.whatsapp-float { display: grid; }
+@media (max-width: 899.98px) {
+  .whatsapp-float { inline-size: 54px; block-size: 54px; inset-inline-end: 16px; inset-block-end: calc(88px + env(safe-area-inset-bottom)); }
+}

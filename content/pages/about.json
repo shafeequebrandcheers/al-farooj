@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/page.schema.json",
+  "status": "placeholder",
+  "toConfirm": [ "Restaurant introduction" ],
+  "review": [ "Arabic page texts and SEO" ],
+  "slug": "about",
+  "label": { "en": "About", "ar": "من نحن" },
+  "intro": { "en": "Who we are and how we prepare our broast.", "ar": "من نحن وكيف نحضّر البروست." },
+  "seo": {
+    "h1": { "en": "About Broast Al Furooj", "ar": "عن بروست الفروج" },
+    "description": {
+      "en": "The story behind Broast Al Furooj in Madinah, and how our broasted chicken is marinated, breaded and cooked to order.",
+      "ar": "قصة بروست الفروج في المدينة المنورة، وكيف نتبّل البروست ونغلّفه ونطهوه عند الطلب."
+    }
+  },
+  "content": {
+    "title": { "en": "Broast made the way it should be", "ar": "بروست كما يجب أن يكون" },
+    "subtitle": { "en": "Our story", "ar": "قصتنا" },
+    "paragraphs": [
+      {
+        "en": "Broast Al Furooj was started with a simple idea: serve Madinah honest, freshly broasted chicken that is crispy every single time.",
+        "ar": "بدأ بروست الفروج بفكرة بسيطة: أن نقدّم لأهل المدينة المنورة بروستًا طازجًا وصادقًا، مقرمشًا في كل مرة."
+      },
+      {
+        "en": "Every piece is marinated in our house spice blend, hand-breaded and pressure-fried to order. The result is a crunchy golden coating that locks in juicy, tender chicken.",
+        "ar": "نتبّل كل قطعة بخلطة بهاراتنا الخاصة، ونغلّفها يدويًا، ثم نقليها بالضغط عند الطلب؛ والنتيجة طبقة ذهبية مقرمشة تحفظ طراوة الدجاج وعصارته."
+      }
+    ],
+    "image": "images/about.webp",
+    "pillars": [
+      {
+        "title": { "en": "Quality ingredients", "ar": "مكونات عالية الجودة" },
+        "text": { "en": "Fresh halal chicken, clean oil and our own seasoning.", "ar": "دجاج حلال طازج، وزيت نظيف، وتتبيلتنا الخاصة." }
+      },
+      {
+        "title": { "en": "Careful preparation", "ar": "تحضير بعناية" },
+        "text": { "en": "Marinated for hours, breaded by hand, fried to order.", "ar": "تتبيل لساعات، وتغليف يدوي، وقلي عند الطلب." }
+      },
+      {
+        "title": { "en": "Clean kitchens", "ar": "مطابخ نظيفة" },
+        "text": {
+          "en": "Strict hygiene and food-safety routines in every branch.",
+          "ar": "معايير صارمة للنظافة وسلامة الغذاء في كل فرع."
+        }
+      }
+    ]
+  }
+}

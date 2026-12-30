@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Page",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "placeholder",
+        "confirmed"
+      ],
+      "description": "\"placeholder\" = sample content that blocks the launch check. Change to \"confirmed\" once the client approves it."
+    },
+    "toConfirm": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What the client still has to confirm. Notes only, never published."
+    },
+    "review": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Arabic texts that need a native speaker's check. Empty the list when done."
+    },
+    "slug": {
+      "$ref": "common.schema.json#/definitions/slug"
+    },
+    "label": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/definitions/text"
+        }
+      ],
+      "description": "Name in menus and breadcrumbs"
+    },
+    "intro": {
+      "$ref": "common.schema.json#/definitions/text"
+    },
+    "updated": {
+      "type": "string",
+      "description": "YYYY-MM-DD",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+    },
+    "seo": {
+      "$ref": "common.schema.json#/definitions/seo"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/definitions/faqItem"
+      },
+      "description": "FAQ page only"
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/definitions/block"
+      }
+    },
+    "content": {
+      "description": "About or catering section",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "false = page and section hidden"
+        },
+        "title": {
+          "$ref": "common.schema.json#/definitions/text"
+        },
+        "subtitle": {
+          "$ref": "common.schema.json#/definitions/text"
+        },
+        "text": {
+          "$ref": "common.schema.json#/definitions/text"
+        },
+        "paragraphs": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/definitions/text"
+          }
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/definitions/text"
+          }
+        },
+        "image": {
+          "$ref": "common.schema.json#/definitions/image"
+        },
+        "imageAlt": {
+          "$ref": "common.schema.json#/definitions/text"
+        },
+        "pillars": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "$ref": "common.schema.json#/definitions/text"
+              },
+              "text": {
+                "$ref": "common.schema.json#/definitions/text"
+              }
+            },
+            "required": [
+              "title"
+            ]
+          }
+        },
+        "ctaLabel": {
+          "$ref": "common.schema.json#/definitions/text"
+        }
+      },
+      "required": [
+        "title"
+      ]
+    }
+  },
+  "required": [
+    "slug",
+    "label"
+  ]
+}

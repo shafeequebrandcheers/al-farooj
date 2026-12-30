@@ -1,0 +1,27 @@
+{
+  "$schema": "../schemas/offers.schema.json",
+  "status": "placeholder",
+  "toConfirm": [ "Offers and prices" ],
+  "offers": [
+    {
+      "slug": "family-feast",
+      "title": { "en": "Family Feast", "ar": "وليمة العائلة" },
+      "description": {
+        "en": "8 pieces broast, 2 large fries, 4 buns, garlic sauce and a family drink.",
+        "ar": "8 قطع بروست، 2 بطاطس كبير، 4 خبز، صوص ثوم ومشروب عائلي."
+      },
+      "price": 45,
+      "oldPrice": 52,
+      "note": { "en": "All branches", "ar": "جميع الفروع" },
+      "image": "images/offer-1.webp"
+    },
+    {
+      "slug": "lunch-combo",
+      "title": { "en": "Lunch Combo", "ar": "كومبو الغداء" },
+      "description": { "en": "2 pieces broast, regular fries and a soft drink.", "ar": "قطعتا بروست، بطاطس عادي ومشروب غازي." },
+      "price": 13,
+      "note": { "en": "12 PM – 4 PM daily", "ar": "يوميًا من 12 ظهرًا حتى 4 عصرًا" },
+      "image": "images/offer-2.webp"
+    }
+  ]
+}

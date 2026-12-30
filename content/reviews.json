@@ -1,0 +1,37 @@
+{
+  "$schema": "../schemas/reviews.schema.json",
+  "status": "placeholder",
+  "toConfirm": [ "Sample reviews: replace with genuine ones, used with permission, or empty the list" ],
+  "review": [ "Ahmed S.", "Noura M." ],
+  "reviews": [
+    {
+      "name": { "en": "Ahmed S.", "ar": "أحمد س." },
+      "rating": 5,
+      "text": {
+        "en": "The crispiest broast I've had in Madinah. The garlic sauce is addictive!",
+        "ar": "أقرمش بروست جربته في المدينة، وصوص الثوم ما يُقاوَم!"
+      }
+    },
+    {
+      "name": { "en": "Fatimah A.", "ar": "فاطمة ع." },
+      "rating": 5,
+      "text": {
+        "en": "Fast service, hot food and great family meal deals.",
+        "ar": "خدمة سريعة وأكل ساخن، وعروض الوجبات العائلية ممتازة."
+      }
+    },
+    {
+      "name": { "en": "Omar K.", "ar": "عمر ك." },
+      "rating": 5,
+      "text": { "en": "The spicy zinger burger is my go-to every week.", "ar": "برجر الزنجر الحار طلبي الثابت كل أسبوع." }
+    },
+    {
+      "name": { "en": "Noura M.", "ar": "نورة م." },
+      "rating": 4,
+      "text": {
+        "en": "Always fresh and crunchy. The shrimp basket is a must-try.",
+        "ar": "دائمًا طازج ومقرمش، وسلة الروبيان لازم تجربها."
+      }
+    }
+  ]
+}

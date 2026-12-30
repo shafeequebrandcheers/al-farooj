@@ -1,0 +1,12 @@
+{
+  "$schema": "../schemas/seo.schema.json",
+  "siteUrl": "",
+  "allowIndexing": false,
+  "defaultLanguage": "en",
+  "hosting": "github",
+  "shareImage": "",
+  "priceRange": "SAR 1 - 50",
+  "cuisine": [ "Broasted Chicken", "Fried Chicken", "Fast Food", "Seafood" ],
+  "googleSiteVerification": "",
+  "robotsTxt": [ "User-agent: *", "Allow: /" ]
+}

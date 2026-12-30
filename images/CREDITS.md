@@ -3,7 +3,7 @@
 TEMPORARY stock photos from Unsplash (free under the Unsplash License, https://unsplash.com/license),
 used only until the client's own photos arrive (SOP 8.1 #5: final site must use client-supplied photography).
 
-To replace: overwrite the file with the client's photo using the SAME file name (or change the path in config.js).
+To replace: overwrite the file with the client's photo using the SAME file name (or change the path in the content JSON file).
 Recommended sizes: hero 1600x1000, og 1200x630, signature 800x600, offers 700x700, gallery ~1000px, menu 320x320 (square).
 
 | File | Unsplash photo |

@@ -1,0 +1,210 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Restaurant details and shared texts",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "placeholder",
+        "confirmed"
+      ],
+      "description": "\"placeholder\" = sample content that blocks the launch check. Change to \"confirmed\" once the client approves it."
+    },
+    "toConfirm": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What the client still has to confirm. Notes only, never published."
+    },
+    "review": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Arabic texts that need a native speaker's check. Empty the list when done."
+    },
+    "brandName": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/definitions/text"
+        }
+      ],
+      "description": "Restaurant name"
+    },
+    "tagline": {
+      "$ref": "common.schema.json#/definitions/text"
+    },
+    "description": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/definitions/text"
+        }
+      ],
+      "description": "Short description, used where a page has none"
+    },
+    "logo": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/definitions/image"
+        }
+      ],
+      "description": "Logo. Empty = initials"
+    },
+    "city": {
+      "$ref": "common.schema.json#/definitions/text"
+    },
+    "country": {
+      "type": "string",
+      "description": "Two-letter code",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "currency": {
+      "type": "string",
+      "description": "Three-letter code",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "timeZone": {
+      "type": "string",
+      "description": "Used for \"Open now\""
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "phone": {
+          "type": "string",
+          "description": "Shown to visitors"
+        },
+        "whatsapp": {
+          "type": "string",
+          "description": "Country code + number, digits only, for example 9665XXXXXXXX. Used by every WhatsApp button.",
+          "pattern": "^\\d{8,15}$"
+        },
+        "email": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "phone",
+        "whatsapp"
+      ]
+    },
+    "social": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "platform": {
+            "type": "string"
+          },
+          "url": {
+            "$ref": "common.schema.json#/definitions/url"
+          }
+        },
+        "required": [
+          "platform",
+          "url"
+        ]
+      },
+      "description": "Empty url = hidden"
+    },
+    "announcement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "allOf": [
+            {
+              "$ref": "common.schema.json#/definitions/text"
+            }
+          ],
+          "description": "Empty = bar hidden"
+        },
+        "linkLabel": {
+          "$ref": "common.schema.json#/definitions/text"
+        },
+        "link": {
+          "type": "string",
+          "description": "#offers or https://...",
+          "pattern": "^$|^#|^https?://"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "description": "Offer bar at the top"
+    },
+    "enquiry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "$ref": "common.schema.json#/definitions/text"
+        },
+        "intro": {
+          "$ref": "common.schema.json#/definitions/text"
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              },
+              "ar": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "en",
+              "ar"
+            ]
+          }
+        }
+      },
+      "required": [
+        "title",
+        "types"
+      ]
+    },
+    "whatsappButton": {
+      "type": "boolean",
+      "description": "Floating WhatsApp button"
+    },
+    "whatsappGreeting": {
+      "$ref": "common.schema.json#/definitions/text"
+    },
+    "whatsappOrderMessage": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/definitions/text"
+        }
+      ],
+      "description": "{item} is replaced with the dish name"
+    }
+  },
+  "required": [
+    "brandName",
+    "tagline",
+    "description",
+    "city",
+    "contact",
+    "social",
+    "announcement",
+    "enquiry",
+    "whatsappGreeting",
+    "whatsappOrderMessage"
+  ]
+}

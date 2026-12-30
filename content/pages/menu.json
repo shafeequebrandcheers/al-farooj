@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/page.schema.json",
+  "review": [ "Arabic page texts and SEO" ],
+  "slug": "menu",
+  "label": { "en": "Menu", "ar": "المنيو" },
+  "intro": {
+    "en": "Broasted chicken, strips, seafood, burgers, sides and drinks, with prices in SAR.",
+    "ar": "بروست وستربس ومأكولات بحرية وبرجر ومقبلات ومشروبات، والأسعار بالريال السعودي."
+  },
+  "seo": {
+    "h1": { "en": "Broast Al Furooj menu", "ar": "منيو بروست الفروج" },
+    "title": { "en": "Menu & Prices | Broast Al Furooj Madinah", "ar": "المنيو والأسعار | بروست الفروج المدينة المنورة" },
+    "description": {
+      "en": "See the full Broast Al Furooj menu with prices: broasted chicken, strips, nuggets, shrimp, burgers, sides and drinks in Madinah.",
+      "ar": "منيو بروست الفروج كاملًا مع الأسعار: بروست، ستربس، ناجتس، روبيان، برجر، مقبلات ومشروبات في المدينة المنورة."
+    },
+    "focusKeyword": "broast menu Madinah"
+  }
+}

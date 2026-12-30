@@ -1,0 +1,200 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Home page",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "placeholder",
+        "confirmed"
+      ],
+      "description": "\"placeholder\" = sample content that blocks the launch check. Change to \"confirmed\" once the client approves it."
+    },
+    "toConfirm": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What the client still has to confirm. Notes only, never published."
+    },
+    "review": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Arabic texts that need a native speaker's check. Empty the list when done."
+    },
+    "label": {
+      "$ref": "common.schema.json#/definitions/text"
+    },
+    "seo": {
+      "$ref": "common.schema.json#/definitions/seo"
+    },
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eyebrow": {
+          "$ref": "common.schema.json#/definitions/text"
+        },
+        "headline": {
+          "allOf": [
+            {
+              "$ref": "common.schema.json#/definitions/text"
+            }
+          ],
+          "description": "Main heading. The last sentence gets the accent colour."
+        },
+        "description": {
+          "$ref": "common.schema.json#/definitions/text"
+        },
+        "image": {
+          "$ref": "common.schema.json#/definitions/image"
+        },
+        "video": {
+          "type": "string",
+          "description": "Optional, for example videos/hero.mp4"
+        },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/definitions/text"
+          }
+        },
+        "cards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "icon": {
+                "type": "string"
+              },
+              "title": {
+                "$ref": "common.schema.json#/definitions/text"
+              },
+              "text": {
+                "$ref": "common.schema.json#/definitions/text"
+              }
+            },
+            "required": [
+              "title"
+            ]
+          }
+        }
+      },
+      "required": [
+        "headline",
+        "image"
+      ]
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "icon": {
+            "type": "string"
+          },
+          "title": {
+            "$ref": "common.schema.json#/definitions/text"
+          },
+          "text": {
+            "$ref": "common.schema.json#/definitions/text"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    "signature": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "item": {
+            "type": "string",
+            "description": "id of the dish in menu.json. The price comes from there."
+          },
+          "name": {
+            "allOf": [
+              {
+                "$ref": "common.schema.json#/definitions/text"
+              }
+            ],
+            "description": "Optional: other name than on the menu"
+          },
+          "description": {
+            "$ref": "common.schema.json#/definitions/text"
+          },
+          "image": {
+            "$ref": "common.schema.json#/definitions/image"
+          },
+          "imageAlt": {
+            "$ref": "common.schema.json#/definitions/text"
+          },
+          "badge": {
+            "$ref": "common.schema.json#/definitions/text"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      }
+    },
+    "backgrounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "offers": {
+          "$ref": "common.schema.json#/definitions/image"
+        },
+        "testimonials": {
+          "$ref": "common.schema.json#/definitions/image"
+        }
+      },
+      "required": []
+    },
+    "stats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "A number, or \"branches\" to count the branches",
+            "pattern": "^branches$"
+          },
+          "suffix": {
+            "type": "string"
+          },
+          "label": {
+            "$ref": "common.schema.json#/definitions/text"
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ]
+      }
+    }
+  },
+  "required": [
+    "label",
+    "hero",
+    "features",
+    "signature",
+    "stats"
+  ]
+}

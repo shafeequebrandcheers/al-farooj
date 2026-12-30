@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Redirects",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "placeholder",
+        "confirmed"
+      ],
+      "description": "\"placeholder\" = sample content that blocks the launch check. Change to \"confirmed\" once the client approves it."
+    },
+    "toConfirm": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What the client still has to confirm. Notes only, never published."
+    },
+    "review": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Arabic texts that need a native speaker's check. Empty the list when done."
+    },
+    "redirects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Old path, for example \"/en/old-menu/\"",
+            "pattern": "^/\\S*$"
+          },
+          "to": {
+            "type": "string",
+            "description": "New path or full address",
+            "pattern": "^(/|https?://)\\S*$"
+          },
+          "type": {
+            "enum": [
+              301,
+              302
+            ],
+            "description": "301 = permanent, 302 = temporary"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ]
+      },
+      "description": "Add a line here whenever you change a slug."
+    }
+  },
+  "required": [
+    "redirects"
+  ]
+}

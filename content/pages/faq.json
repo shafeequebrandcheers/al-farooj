@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/page.schema.json",
+  "status": "placeholder",
+  "toConfirm": [ "All answers" ],
+  "review": [ "Arabic page texts and SEO" ],
+  "slug": "faq",
+  "label": { "en": "FAQ", "ar": "الأسئلة الشائعة" },
+  "intro": { "en": "Quick answers about ordering, the menu and our branches.", "ar": "إجابات سريعة عن الطلب والمنيو والفروع." },
+  "seo": {
+    "h1": { "en": "Frequently asked questions", "ar": "الأسئلة الشائعة" },
+    "description": {
+      "en": "Answers to common questions about Broast Al Furooj: how to order, opening hours, branches, menu prices and catering.",
+      "ar": "إجابات الأسئلة الشائعة عن بروست الفروج: طريقة الطلب وأوقات العمل والفروع والأسعار والمناسبات."
+    }
+  },
+  "items": [
+    {
+      "q": { "en": "How do I order?", "ar": "كيف أطلب؟" },
+      "a": {
+        "en": "Open the [menu](page:menu), choose an item and press Order. WhatsApp opens with your message ready to send.",
+        "ar": "افتح [المنيو](page:menu) واختر الصنف ثم اضغط «اطلب»، وسيُفتح واتساب ورسالتك جاهزة للإرسال."
+      }
+    },
+    {
+      "q": { "en": "Where can I find you, and when are you open?", "ar": "أين موقعكم وما أوقات العمل؟" },
+      "a": {
+        "en": "The [branches page](page:branches) lists the address, opening hours, phone number and directions.",
+        "ar": "تجد العنوان وأوقات العمل ورقم الهاتف والاتجاهات في [صفحة الفروع](page:branches)."
+      }
+    },
+    {
+      "q": { "en": "Do the prices include VAT?", "ar": "هل الأسعار شاملة ضريبة القيمة المضافة؟" },
+      "a": {
+        "en": "Yes. Menu prices are in Saudi Riyals and include VAT. Prices and availability may vary by branch.",
+        "ar": "نعم، الأسعار بالريال السعودي وتشمل ضريبة القيمة المضافة، وقد تختلف الأسعار والأصناف من فرع لآخر."
+      }
+    },
+    {
+      "q": { "en": "Do you cater for events?", "ar": "هل توفرون طلبات للمناسبات؟" },
+      "a": {
+        "en": "Yes. Send the details through our [contact page](page:contact) and our team will reply on WhatsApp.",
+        "ar": "نعم، أرسل التفاصيل عبر [صفحة التواصل](page:contact) وسيرد عليك فريقنا عبر واتساب."
+      }
+    }
+  ]
+}

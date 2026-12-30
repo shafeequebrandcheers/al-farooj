@@ -1,0 +1,31 @@
+{
+  "$schema": "../schemas/gallery.schema.json",
+  "status": "placeholder",
+  "toConfirm": [ "Stock photos: replace with the client's own (see images/CREDITS.md)" ],
+  "photos": [
+    {
+      "image": "images/gallery-1.webp",
+      "caption": { "en": "Golden broast, fresh from the fryer", "ar": "بروست ذهبي طازج من القلّاية" }
+    },
+    {
+      "image": "images/gallery-2.webp",
+      "caption": { "en": "Crispy shrimp & fries", "ar": "روبيان مقرمش وبطاطس" }
+    },
+    {
+      "image": "images/gallery-3.webp",
+      "caption": { "en": "Burgers made to order", "ar": "برجر يُحضَّر عند الطلب" }
+    },
+    {
+      "image": "images/gallery-4.webp",
+      "caption": { "en": "Inside our restaurant", "ar": "داخل مطعمنا" }
+    },
+    {
+      "image": "images/gallery-5.webp",
+      "caption": { "en": "Chicken tortilla wrap", "ar": "تورتيلا دجاج" }
+    },
+    {
+      "image": "images/gallery-6.webp",
+      "caption": { "en": "Order counter", "ar": "كاونتر الطلبات" }
+    }
+  ]
+}

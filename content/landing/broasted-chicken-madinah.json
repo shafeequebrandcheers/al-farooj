@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/article.schema.json",
+  "status": "placeholder",
+  "toConfirm": [ "Wording" ],
+  "review": [ "Arabic page texts and SEO" ],
+  "slug": "broasted-chicken-madinah",
+  "published": true,
+  "label": { "en": "Broasted Chicken in Madinah", "ar": "بروست في المدينة المنورة" },
+  "intro": {
+    "en": "Explore our signature broasted chicken, family meals and combos.",
+    "ar": "تعرّف على البروست المميز والوجبات العائلية وعروض الكومبو."
+  },
+  "image": "images/signature-1.webp",
+  "imageAlt": { "en": "Broasted chicken meal", "ar": "وجبة بروست" },
+  "seo": {
+    "title": { "en": "Broasted Chicken in Madinah | Broast Al Furooj", "ar": "بروست في المدينة المنورة | بروست الفروج" },
+    "description": {
+      "en": "Explore crispy broasted chicken, family meals and combos in Madinah.",
+      "ar": "اكتشف البروست المقرمش والوجبات العائلية وعروض الكومبو في المدينة المنورة."
+    },
+    "focusKeyword": "Broasted chicken in Madinah",
+    "secondaryKeywords": [ "Fried chicken", "broast" ]
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "text": { "en": "Choose your broast", "ar": "اختر البروست" }
+    },
+    {
+      "type": "text",
+      "text": {
+        "en": "Pick a meal for one or a box for the family. You will find everything else on the [full menu](page:menu) and the latest combos under [offers](page:offers).",
+        "ar": "اختر وجبة لشخص واحد أو بوكس للعائلة. وتجد باقي الأصناف في [المنيو الكامل](page:menu) وأحدث الكومبو في [العروض](page:offers)."
+      }
+    },
+    {
+      "type": "menu",
+      "items": [ "2-piece-broast", "4-piece-broast", "8-piece-family-broast", "4-piece-spicy-broast" ]
+    },
+    {
+      "type": "heading",
+      "text": { "en": "Visit us", "ar": "زورونا" }
+    },
+    { "type": "branches" },
+    {
+      "type": "cta",
+      "label": { "en": "See the full menu", "ar": "شاهد المنيو الكامل" },
+      "link": "page:menu"
+    }
+  ]
+}

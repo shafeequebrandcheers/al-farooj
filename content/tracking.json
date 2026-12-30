@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/tracking.schema.json",
+  "consentRequired": true,
+  "googleTagManagerId": "",
+  "googleAnalyticsId": "",
+  "googleAdsId": "",
+  "metaPixelId": "",
+  "snapchatPixelId": "",
+  "tiktokPixelId": ""
+}

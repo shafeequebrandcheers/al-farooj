@@ -1,0 +1,30 @@
+/* =================== ABOUT =================== */
+.about-grid { display: grid; gap: var(--space-7); align-items: center; }
+.about-media { position: relative; max-inline-size: 520px; }
+.about-media > img, .about-media > .media-placeholder {
+  inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: 999px 999px var(--radius-xl) var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+.about-media::before {
+  content: ""; position: absolute; inset: -14px; z-index: -1;
+  border-radius: 999px 999px calc(var(--radius-xl) + 14px) calc(var(--radius-xl) + 14px);
+  border: 1.5px solid rgba(184, 116, 12, 0.35);
+}
+.about-stamp {
+  position: absolute; inset-block-end: 28px; inset-inline-end: -12px;
+  display: grid; place-items: center; inline-size: 120px; block-size: 120px; border-radius: 50%;
+  background: var(--color-ink); color: var(--color-gold); font-size: 2.6rem;
+  box-shadow: var(--shadow-lg); animation: spin-slow 30s linear infinite;
+}
+.about-stamp svg { position: absolute; inset: 6px; inline-size: calc(100% - 12px); block-size: calc(100% - 12px); }
+.about-stamp text { fill: var(--color-gold); font-family: 'Manrope', sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+.about-stamp > span { animation: spin-slow 30s linear infinite reverse; }
+@keyframes spin-slow { to { rotate: 360deg; } }
+.about-content #about-text p { color: var(--fg-muted); font-size: var(--fs-md); }
+.pillars { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: 0; border-block-start: 1px solid var(--line); }
+.pillars li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-5); padding-block: var(--space-5); border-block-end: 1px solid var(--line); }
+.pillar-num { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 1.5rem; font-weight: 600; color: var(--color-gold-deep); line-height: 1.2; }
+.pillars h3 { font-size: var(--fs-md); margin-block-end: 4px; }
+.pillars p { margin: 0; color: var(--fg-muted); font-size: var(--fs-sm); }
+@media (min-width: 900px) { .about-grid { grid-template-columns: 1fr 1.1fr; gap: clamp(3rem, 6vw, 7rem); } .about-media { justify-self: center; inline-size: 100%; } }

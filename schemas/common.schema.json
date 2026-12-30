@@ -1,0 +1,530 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Shared definitions",
+  "definitions": {
+    "text": {
+      "type": [
+        "string",
+        "object"
+      ],
+      "description": "Text in both languages: { \"en\": \"...\", \"ar\": \"...\" }. Plain text in quotes = the same in both.",
+      "additionalProperties": false,
+      "properties": {
+        "en": {
+          "type": "string",
+          "description": "English"
+        },
+        "ar": {
+          "type": "string",
+          "description": "Arabic"
+        }
+      },
+      "required": [
+        "en",
+        "ar"
+      ]
+    },
+    "image": {
+      "type": "string",
+      "description": "Path of a photo, for example \"images/menu/broast.webp\", or a full https:// address. Empty = styled placeholder.",
+      "pattern": "^$|^images/[^\\s]+\\.(webp|jpg|jpeg|png|svg|avif)$|^https://\\S+$"
+    },
+    "url": {
+      "type": "string",
+      "description": "Full address starting with https://, or empty.",
+      "pattern": "^$|^https?://\\S+$"
+    },
+    "slug": {
+      "type": [
+        "string",
+        "object"
+      ],
+      "description": "Page address: lowercase words joined with \"-\", for example \"zinger-burger\". Same for both languages, or { \"en\": \"...\", \"ar\": \"...\" }.",
+      "pattern": "^[^\\sA-Z/_.?#&%]+$",
+      "additionalProperties": false,
+      "properties": {
+        "en": {
+          "type": "string",
+          "description": "Lowercase words joined with \"-\".",
+          "pattern": "^[^\\sA-Z/_.?#&%]+$"
+        },
+        "ar": {
+          "type": "string",
+          "description": "Words joined with \"-\".",
+          "pattern": "^[^\\sA-Z/_.?#&%]+$"
+        }
+      },
+      "required": [
+        "en",
+        "ar"
+      ]
+    },
+    "price": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Price in SAR, without quotes."
+    },
+    "schemaObject": {
+      "type": [
+        "object",
+        "array",
+        "null"
+      ],
+      "description": "Your own JSON-LD. Every object needs an \"@type\"."
+    },
+    "seo": {
+      "description": "SEO settings. Leave a field out to use the automatic value.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "allOf": [
+            {
+              "$ref": "common.schema.json#/definitions/text"
+            }
+          ],
+          "description": "Browser and Google title, up to about 60 characters."
+        },
+        "description": {
+          "allOf": [
+            {
+              "$ref": "common.schema.json#/definitions/text"
+            }
+          ],
+          "description": "Google description, up to about 160 characters."
+        },
+        "h1": {
+          "allOf": [
+            {
+              "$ref": "common.schema.json#/definitions/text"
+            }
+          ],
+          "description": "Main heading, if it should differ from the name."
+        },
+        "focusKeyword": {
+          "type": "string",
+          "description": "Planning note, not published on the site."
+        },
+        "secondaryKeywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Planning notes, not published on the site."
+        },
+        "canonical": {
+          "allOf": [
+            {
+              "$ref": "common.schema.json#/definitions/url"
+            }
+          ],
+          "description": "Only to override the automatic address."
+        },
+        "robots": {
+          "type": "string",
+          "description": "Default \"index, follow\". Example: \"noindex, follow\"."
+        },
+        "sitemap": {
+          "type": "boolean",
+          "description": "false = leave out of sitemap.xml"
+        },
+        "shareTitle": {
+          "allOf": [
+            {
+              "$ref": "common.schema.json#/definitions/text"
+            }
+          ],
+          "description": "Title for WhatsApp and social previews."
+        },
+        "shareDescription": {
+          "allOf": [
+            {
+              "$ref": "common.schema.json#/definitions/text"
+            }
+          ],
+          "description": "Description for social previews."
+        },
+        "shareImage": {
+          "allOf": [
+            {
+              "$ref": "common.schema.json#/definitions/image"
+            }
+          ],
+          "description": "Social preview photo, 1200 x 630."
+        },
+        "schema": {
+          "type": "boolean",
+          "description": "false = no automatic structured data"
+        },
+        "schemaTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Keep only these automatic types, for example [\"Restaurant\"]."
+        },
+        "customSchema": {
+          "$ref": "common.schema.json#/definitions/schemaObject"
+        }
+      },
+      "required": []
+    },
+    "faqItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "q": {
+          "allOf": [
+            {
+              "$ref": "common.schema.json#/definitions/text"
+            }
+          ],
+          "description": "Question"
+        },
+        "a": {
+          "allOf": [
+            {
+              "$ref": "common.schema.json#/definitions/text"
+            }
+          ],
+          "description": "Answer. Links: [text](page:menu)"
+        }
+      },
+      "required": [
+        "q",
+        "a"
+      ]
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "heading",
+            "text",
+            "list",
+            "image",
+            "columns",
+            "table",
+            "video",
+            "menu",
+            "branches",
+            "faq",
+            "cta"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "heading"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {},
+              "level": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 6
+              },
+              "text": {
+                "$ref": "common.schema.json#/definitions/text"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "text"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {},
+              "text": {
+                "allOf": [
+                  {
+                    "$ref": "common.schema.json#/definitions/text"
+                  }
+                ],
+                "description": "Leave an empty line (\\n\\n) between paragraphs. **bold**, *italic*, [link](page:menu)"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "list"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {},
+              "ordered": {
+                "type": "boolean",
+                "description": "true = numbered"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/definitions/text"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "items"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "image"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {},
+              "image": {
+                "$ref": "common.schema.json#/definitions/image"
+              },
+              "imageAlt": {
+                "allOf": [
+                  {
+                    "$ref": "common.schema.json#/definitions/text"
+                  }
+                ],
+                "description": "Describe the photo. Empty = decorative."
+              },
+              "caption": {
+                "$ref": "common.schema.json#/definitions/text"
+              }
+            },
+            "required": [
+              "image",
+              "imageAlt"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "columns"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {},
+              "columns": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/definitions/text"
+                },
+                "minItems": 2
+              }
+            },
+            "required": [
+              "columns"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "table"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {},
+              "head": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/definitions/text"
+                }
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/definitions/text"
+                  }
+                }
+              }
+            },
+            "required": [
+              "rows"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "video"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {},
+              "url": {
+                "type": "string",
+                "description": "YouTube link or videos/file.mp4"
+              },
+              "title": {
+                "$ref": "common.schema.json#/definitions/text"
+              }
+            },
+            "required": [
+              "url",
+              "title"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "menu"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {},
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Menu item ids",
+                "minItems": 1
+              }
+            },
+            "required": [
+              "items"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "branches"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {}
+            },
+            "required": []
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "faq"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {},
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/definitions/faqItem"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "items"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "cta"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {},
+              "label": {
+                "$ref": "common.schema.json#/definitions/text"
+              },
+              "link": {
+                "allOf": [
+                  {
+                    "$ref": "common.schema.json#/definitions/text"
+                  }
+                ],
+                "description": "page:menu, page:menu/zinger-burger or https://..."
+              }
+            },
+            "required": [
+              "label",
+              "link"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

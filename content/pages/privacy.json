@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schemas/page.schema.json",
+  "status": "placeholder",
+  "toConfirm": [ "Privacy policy text" ],
+  "review": [ "Arabic page texts and SEO" ],
+  "slug": "privacy-policy",
+  "label": { "en": "Privacy Policy", "ar": "سياسة الخصوصية" },
+  "updated": "2026-12-30",
+  "seo": {
+    "description": {
+      "en": "How the Broast Al Furooj website handles your information, WhatsApp enquiries, cookies and analytics.",
+      "ar": "كيف يتعامل موقع بروست الفروج مع بياناتك واستفسارات واتساب وملفات تعريف الارتباط والتحليلات."
+    }
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "text": { "en": "Enquiries and orders", "ar": "الاستفسارات والطلبات" }
+    },
+    {
+      "type": "text",
+      "text": {
+        "en": "The enquiry form and order buttons open WhatsApp with a message ready to send. This website does not store what you type. Once you press Send, we receive your message on WhatsApp and use it only to reply to you, and WhatsApp's own privacy policy applies.",
+        "ar": "يفتح نموذج الاستفسار وأزرار الطلب تطبيق واتساب برسالة جاهزة. لا يخزّن هذا الموقع ما تكتبه. وعند الضغط على إرسال تصلنا رسالتك عبر واتساب ونستخدمها للرد عليك فقط، وتنطبق حينها سياسة خصوصية واتساب."
+      }
+    },
+    {
+      "type": "heading",
+      "text": { "en": "Cookies and analytics", "ar": "ملفات تعريف الارتباط والتحليلات" }
+    },
+    {
+      "type": "text",
+      "text": {
+        "en": "Your browser remembers your language and cookie choices. If analytics or advertising tools are in use, they load only after you accept them in the cookie notice.",
+        "ar": "يحفظ متصفحك اختيارك للغة ولملفات تعريف الارتباط. وإذا استُخدمت أدوات تحليل أو إعلانات فإنها لا تعمل إلا بعد موافقتك في إشعار ملفات تعريف الارتباط."
+      }
+    },
+    {
+      "type": "heading",
+      "text": { "en": "Maps, fonts and location", "ar": "الخرائط والخطوط والموقع" }
+    },
+    {
+      "type": "text",
+      "text": {
+        "en": "Pages load fonts from Google, and branch pages show a Google map, so Google receives your IP address. If you choose \"Use my location\", your position is used in your browser to sort the branches and is not sent to us.",
+        "ar": "تُحمَّل الخطوط من Google وتعرض صفحات الفروع خريطة Google، ولذلك يصل عنوان IP الخاص بك إلى Google. وإذا اخترت «استخدم موقعي» فيُستخدم موقعك داخل متصفحك لترتيب الفروع ولا يُرسل إلينا."
+      }
+    },
+    {
+      "type": "heading",
+      "text": { "en": "Questions", "ar": "أسئلة" }
+    },
+    {
+      "type": "text",
+      "text": {
+        "en": "For any privacy question, use the [contact page](page:contact).",
+        "ar": "لأي سؤال عن الخصوصية، استخدم [صفحة التواصل](page:contact)."
+      }
+    }
+  ]
+}

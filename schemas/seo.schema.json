@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Site-wide SEO",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "placeholder",
+        "confirmed"
+      ],
+      "description": "\"placeholder\" = sample content that blocks the launch check. Change to \"confirmed\" once the client approves it."
+    },
+    "toConfirm": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What the client still has to confirm. Notes only, never published."
+    },
+    "review": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Arabic texts that need a native speaker's check. Empty the list when done."
+    },
+    "siteUrl": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/definitions/url"
+        }
+      ],
+      "description": "Final address, for example \"https://www.broastalfurooj.com\""
+    },
+    "allowIndexing": {
+      "type": "boolean",
+      "description": "false = staging, hidden from Google. true only on launch day."
+    },
+    "defaultLanguage": {
+      "enum": [
+        "en",
+        "ar"
+      ]
+    },
+    "hosting": {
+      "enum": [
+        "github",
+        "netlify",
+        "cloudflare",
+        "apache"
+      ],
+      "description": "Decides how redirects are written. apache = cPanel."
+    },
+    "shareImage": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/definitions/image"
+        }
+      ],
+      "description": "Default social image, 1200 x 630. Empty = images/og.jpg"
+    },
+    "priceRange": {
+      "type": "string"
+    },
+    "cuisine": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "googleSiteVerification": {
+      "type": "string",
+      "description": "Search Console > HTML tag > content value"
+    },
+    "robotsTxt": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Lines of robots.txt. The Sitemap line is added automatically."
+    }
+  },
+  "required": [
+    "siteUrl",
+    "allowIndexing",
+    "defaultLanguage",
+    "hosting"
+  ]
+}

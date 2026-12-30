@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/article.schema.json",
+  "slug": "example-post",
+  "published": false,
+  "date": "2026-12-30",
+  "updated": "",
+  "author": "Broast Al Furooj",
+  "category": { "en": "Food guides", "ar": "مقالات الطعام" },
+  "tags": [ "broast" ],
+  "label": { "en": "Example post title", "ar": "عنوان مقال تجريبي" },
+  "intro": { "en": "One or two sentences that summarise the post.", "ar": "جملة أو جملتان تلخصان المقال." },
+  "image": "images/gallery-1.webp",
+  "imageAlt": { "en": "Describe the photo", "ar": "وصف الصورة" },
+  "seo": { "focusKeyword": "" },
+  "blocks": [
+    {
+      "type": "heading",
+      "text": { "en": "First heading", "ar": "العنوان الأول" }
+    },
+    {
+      "type": "text",
+      "text": { "en": "Paragraph with a [link to the menu](page:menu).", "ar": "فقرة تحتوي على [رابط المنيو](page:menu)." }
+    }
+  ]
+}

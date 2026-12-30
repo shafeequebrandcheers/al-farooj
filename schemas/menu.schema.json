@@ -1,0 +1,194 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Menu",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "placeholder",
+        "confirmed"
+      ],
+      "description": "\"placeholder\" = sample content that blocks the launch check. Change to \"confirmed\" once the client approves it."
+    },
+    "toConfirm": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What the client still has to confirm. Notes only, never published."
+    },
+    "review": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Arabic texts that need a native speaker's check. Empty the list when done."
+    },
+    "note": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/definitions/text"
+        }
+      ],
+      "description": "Text under the menu"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "slug": {
+            "allOf": [
+              {
+                "$ref": "common.schema.json#/definitions/slug"
+              }
+            ],
+            "description": "Gives the category its own page. "
+          },
+          "name": {
+            "$ref": "common.schema.json#/definitions/text"
+          },
+          "seo": {
+            "$ref": "common.schema.json#/definitions/seo"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique short name, used to refer to this dish",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "slug": {
+                  "$ref": "common.schema.json#/definitions/slug"
+                },
+                "name": {
+                  "$ref": "common.schema.json#/definitions/text"
+                },
+                "description": {
+                  "$ref": "common.schema.json#/definitions/text"
+                },
+                "price": {
+                  "$ref": "common.schema.json#/definitions/price"
+                },
+                "sizes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "$ref": "common.schema.json#/definitions/text"
+                      },
+                      "price": {
+                        "$ref": "common.schema.json#/definitions/price"
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "price"
+                    ]
+                  },
+                  "description": "Use instead of price",
+                  "minItems": 1
+                },
+                "image": {
+                  "$ref": "common.schema.json#/definitions/image"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "spicy",
+                      "new",
+                      "popular"
+                    ]
+                  }
+                },
+                "branches": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Only sold at these branch slugs"
+                },
+                "ingredients": {
+                  "allOf": [
+                    {
+                      "$ref": "common.schema.json#/definitions/text"
+                    }
+                  ],
+                  "description": "Verified text only"
+                },
+                "allergens": {
+                  "allOf": [
+                    {
+                      "$ref": "common.schema.json#/definitions/text"
+                    }
+                  ],
+                  "description": "Verified text only"
+                },
+                "available": {
+                  "type": "boolean",
+                  "description": "false = hidden"
+                },
+                "orderLink": {
+                  "allOf": [
+                    {
+                      "$ref": "common.schema.json#/definitions/url"
+                    }
+                  ],
+                  "description": "Approved delivery-app link. Replaces WhatsApp."
+                },
+                "imageAlt": {
+                  "allOf": [
+                    {
+                      "$ref": "common.schema.json#/definitions/text"
+                    }
+                  ],
+                  "description": "Describe the photo. Default: the name."
+                },
+                "seo": {
+                  "$ref": "common.schema.json#/definitions/seo"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "price"
+                  ]
+                },
+                {
+                  "required": [
+                    "sizes"
+                  ]
+                }
+              ],
+              "description": "Every dish needs a \"price\" or \"sizes\"."
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "name",
+          "items"
+        ]
+      }
+    }
+  },
+  "required": [
+    "categories"
+  ]
+}

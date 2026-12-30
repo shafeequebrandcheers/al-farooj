@@ -1,0 +1,180 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Branches",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "placeholder",
+        "confirmed"
+      ],
+      "description": "\"placeholder\" = sample content that blocks the launch check. Change to \"confirmed\" once the client approves it."
+    },
+    "toConfirm": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What the client still has to confirm. Notes only, never published."
+    },
+    "review": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Arabic texts that need a native speaker's check. Empty the list when done."
+    },
+    "branches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "slug": {
+            "$ref": "common.schema.json#/definitions/slug"
+          },
+          "name": {
+            "$ref": "common.schema.json#/definitions/text"
+          },
+          "address": {
+            "$ref": "common.schema.json#/definitions/text"
+          },
+          "postalCode": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Empty = main phone"
+          },
+          "whatsapp": {
+            "type": "string",
+            "description": "Empty = main number",
+            "pattern": "^\\d{0,15}$"
+          },
+          "mapLink": {
+            "$ref": "common.schema.json#/definitions/url"
+          },
+          "mapEmbed": {
+            "allOf": [
+              {
+                "$ref": "common.schema.json#/definitions/url"
+              }
+            ],
+            "description": "Google Maps > Share > Embed a map > src"
+          },
+          "geo": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "lat": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "lng": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              }
+            },
+            "required": []
+          },
+          "googleBusinessProfile": {
+            "$ref": "common.schema.json#/definitions/url"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/definitions/image"
+            }
+          },
+          "facilities": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/definitions/text"
+            },
+            "description": "Confirmed only"
+          },
+          "specialHours": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "description": "YYYY-MM-DD",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "open": {
+                  "type": "string",
+                  "description": "24-hour time, for example \"13:30\".",
+                  "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                },
+                "close": {
+                  "type": "string",
+                  "description": "24-hour time, for example \"13:30\".",
+                  "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                },
+                "note": {
+                  "$ref": "common.schema.json#/definitions/text"
+                }
+              },
+              "required": [
+                "date"
+              ]
+            },
+            "description": "Holidays. No open/close = closed."
+          },
+          "hours": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "days": {
+                  "type": "string",
+                  "description": "One day or a range: Mo Tu We Th Fr Sa Su, for example \"Sa-Th\".",
+                  "pattern": "^(Mo|Tu|We|Th|Fr|Sa|Su)(-(Mo|Tu|We|Th|Fr|Sa|Su))?$"
+                },
+                "open": {
+                  "type": "string",
+                  "description": "24-hour time, for example \"13:30\".",
+                  "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                },
+                "close": {
+                  "type": "string",
+                  "description": "24-hour time, for example \"13:30\".",
+                  "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                }
+              },
+              "required": [
+                "days",
+                "open",
+                "close"
+              ]
+            }
+          },
+          "seo": {
+            "$ref": "common.schema.json#/definitions/seo"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "address",
+          "hours"
+        ]
+      }
+    }
+  },
+  "required": [
+    "branches"
+  ]
+}

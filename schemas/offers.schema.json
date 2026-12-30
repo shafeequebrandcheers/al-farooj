@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Offers",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "placeholder",
+        "confirmed"
+      ],
+      "description": "\"placeholder\" = sample content that blocks the launch check. Change to \"confirmed\" once the client approves it."
+    },
+    "toConfirm": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What the client still has to confirm. Notes only, never published."
+    },
+    "review": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Arabic texts that need a native speaker's check. Empty the list when done."
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "slug": {
+            "$ref": "common.schema.json#/definitions/slug"
+          },
+          "title": {
+            "$ref": "common.schema.json#/definitions/text"
+          },
+          "description": {
+            "$ref": "common.schema.json#/definitions/text"
+          },
+          "price": {
+            "$ref": "common.schema.json#/definitions/price"
+          },
+          "oldPrice": {
+            "$ref": "common.schema.json#/definitions/price"
+          },
+          "note": {
+            "$ref": "common.schema.json#/definitions/text"
+          },
+          "image": {
+            "$ref": "common.schema.json#/definitions/image"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "First day, YYYY-MM-DD",
+            "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Last day, YYYY-MM-DD. The offer disappears afterwards.",
+            "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "false = hidden"
+          },
+          "orderLink": {
+            "allOf": [
+              {
+                "$ref": "common.schema.json#/definitions/url"
+              }
+            ],
+            "description": "Approved delivery-app link. Replaces WhatsApp."
+          },
+          "imageAlt": {
+            "allOf": [
+              {
+                "$ref": "common.schema.json#/definitions/text"
+              }
+            ],
+            "description": "Describe the photo. Default: the name."
+          },
+          "seo": {
+            "$ref": "common.schema.json#/definitions/seo"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    }
+  },
+  "required": [
+    "offers"
+  ]
+}

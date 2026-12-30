@@ -1,0 +1,26 @@
+{
+  "$schema": "../schemas/branches.schema.json",
+  "status": "placeholder",
+  "toConfirm": [ "Branch name, address, phone, map pin and opening hours" ],
+  "branches": [
+    {
+      "slug": "main-branch",
+      "name": { "en": "Main Branch", "ar": "الفرع الرئيسي" },
+      "address": { "en": "King Abdullah Road, Madinah, Saudi Arabia", "ar": "طريق الملك عبدالله، المدينة المنورة، المملكة العربية السعودية" },
+      "postalCode": "",
+      "phone": "+91 94467 78229",
+      "whatsapp": "",
+      "mapLink": "https://maps.google.com/?q=Madinah+Saudi+Arabia",
+      "mapEmbed": "https://www.google.com/maps?q=Madinah,Saudi+Arabia&output=embed",
+      "geo": { "lat": "", "lng": "" },
+      "googleBusinessProfile": "",
+      "images": [],
+      "facilities": [],
+      "specialHours": [],
+      "hours": [
+        { "days": "Sa-Th", "open": "11:00", "close": "02:00" },
+        { "days": "Fr", "open": "13:30", "close": "02:00" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../schemas/site.schema.json",
+  "status": "placeholder",
+  "toConfirm": [ "Phone and WhatsApp number (currently an Indian test number)", "Announcement bar text" ],
+  "brandName": { "en": "Broast Al Furooj", "ar": "بروست الفروج" },
+  "tagline": { "en": "Fresh, Golden & Crispy Broast in Madinah", "ar": "بروست طازج، ذهبي ومقرمش في المدينة المنورة" },
+  "description": {
+    "en": "Broast Al Furooj serves freshly prepared, golden and crispy broasted chicken in Madinah. Explore our menu, signature dishes, offers and branch locations, and order through WhatsApp.",
+    "ar": "يقدّم بروست الفروج دجاج بروست طازجًا، ذهبيًا ومقرمشًا في المدينة المنورة. تصفّح المنيو وأطباقنا المميزة وعروضنا ومواقع فروعنا، واطلب عبر واتساب."
+  },
+  "logo": "",
+  "city": { "en": "Madinah", "ar": "المدينة المنورة" },
+  "country": "SA",
+  "currency": "SAR",
+  "timeZone": "Asia/Riyadh",
+  "contact": { "phone": "+91 94467 78229", "whatsapp": "919446778229", "email": "" },
+  "social": [
+    { "platform": "Instagram", "url": "" },
+    { "platform": "Snapchat", "url": "" },
+    { "platform": "TikTok", "url": "" },
+    { "platform": "X", "url": "" },
+    { "platform": "Facebook", "url": "" }
+  ],
+  "announcement": {
+    "text": {
+      "en": "🔥 Family Feast: 8 pieces + fries + drinks — ask about today's offer",
+      "ar": "🔥 وليمة العائلة: 8 قطع + بطاطس + مشروبات — اسأل عن عرض اليوم"
+    },
+    "linkLabel": { "en": "See offers", "ar": "شاهد العروض" },
+    "link": "#offers"
+  },
+  "enquiry": {
+    "title": { "en": "Send us an enquiry", "ar": "أرسل لنا استفسارك" },
+    "intro": {
+      "en": "Questions, orders, catering or feedback — send us a message and our team will reply on WhatsApp.",
+      "ar": "سؤال أو طلب أو مناسبة أو ملاحظة؟ راسلنا وسيرد عليك فريقنا عبر واتساب."
+    },
+    "types": [
+      { "id": "general", "en": "General enquiry", "ar": "استفسار عام" },
+      { "id": "order", "en": "Order", "ar": "طلب" },
+      { "id": "catering", "en": "Catering & events", "ar": "المناسبات والولائم" },
+      { "id": "feedback", "en": "Feedback", "ar": "ملاحظات واقتراحات" },
+      { "id": "other", "en": "Other", "ar": "أخرى" }
+    ]
+  },
+  "whatsappButton": true,
+  "whatsappGreeting": { "en": "Hello Broast Al Furooj, I have a question.", "ar": "مرحبًا بروست الفروج، لدي استفسار." },
+  "whatsappOrderMessage": { "en": "Hello Broast Al Furooj, I would like to order: {item}", "ar": "مرحبًا بروست الفروج، أرغب في طلب: {item}" }
+}

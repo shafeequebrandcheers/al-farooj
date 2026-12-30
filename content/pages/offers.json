@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/page.schema.json",
+  "review": [ "Arabic page texts and SEO" ],
+  "slug": "offers",
+  "label": { "en": "Offers", "ar": "العروض" },
+  "intro": { "en": "Current combos and family deals.", "ar": "عروض الكومبو والوجبات العائلية الحالية." },
+  "seo": {
+    "h1": { "en": "Offers and family meals", "ar": "العروض والوجبات العائلية" },
+    "title": { "en": "Offers & Family Meals | Broast Al Furooj Madinah", "ar": "العروض والوجبات العائلية | بروست الفروج" },
+    "description": {
+      "en": "Current Broast Al Furooj combos and family broast deals in Madinah, with prices and WhatsApp ordering.",
+      "ar": "عروض بروست الفروج الحالية ووجبات البروست العائلية في المدينة المنورة، مع الأسعار والطلب عبر واتساب."
+    },
+    "focusKeyword": "family broast offer Madinah"
+  }
+}

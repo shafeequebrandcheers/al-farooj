@@ -1,0 +1,244 @@
+{
+  "$schema": "../schemas/menu.schema.json",
+  "status": "placeholder",
+  "toConfirm": [ "Full menu, descriptions and prices" ],
+  "review": [ "\"8 Piece Nuggets\" description uses the colloquial word \"اللي\"" ],
+  "note": {
+    "en": "Prices are in Saudi Riyals (SAR) and include VAT. Prices and availability may vary by branch.",
+    "ar": "الأسعار بالريال السعودي وتشمل ضريبة القيمة المضافة. قد تختلف الأسعار والأصناف المتوفرة من فرع لآخر."
+  },
+  "categories": [
+    {
+      "slug": "broast-chicken",
+      "name": { "en": "Broast Chicken", "ar": "البروست" },
+      "items": [
+        {
+          "id": "2-piece-broast",
+          "slug": "2-piece-broast",
+          "name": { "en": "2 Piece Broast", "ar": "بروست قطعتين" },
+          "description": { "en": "Two pieces with fries, bun and garlic sauce.", "ar": "قطعتان مع بطاطس وخبز وصوص ثوم." },
+          "price": 11,
+          "image": "images/menu/broast.webp",
+          "tags": [ "popular" ]
+        },
+        {
+          "id": "4-piece-broast",
+          "slug": "4-piece-broast",
+          "name": { "en": "4 Piece Broast", "ar": "بروست 4 قطع" },
+          "description": { "en": "Four pieces with fries, bun and garlic sauce.", "ar": "أربع قطع مع بطاطس وخبز وصوص ثوم." },
+          "price": 20,
+          "image": "images/menu/broast-box.webp"
+        },
+        {
+          "id": "8-piece-family-broast",
+          "slug": "8-piece-family-broast",
+          "name": { "en": "8 Piece Family Broast", "ar": "بروست عائلي 8 قطع" },
+          "description": {
+            "en": "Eight pieces, two large fries, four buns and garlic sauce.",
+            "ar": "ثماني قطع مع 2 بطاطس كبير و4 خبز وصوص ثوم."
+          },
+          "price": 38,
+          "image": "images/menu/family.webp"
+        },
+        {
+          "id": "4-piece-spicy-broast",
+          "slug": "4-piece-spicy-broast",
+          "name": { "en": "4 Piece Spicy Broast", "ar": "بروست حار 4 قطع" },
+          "description": { "en": "Our spicy blend, served with fries, bun and garlic sauce.", "ar": "بخلطتنا الحارة، مع بطاطس وخبز وصوص ثوم." },
+          "price": 20,
+          "image": "images/menu/spicy.webp",
+          "tags": [ "spicy" ]
+        }
+      ]
+    },
+    {
+      "slug": "strips-nuggets",
+      "name": { "en": "Strips & Nuggets", "ar": "ستربس وناجتس" },
+      "items": [
+        {
+          "id": "crispy-strips",
+          "slug": "crispy-strips",
+          "name": { "en": "5 Piece Crispy Strips", "ar": "ستربس مقرمش 5 قطع" },
+          "description": { "en": "Boneless chicken strips with fries and dipping sauce.", "ar": "قطع دجاج بدون عظم مع بطاطس وصوص للتغميس." },
+          "price": 18,
+          "image": "images/menu/nuggets.webp"
+        },
+        {
+          "id": "5-piece-spicy-strips",
+          "name": { "en": "5 Piece Spicy Strips", "ar": "ستربس حار 5 قطع" },
+          "description": { "en": "Hot and crunchy boneless strips with fries.", "ar": "ستربس دجاج حار ومقرمش مع بطاطس." },
+          "price": 18,
+          "image": "images/menu/spicy.webp",
+          "tags": [ "spicy" ]
+        },
+        {
+          "id": "chicken-nuggets",
+          "slug": "chicken-nuggets",
+          "name": { "en": "8 Piece Nuggets", "ar": "ناجتس 8 قطع" },
+          "description": { "en": "Golden bite-sized nuggets with your choice of sauce.", "ar": "قطع ناجتس ذهبية مع الصوص اللي تختاره." },
+          "price": 15,
+          "image": "images/menu/nuggets.webp"
+        },
+        {
+          "id": "8-piece-cheese-nuggets",
+          "name": { "en": "8 Piece Cheese Nuggets", "ar": "ناجتس بالجبن 8 قطع" },
+          "description": { "en": "Nuggets filled with melted cheese.", "ar": "ناجتس محشو بالجبن الذائب." },
+          "price": 17,
+          "image": "images/menu/nuggets.webp",
+          "tags": [ "new" ]
+        }
+      ]
+    },
+    {
+      "slug": "seafood",
+      "name": { "en": "Seafood", "ar": "المأكولات البحرية" },
+      "items": [
+        {
+          "id": "crispy-shrimp",
+          "slug": "crispy-shrimp",
+          "name": { "en": "Crispy Shrimp (12 pcs)", "ar": "روبيان مقرمش (12 قطعة)" },
+          "description": { "en": "Golden shrimp with fries and cocktail sauce.", "ar": "روبيان ذهبي مع بطاطس وصوص كوكتيل." },
+          "price": 26,
+          "image": "images/menu/shrimp.webp"
+        },
+        {
+          "id": "fish-fillet",
+          "slug": "fish-fillet",
+          "name": { "en": "Fish Fillet (6 pcs)", "ar": "فيليه سمك (6 قطع)" },
+          "description": { "en": "Flaky white fish in a crisp coating, with fries.", "ar": "سمك أبيض طري بطبقة مقرمشة، مع بطاطس." },
+          "price": 20,
+          "image": "images/menu/fish.webp"
+        }
+      ]
+    },
+    {
+      "slug": "burgers-sandwiches",
+      "name": { "en": "Burgers & Sandwiches", "ar": "البرجر والساندويتشات" },
+      "items": [
+        {
+          "id": "zinger-burger",
+          "slug": "zinger-burger",
+          "name": { "en": "Zinger Burger", "ar": "برجر زنجر" },
+          "description": { "en": "Spicy crunchy fillet, lettuce and mayo.", "ar": "فيليه حار مقرمش مع خس ومايونيز." },
+          "price": 10,
+          "image": "images/menu/zinger.webp",
+          "tags": [ "spicy", "popular" ]
+        },
+        {
+          "id": "chicken-burger",
+          "slug": "chicken-burger",
+          "name": { "en": "Chicken Burger", "ar": "برجر دجاج" },
+          "description": { "en": "Classic crispy chicken burger.", "ar": "برجر الدجاج المقرمش الكلاسيكي." },
+          "price": 8,
+          "image": "images/menu/burger.webp"
+        },
+        {
+          "id": "double-cheese-zinger",
+          "slug": "double-cheese-zinger",
+          "name": { "en": "Double Cheese Zinger", "ar": "دبل زنجر بالجبن" },
+          "description": { "en": "Two spicy fillets with cheddar.", "ar": "قطعتا فيليه حار مع جبن شيدر." },
+          "price": 16,
+          "image": "images/menu/double-burger.webp",
+          "tags": [ "spicy" ]
+        },
+        {
+          "id": "chicken-tortilla-wrap",
+          "slug": "chicken-tortilla-wrap",
+          "name": { "en": "Chicken Tortilla Wrap", "ar": "تورتيلا دجاج" },
+          "description": {
+            "en": "Crispy strips, garlic sauce and pickles in a toasted wrap.",
+            "ar": "ستربس مقرمش وصوص ثوم ومخلل في خبز تورتيلا محمّص."
+          },
+          "price": 12,
+          "image": "images/menu/wrap.webp"
+        }
+      ]
+    },
+    {
+      "slug": "sides-sauces",
+      "name": { "en": "Sides & Sauces", "ar": "المقبلات والصوصات" },
+      "items": [
+        {
+          "id": "french-fries",
+          "name": { "en": "French Fries", "ar": "بطاطس مقلية" },
+          "description": { "en": "Crispy golden fries.", "ar": "بطاطس ذهبية مقرمشة." },
+          "sizes": [
+            {
+              "label": { "en": "Regular", "ar": "عادي" },
+              "price": 5
+            },
+            {
+              "label": { "en": "Large", "ar": "كبير" },
+              "price": 9
+            }
+          ],
+          "image": "images/menu/fries.webp"
+        },
+        {
+          "id": "cheese-sticks",
+          "name": { "en": "Cheese Sticks (6 pcs)", "ar": "أصابع الموزاريلا (6 قطع)" },
+          "description": { "en": "Mozzarella sticks with a crunchy coating.", "ar": "أصابع جبن موزاريلا بطبقة مقرمشة." },
+          "price": 14,
+          "image": "images/menu/spicy.webp"
+        },
+        {
+          "id": "coleslaw",
+          "name": { "en": "Coleslaw", "ar": "كول سلو" },
+          "description": { "en": "Fresh, creamy coleslaw.", "ar": "سلطة كول سلو كريمية طازجة." },
+          "price": 4,
+          "image": "images/menu/coleslaw.webp"
+        },
+        {
+          "id": "garlic-sauce",
+          "name": { "en": "Garlic Sauce", "ar": "صوص الثوم" },
+          "description": { "en": "Our creamy house garlic sauce.", "ar": "صوص الثوم الكريمي الخاص بنا." },
+          "price": 1,
+          "image": "images/menu/garlic-sauce.webp"
+        },
+        {
+          "id": "spicy-sauce",
+          "name": { "en": "Spicy Sauce", "ar": "صوص حار" },
+          "description": { "en": "Hot chilli dipping sauce.", "ar": "صوص فلفل حار للتغميس." },
+          "price": 1,
+          "image": "images/menu/spicy-sauce.webp"
+        }
+      ]
+    },
+    {
+      "slug": "drinks",
+      "name": { "en": "Drinks", "ar": "المشروبات" },
+      "items": [
+        {
+          "id": "soft-drink",
+          "name": { "en": "Soft Drink", "ar": "مشروب غازي" },
+          "description": { "en": "Pepsi, 7UP, Mirinda or Mountain Dew.", "ar": "بيبسي، سفن أب، ميرندا أو ماونتن ديو." },
+          "sizes": [
+            {
+              "label": { "en": "Small", "ar": "صغير" },
+              "price": 2.5
+            },
+            {
+              "label": { "en": "Regular", "ar": "عادي" },
+              "price": 4
+            }
+          ],
+          "image": "images/menu/drink.webp"
+        },
+        {
+          "id": "family-size-drink",
+          "name": { "en": "Family Size Drink", "ar": "مشروب عائلي" },
+          "description": { "en": "1.25 L bottle.", "ar": "عبوة 1.25 لتر." },
+          "price": 9,
+          "image": "images/menu/drink.webp"
+        },
+        {
+          "id": "water",
+          "name": { "en": "Water", "ar": "مياه" },
+          "description": { "en": "Bottled water.", "ar": "مياه معبأة." },
+          "price": 1,
+          "image": "images/menu/drink.webp"
+        }
+      ]
+    }
+  ]
+}

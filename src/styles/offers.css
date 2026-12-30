@@ -1,0 +1,36 @@
+/* =================== OFFERS =================== */
+.offers-grid { display: grid; gap: var(--space-5); }
+.offer-card {
+  display: grid; overflow: hidden; border-radius: var(--radius-xl);
+  background: rgba(30, 18, 11, 0.5); box-shadow: inset 0 0 0 1px var(--glass-border), var(--shadow-dark);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+.offer-media { position: relative; order: -1; aspect-ratio: 16 / 10; overflow: hidden; }
+.offer-media img { inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform 1.4s var(--ease-out); }
+.offer-card:hover .offer-media img { transform: scale(1.06); }
+.offer-save {
+  position: absolute; inset-block-start: 16px; inset-inline-end: 16px; z-index: 1;
+  display: grid; place-items: center; inline-size: 84px; block-size: 84px; border-radius: 50%; padding: 8px;
+  background: var(--grad-ember); color: #fff; text-align: center; line-height: 1.1;
+  font-size: .78rem; font-weight: 800; box-shadow: 0 12px 30px -8px rgba(224, 65, 47, 0.7);
+  rotate: -12deg;
+}
+.offer-body { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+.offer-label { display: inline-flex; padding: 5px 12px; border-radius: var(--radius-pill); background: rgba(245, 178, 59, 0.14); color: var(--color-gold); font-size: var(--fs-xs); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-block-end: var(--space-4); }
+:root[lang="ar"] .offer-label { letter-spacing: 0; }
+.offer-body h3 { font-size: var(--fs-xl); margin-block-end: var(--space-3); }
+.offer-body p { color: var(--fg-muted); }
+.offer-price { margin-block: var(--space-2) var(--space-3); }
+.offer-price .price { font-size: clamp(2.2rem, 1.8rem + 1.6vw, 3rem); }
+.offer-note { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--fg); }
+.offer-note::before { content: ""; inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--color-gold); }
+.offer-body .btn { margin-block-start: auto; }
+@media (min-width: 720px) {
+  .offer-card { grid-template-columns: 1.05fr 1fr; }
+  .offer-media { order: 0; aspect-ratio: auto; min-block-size: 100%; }
+}
+@media (min-width: 1180px) {
+  .offers-grid { grid-template-columns: 1fr 1fr; }
+  .offer-card { grid-template-columns: 1fr; }
+  .offer-media { order: -1; aspect-ratio: 16 / 9; }
+}

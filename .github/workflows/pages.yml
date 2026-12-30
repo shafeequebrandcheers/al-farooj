@@ -30,6 +30,9 @@ jobs:
 
       - run: npm ci
 
+      # A failed check stops the deployment
+      - run: npm test
+
       - id: pages
         uses: actions/configure-pages@v5
 
